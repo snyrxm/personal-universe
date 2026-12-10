@@ -1,0 +1,1822 @@
+[
+  {
+    "id": "algorithms",
+    "title": "Algorithms",
+    "category": "Computer Science",
+    "description": "The study of procedures, complexity and efficient solutions.",
+    "parent": "design-and-analysis-of-algorithms"
+  },
+  {
+    "id": "data-structures-and-algorithms",
+    "title": "Data Structures and Algorithms",
+    "category": "Computer Science",
+    "description": "Representing information and designing efficient operations on it.",
+    "parent": "computer-science"
+  },
+  {
+    "id": "operating-systems",
+    "title": "Operating Systems",
+    "category": "Computer Science",
+    "description": "Processes, memory, scheduling and the interface between software and hardware.",
+    "parent": "computer-science"
+  },
+  {
+    "id": "computer-networks",
+    "title": "Computer Networks",
+    "category": "Computer Science",
+    "description": "Protocols and architectures that connect computing systems.",
+    "parent": "computer-science"
+  },
+  {
+    "id": "artificial-intelligence",
+    "title": "Artificial Intelligence",
+    "category": "Computer Science",
+    "description": "Search, inference and learning from data.",
+    "parent": "computer-science"
+  },
+  {
+    "id": "database-management-systems",
+    "title": "Database Management Systems",
+    "category": "Computer Science",
+    "description": "Storage, indexing, transactions and querying structured information.",
+    "parent": "computer-science"
+  },
+  {
+    "id": "c-",
+    "title": "C++",
+    "category": "Programming and Tools",
+    "description": "Systems programming with explicit control over memory and performance.",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "python",
+    "title": "Python",
+    "category": "Programming and Tools",
+    "description": "A language for experimentation, scientific computing and automation.",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "linux",
+    "title": "Linux",
+    "category": "Programming and Tools",
+    "description": "An open operating-system kernel and ecosystem of computing tools.",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "mathematics",
+    "title": "Mathematics and Statistics",
+    "category": "Mathematics and Statistics",
+    "description": "Structures, patterns, uncertainty, modeling and rigorous reasoning.",
+    "parent": null
+  },
+  {
+    "id": "competitive-programming",
+    "title": "Competitive Programming",
+    "category": "Competitive Programming",
+    "description": "Algorithmic problem solving under constraints.",
+    "parent": null
+  },
+  {
+    "id": "snowflake-generator",
+    "title": "Snowflake Generator",
+    "category": "Projects and Experimentation",
+    "description": "An existing Python simulator combining symmetry, procedural branching and hexagonal crystal growth.",
+    "parent": "projects-and-experimentation"
+  },
+  {
+    "id": "graph-theory",
+    "title": "Graph Theory",
+    "category": "Mathematics and Statistics",
+    "description": "Vertices, relationships, paths and network structure.",
+    "parent": "mathematics"
+  },
+  {
+    "id": "probability",
+    "title": "Probability",
+    "category": "Mathematics and Statistics",
+    "description": "Models of uncertainty and random processes.",
+    "parent": "mathematics"
+  },
+  {
+    "id": "computational-geometry",
+    "title": "Computational Geometry",
+    "category": "Mathematics and Statistics",
+    "description": "Algorithms for shapes, spatial relationships and geometric constructions.",
+    "parent": "mathematics"
+  },
+  {
+    "id": "generative-art",
+    "title": "Generative Art",
+    "category": "Projects and Experimentation",
+    "description": "Visual forms created through rules and computational processes.",
+    "parent": "projects-and-experimentation"
+  },
+  {
+    "id": "concurrency",
+    "title": "Concurrency",
+    "category": "Computer Science",
+    "description": "Coordinating multiple computations and shared resources.",
+    "parent": "operating-systems"
+  },
+  {
+    "id": "sql",
+    "title": "SQL",
+    "category": "Programming and Tools",
+    "description": "A declarative language for relational data.",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "computer-vision",
+    "title": "Computer Vision",
+    "category": "Computer Science",
+    "description": "Computational analysis of visual information.",
+    "parent": "computer-science"
+  },
+  {
+    "id": "recursion",
+    "title": "Recursion",
+    "category": "Computer Science",
+    "description": "Solving problems through smaller instances of the same structure.",
+    "parent": "data-structures-and-algorithms"
+  },
+  {
+    "id": "cellular-automata",
+    "title": "Cellular Automata",
+    "category": "Projects and Experimentation",
+    "description": "Local rules whose repeated application produces emergent patterns.",
+    "parent": "simulations"
+  },
+  {
+    "id": "processes",
+    "title": "Processes",
+    "description": "Isolated execution environments with their own address spaces.",
+    "category": "Computer Science",
+    "parent": "operating-systems"
+  },
+  {
+    "id": "threads",
+    "title": "Threads",
+    "description": "Execution contexts that share the resources of a process.",
+    "category": "Computer Science",
+    "parent": "operating-systems"
+  },
+  {
+    "id": "cpu-scheduling",
+    "title": "CPU Scheduling",
+    "description": "Choose the next runnable task according to a scheduling policy.",
+    "category": "Computer Science",
+    "parent": "operating-systems"
+  },
+  {
+    "id": "synchronization",
+    "title": "Synchronization",
+    "description": "Ordering access to shared state across concurrent tasks.",
+    "category": "Computer Science",
+    "parent": "operating-systems"
+  },
+  {
+    "id": "deadlocks",
+    "title": "Deadlocks",
+    "description": "Circular dependencies in which tasks wait indefinitely for resources.",
+    "category": "Computer Science",
+    "parent": "operating-systems"
+  },
+  {
+    "id": "memory-management",
+    "title": "Memory Management",
+    "description": "Mapping, allocating and protecting virtual memory.",
+    "category": "Computer Science",
+    "parent": "operating-systems"
+  },
+  {
+    "id": "file-systems",
+    "title": "File Systems",
+    "description": "Persistent storage organized into files, directories and metadata.",
+    "category": "Computer Science",
+    "parent": "operating-systems"
+  },
+  {
+    "id": "inter-process-communication",
+    "title": "Inter-process Communication",
+    "description": "Channels for exchanging data and signals between processes.",
+    "category": "Computer Science",
+    "parent": "operating-systems"
+  },
+  {
+    "id": "round-robin",
+    "title": "Round Robin",
+    "description": "Runnable tasks take turns at the head of a queue. After one time quantum, an unfinished task rejoins the tail.",
+    "category": "Computer Science",
+    "parent": "cpu-scheduling"
+  },
+  {
+    "id": "first-come-first-served",
+    "title": "First Come First Served",
+    "description": "Dispatch runnable jobs in arrival order until completion or blocking.",
+    "category": "Computer Science",
+    "parent": "cpu-scheduling"
+  },
+  {
+    "id": "shortest-remaining-time",
+    "title": "Shortest Remaining Time",
+    "description": "Choose the runnable job with the least remaining execution time.",
+    "category": "Computer Science",
+    "parent": "cpu-scheduling"
+  },
+  {
+    "id": "time-quantum",
+    "title": "Time Quantum",
+    "description": "The maximum continuous CPU time granted in one turn.",
+    "category": "Computer Science",
+    "parent": "round-robin"
+  },
+  {
+    "id": "ready-queue",
+    "title": "Ready Queue",
+    "description": "A queue of runnable tasks waiting for the processor.",
+    "category": "Computer Science",
+    "parent": "round-robin"
+  },
+  {
+    "id": "turnaround-time",
+    "title": "Turnaround Time",
+    "description": "Completion time minus arrival time. With A=3 and B=2 arriving at time zero and quantum 2, the order is A, B, A. A finishes at 5 and B at 4.",
+    "category": "Computer Science",
+    "parent": "round-robin"
+  },
+  {
+    "id": "computer-science",
+    "title": "Computer Science",
+    "description": "Explore the subjects and their connections.",
+    "category": "Computer Science",
+    "parent": null
+  },
+  {
+    "id": "dynamic-programming",
+    "title": "Dynamic Programming",
+    "description": "Choose a state that summarizes a subproblem. Evaluate a recurrence in dependency order and reuse each stored result.",
+    "category": "Computer Science",
+    "parent": "data-structures-and-algorithms"
+  },
+  {
+    "id": "knapsack",
+    "title": "Knapsack",
+    "description": "Choose items under a capacity constraint to maximize their total value.",
+    "category": "Computer Science",
+    "parent": "dynamic-programming"
+  },
+  {
+    "id": "0-1-knapsack",
+    "title": "0/1 Knapsack",
+    "description": "Each item can be taken once. A descending capacity loop prevents the current item from contributing twice.",
+    "category": "Computer Science",
+    "parent": "knapsack"
+  },
+  {
+    "id": "graph-algorithms",
+    "title": "Graph Algorithms",
+    "description": "Represent vertices and edges, then explore paths, components or costs through the resulting structure.",
+    "category": "Computer Science",
+    "parent": "data-structures-and-algorithms"
+  },
+  {
+    "id": "shortest-paths",
+    "title": "Shortest Paths",
+    "description": "Minimize the sum of edge weights along a path. Algorithm choice depends on edge weights and graph structure.",
+    "category": "Computer Science",
+    "parent": "graph-algorithms"
+  },
+  {
+    "id": "dijkstra-s-algorithm",
+    "title": "Dijkstra\u2019s Algorithm",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "shortest-paths"
+  },
+  {
+    "id": "breadth-first-search",
+    "title": "Breadth First Search",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "graph-algorithms"
+  },
+  {
+    "id": "depth-first-search",
+    "title": "Depth First Search",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "graph-algorithms"
+  },
+  {
+    "id": "sorting",
+    "title": "Sorting",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "data-structures-and-algorithms"
+  },
+  {
+    "id": "trees",
+    "title": "Trees",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "data-structures-and-algorithms"
+  },
+  {
+    "id": "design-and-analysis-of-algorithms",
+    "title": "Design and Analysis of Algorithms",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "asymptotic-analysis",
+    "title": "Asymptotic Analysis",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "design-and-analysis-of-algorithms"
+  },
+  {
+    "id": "recurrence-relations",
+    "title": "Recurrence Relations",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "asymptotic-analysis"
+  },
+  {
+    "id": "amortized-analysis",
+    "title": "Amortized Analysis",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "design-and-analysis-of-algorithms"
+  },
+  {
+    "id": "object-oriented-programming",
+    "title": "Object-Oriented Programming",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "encapsulation",
+    "title": "Encapsulation",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "object-oriented-programming"
+  },
+  {
+    "id": "access-control",
+    "title": "Access Control",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "encapsulation"
+  },
+  {
+    "id": "polymorphism",
+    "title": "Polymorphism",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "object-oriented-programming"
+  },
+  {
+    "id": "network-layer",
+    "title": "Network Layer",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-networks"
+  },
+  {
+    "id": "ip-addressing",
+    "title": "IP Addressing",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "network-layer"
+  },
+  {
+    "id": "ipv4",
+    "title": "IPv4",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "ip-addressing"
+  },
+  {
+    "id": "subnetting",
+    "title": "Subnetting",
+    "description": "Use a prefix length to split an address space into contiguous network ranges.",
+    "category": "Computer Science",
+    "parent": "ipv4"
+  },
+  {
+    "id": "transport-layer",
+    "title": "Transport Layer",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-networks"
+  },
+  {
+    "id": "congestion-control",
+    "title": "Congestion Control",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "transport-layer"
+  },
+  {
+    "id": "transactions",
+    "title": "Transactions",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "database-management-systems"
+  },
+  {
+    "id": "isolation-levels",
+    "title": "Isolation Levels",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "transactions"
+  },
+  {
+    "id": "index-structures",
+    "title": "Index Structures",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "database-management-systems"
+  },
+  {
+    "id": "b-trees",
+    "title": "B-trees",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "index-structures"
+  },
+  {
+    "id": "computer-architecture",
+    "title": "Computer Architecture",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "memory-hierarchy",
+    "title": "Memory Hierarchy",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-architecture"
+  },
+  {
+    "id": "cache-locality",
+    "title": "Cache Locality",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "memory-hierarchy"
+  },
+  {
+    "id": "instruction-pipelines",
+    "title": "Instruction Pipelines",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-architecture"
+  },
+  {
+    "id": "digital-design",
+    "title": "Digital Design",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "sequential-logic",
+    "title": "Sequential Logic",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "digital-design"
+  },
+  {
+    "id": "flip-flops",
+    "title": "Flip-flops",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "sequential-logic"
+  },
+  {
+    "id": "combinational-logic",
+    "title": "Combinational Logic",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "digital-design"
+  },
+  {
+    "id": "state-space-search",
+    "title": "State Space Search",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "artificial-intelligence"
+  },
+  {
+    "id": "heuristic-search",
+    "title": "Heuristic Search",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "state-space-search"
+  },
+  {
+    "id": "probabilistic-inference",
+    "title": "Probabilistic Inference",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "artificial-intelligence"
+  },
+  {
+    "id": "machine-learning",
+    "title": "Machine Learning",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "supervised-learning",
+    "title": "Supervised Learning",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "machine-learning"
+  },
+  {
+    "id": "linear-regression",
+    "title": "Linear Regression",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "supervised-learning"
+  },
+  {
+    "id": "model-selection",
+    "title": "Model Selection",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "machine-learning"
+  },
+  {
+    "id": "digital-image-processing",
+    "title": "Digital Image Processing",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "spatial-filtering",
+    "title": "Spatial Filtering",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "digital-image-processing"
+  },
+  {
+    "id": "convolution",
+    "title": "Convolution",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "spatial-filtering"
+  },
+  {
+    "id": "histogram-equalization",
+    "title": "Histogram Equalization",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "digital-image-processing"
+  },
+  {
+    "id": "feature-detection",
+    "title": "Feature Detection",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-vision"
+  },
+  {
+    "id": "corners",
+    "title": "Corners",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "feature-detection"
+  },
+  {
+    "id": "image-segmentation",
+    "title": "Image Segmentation",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-vision"
+  },
+  {
+    "id": "distributed-systems",
+    "title": "Distributed Systems",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "replication",
+    "title": "Replication",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "distributed-systems"
+  },
+  {
+    "id": "consensus",
+    "title": "Consensus",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "replication"
+  },
+  {
+    "id": "fault-tolerance",
+    "title": "Fault Tolerance",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "distributed-systems"
+  },
+  {
+    "id": "cloud-computing",
+    "title": "Cloud Computing",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "virtualization",
+    "title": "Virtualization",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "cloud-computing"
+  },
+  {
+    "id": "virtual-machines",
+    "title": "Virtual Machines",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "virtualization"
+  },
+  {
+    "id": "elastic-scaling",
+    "title": "Elastic Scaling",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "cloud-computing"
+  },
+  {
+    "id": "information-security",
+    "title": "Information Security",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "authorization",
+    "title": "Authorization",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "access-control"
+  },
+  {
+    "id": "cryptographic-hashes",
+    "title": "Cryptographic Hashes",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "information-security"
+  },
+  {
+    "id": "internet-of-things",
+    "title": "Internet of Things",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "device-communication",
+    "title": "Device Communication",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "internet-of-things"
+  },
+  {
+    "id": "mqtt",
+    "title": "MQTT",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "device-communication"
+  },
+  {
+    "id": "sensor-networks",
+    "title": "Sensor Networks",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "internet-of-things"
+  },
+  {
+    "id": "embedded-systems",
+    "title": "Embedded Systems",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "interrupts",
+    "title": "Interrupts",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "embedded-systems"
+  },
+  {
+    "id": "interrupt-handlers",
+    "title": "Interrupt Handlers",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "interrupts"
+  },
+  {
+    "id": "real-time-scheduling",
+    "title": "Real-time Scheduling",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "embedded-systems"
+  },
+  {
+    "id": "sensors-and-microcontrollers",
+    "title": "Sensors and Microcontrollers",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "signal-acquisition",
+    "title": "Signal Acquisition",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "sensors-and-microcontrollers"
+  },
+  {
+    "id": "analog-to-digital-conversion",
+    "title": "Analog-to-digital Conversion",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "signal-acquisition"
+  },
+  {
+    "id": "serial-interfaces",
+    "title": "Serial Interfaces",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "sensors-and-microcontrollers"
+  },
+  {
+    "id": "web-development",
+    "title": "Web Development",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "http",
+    "title": "HTTP",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "web-development"
+  },
+  {
+    "id": "request-methods",
+    "title": "Request Methods",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "http"
+  },
+  {
+    "id": "document-object-model",
+    "title": "Document Object Model",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "web-development"
+  },
+  {
+    "id": "software-engineering",
+    "title": "Software Engineering",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "computer-science"
+  },
+  {
+    "id": "software-testing",
+    "title": "Software Testing",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "software-engineering"
+  },
+  {
+    "id": "unit-tests",
+    "title": "Unit Tests",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "software-testing"
+  },
+  {
+    "id": "version-control",
+    "title": "Version Control",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "software-engineering"
+  },
+  {
+    "id": "discrete-mathematics",
+    "title": "Discrete Mathematics",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "mathematics"
+  },
+  {
+    "id": "combinatorics",
+    "title": "Combinatorics",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "discrete-mathematics"
+  },
+  {
+    "id": "counting-principles",
+    "title": "Counting Principles",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "combinatorics"
+  },
+  {
+    "id": "proof-techniques",
+    "title": "Proof Techniques",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "discrete-mathematics"
+  },
+  {
+    "id": "connectivity",
+    "title": "Connectivity",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "graph-theory"
+  },
+  {
+    "id": "connected-components",
+    "title": "Connected Components",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "connectivity"
+  },
+  {
+    "id": "graph-coloring",
+    "title": "Graph Coloring",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "graph-theory"
+  },
+  {
+    "id": "linear-algebra",
+    "title": "Linear Algebra",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "mathematics"
+  },
+  {
+    "id": "linear-systems",
+    "title": "Linear Systems",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "linear-algebra"
+  },
+  {
+    "id": "gaussian-elimination",
+    "title": "Gaussian Elimination",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "linear-systems"
+  },
+  {
+    "id": "eigenvalues",
+    "title": "Eigenvalues",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "linear-algebra"
+  },
+  {
+    "id": "calculus",
+    "title": "Calculus",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "mathematics"
+  },
+  {
+    "id": "differentiation",
+    "title": "Differentiation",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "calculus"
+  },
+  {
+    "id": "chain-rule",
+    "title": "Chain Rule",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "differentiation"
+  },
+  {
+    "id": "integration",
+    "title": "Integration",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "calculus"
+  },
+  {
+    "id": "conditional-probability",
+    "title": "Conditional Probability",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "probability"
+  },
+  {
+    "id": "bayes-rule",
+    "title": "Bayes\u2019 Rule",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "conditional-probability"
+  },
+  {
+    "id": "random-variables",
+    "title": "Random Variables",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "probability"
+  },
+  {
+    "id": "statistics",
+    "title": "Statistics",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "mathematics"
+  },
+  {
+    "id": "estimation",
+    "title": "Estimation",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "statistics"
+  },
+  {
+    "id": "confidence-intervals",
+    "title": "Confidence Intervals",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "estimation"
+  },
+  {
+    "id": "hypothesis-testing",
+    "title": "Hypothesis Testing",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "statistics"
+  },
+  {
+    "id": "numerical-methods",
+    "title": "Numerical Methods",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "mathematics"
+  },
+  {
+    "id": "root-finding",
+    "title": "Root Finding",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "numerical-methods"
+  },
+  {
+    "id": "newton-s-method",
+    "title": "Newton\u2019s Method",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "root-finding"
+  },
+  {
+    "id": "numerical-integration",
+    "title": "Numerical Integration",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "numerical-methods"
+  },
+  {
+    "id": "optimization",
+    "title": "Mathematical Optimization",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "mathematics"
+  },
+  {
+    "id": "convex-optimization",
+    "title": "Convex Optimization",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "optimization"
+  },
+  {
+    "id": "convex-sets",
+    "title": "Convex Sets",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "convex-optimization"
+  },
+  {
+    "id": "gradient-descent",
+    "title": "Gradient Descent",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "optimization"
+  },
+  {
+    "id": "programming-and-tools",
+    "title": "Programming and Tools",
+    "description": "Explore the subjects and their connections.",
+    "category": "Programming and Tools",
+    "parent": null
+  },
+  {
+    "id": "c",
+    "title": "C",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "pointers",
+    "title": "Pointers",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "c"
+  },
+  {
+    "id": "pointer-arithmetic",
+    "title": "Pointer Arithmetic",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "pointers"
+  },
+  {
+    "id": "storage-duration",
+    "title": "Storage Duration",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "c"
+  },
+  {
+    "id": "resource-management",
+    "title": "Resource Management",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "c-"
+  },
+  {
+    "id": "raii",
+    "title": "RAII",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "resource-management"
+  },
+  {
+    "id": "templates",
+    "title": "Templates",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "c-"
+  },
+  {
+    "id": "iteration",
+    "title": "Iteration",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "python"
+  },
+  {
+    "id": "generators",
+    "title": "Generators",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "iteration"
+  },
+  {
+    "id": "context-managers",
+    "title": "Context Managers",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "python"
+  },
+  {
+    "id": "javascript",
+    "title": "JavaScript",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "asynchronous-execution",
+    "title": "Asynchronous Execution",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "javascript"
+  },
+  {
+    "id": "promises",
+    "title": "Promises",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "asynchronous-execution"
+  },
+  {
+    "id": "closures",
+    "title": "Closures",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "javascript"
+  },
+  {
+    "id": "relational-queries",
+    "title": "Relational Queries",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "sql"
+  },
+  {
+    "id": "joins",
+    "title": "Joins",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "relational-queries"
+  },
+  {
+    "id": "window-functions",
+    "title": "Window Functions",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "sql"
+  },
+  {
+    "id": "rust",
+    "title": "Rust",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "ownership",
+    "title": "Ownership",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "rust"
+  },
+  {
+    "id": "borrowing",
+    "title": "Borrowing",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "ownership"
+  },
+  {
+    "id": "pattern-matching",
+    "title": "Pattern Matching",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "rust"
+  },
+  {
+    "id": "shell-pipelines",
+    "title": "Shell Pipelines",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "linux"
+  },
+  {
+    "id": "redirection",
+    "title": "Redirection",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "shell-pipelines"
+  },
+  {
+    "id": "git-and-github",
+    "title": "Git and GitHub",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "branching",
+    "title": "Branching",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "version-control"
+  },
+  {
+    "id": "pull-requests",
+    "title": "Pull Requests",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "git-and-github"
+  },
+  {
+    "id": "vim-and-neovim",
+    "title": "Vim and Neovim",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "modal-editing",
+    "title": "Modal Editing",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "vim-and-neovim"
+  },
+  {
+    "id": "motions",
+    "title": "Motions",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "modal-editing"
+  },
+  {
+    "id": "text-objects",
+    "title": "Text Objects",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "vim-and-neovim"
+  },
+  {
+    "id": "matlab",
+    "title": "MATLAB",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "array-operations",
+    "title": "Array Operations",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "matlab"
+  },
+  {
+    "id": "matrix-indexing",
+    "title": "Matrix Indexing",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "array-operations"
+  },
+  {
+    "id": "function-files",
+    "title": "Function Files",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "matlab"
+  },
+  {
+    "id": "opencv",
+    "title": "OpenCV",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "image-transforms",
+    "title": "Image Transforms",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "opencv"
+  },
+  {
+    "id": "affine-warps",
+    "title": "Affine Warps",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "image-transforms"
+  },
+  {
+    "id": "postgresql",
+    "title": "PostgreSQL",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "query-planning",
+    "title": "Query Planning",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "postgresql"
+  },
+  {
+    "id": "execution-plans",
+    "title": "Execution Plans",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "query-planning"
+  },
+  {
+    "id": "kdb",
+    "title": "kdb+",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "programming-and-tools"
+  },
+  {
+    "id": "columnar-tables",
+    "title": "Columnar Tables",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "kdb"
+  },
+  {
+    "id": "keyed-tables",
+    "title": "Keyed Tables",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "columnar-tables"
+  },
+  {
+    "id": "temporal-joins",
+    "title": "Temporal Joins",
+    "description": "",
+    "category": "Programming and Tools",
+    "parent": "kdb"
+  },
+  {
+    "id": "implementation",
+    "title": "Implementation",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "competitive-programming"
+  },
+  {
+    "id": "boundary-cases",
+    "title": "Boundary Cases",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "implementation"
+  },
+  {
+    "id": "empty-inputs",
+    "title": "Empty Inputs",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "boundary-cases"
+  },
+  {
+    "id": "searching",
+    "title": "Searching",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "competitive-programming"
+  },
+  {
+    "id": "binary-search",
+    "title": "Binary Search",
+    "description": "Use a monotone condition to repeatedly discard half of an ordered search interval.",
+    "category": "Competitive Programming",
+    "parent": "searching"
+  },
+  {
+    "id": "monotone-predicates",
+    "title": "Monotone Predicates",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "binary-search"
+  },
+  {
+    "id": "comparison-sorting",
+    "title": "Comparison Sorting",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "sorting"
+  },
+  {
+    "id": "merge-sort",
+    "title": "Merge Sort",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "comparison-sorting"
+  },
+  {
+    "id": "greedy-algorithms",
+    "title": "Greedy Algorithms",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "competitive-programming"
+  },
+  {
+    "id": "exchange-arguments",
+    "title": "Exchange Arguments",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "greedy-algorithms"
+  },
+  {
+    "id": "interval-scheduling",
+    "title": "Interval Scheduling",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "exchange-arguments"
+  },
+  {
+    "id": "state-transitions",
+    "title": "State Transitions",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "dynamic-programming"
+  },
+  {
+    "id": "memoization",
+    "title": "Memoization",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "state-transitions"
+  },
+  {
+    "id": "tree-traversals",
+    "title": "Tree Traversals",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "trees"
+  },
+  {
+    "id": "postorder",
+    "title": "Postorder",
+    "description": "",
+    "category": "Computer Science",
+    "parent": "tree-traversals"
+  },
+  {
+    "id": "number-theory",
+    "title": "Number Theory",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "competitive-programming"
+  },
+  {
+    "id": "modular-arithmetic",
+    "title": "Modular Arithmetic",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "number-theory"
+  },
+  {
+    "id": "modular-inverses",
+    "title": "Modular Inverses",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "modular-arithmetic"
+  },
+  {
+    "id": "binomial-coefficients",
+    "title": "Binomial Coefficients",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "combinatorics"
+  },
+  {
+    "id": "pascal-s-identity",
+    "title": "Pascal\u2019s Identity",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "binomial-coefficients"
+  },
+  {
+    "id": "string-algorithms",
+    "title": "String Algorithms",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "competitive-programming"
+  },
+  {
+    "id": "prefix-function",
+    "title": "Prefix Function",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "string-algorithms"
+  },
+  {
+    "id": "kmp-matching",
+    "title": "KMP Matching",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "prefix-function"
+  },
+  {
+    "id": "range-queries",
+    "title": "Range Queries",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "competitive-programming"
+  },
+  {
+    "id": "segment-trees",
+    "title": "Segment Trees",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "range-queries"
+  },
+  {
+    "id": "lazy-propagation",
+    "title": "Lazy Propagation",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "segment-trees"
+  },
+  {
+    "id": "advanced-data-structures",
+    "title": "Advanced Data Structures",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "competitive-programming"
+  },
+  {
+    "id": "disjoint-set-union",
+    "title": "Disjoint Set Union",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "advanced-data-structures"
+  },
+  {
+    "id": "path-compression",
+    "title": "Path Compression",
+    "description": "",
+    "category": "Competitive Programming",
+    "parent": "disjoint-set-union"
+  },
+  {
+    "id": "time-series-analysis",
+    "title": "Time-Series Analysis",
+    "description": "Analyzing ordered observations, temporal dependence and forecasting structure.",
+    "category": "Mathematics and Statistics",
+    "parent": "statistics"
+  },
+  {
+    "id": "autocorrelation",
+    "title": "Autocorrelation",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "time-series-analysis"
+  },
+  {
+    "id": "lagged-observations",
+    "title": "Lagged Observations",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "autocorrelation"
+  },
+  {
+    "id": "statistical-modeling",
+    "title": "Statistical Modeling",
+    "description": "Representing relationships and uncertainty in empirical and scientific data.",
+    "category": "Mathematics and Statistics",
+    "parent": "statistics"
+  },
+  {
+    "id": "regression",
+    "title": "Regression",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "statistical-modeling"
+  },
+  {
+    "id": "residual-analysis",
+    "title": "Residual Analysis",
+    "description": "",
+    "category": "Mathematics and Statistics",
+    "parent": "regression"
+  },
+  {
+    "id": "projects-and-experimentation",
+    "title": "Projects and Experimentation",
+    "description": "Explore the subjects and their connections.",
+    "category": "Projects and Experimentation",
+    "parent": null
+  },
+  {
+    "id": "crystal-growth",
+    "title": "Crystal Growth",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "snowflake-generator"
+  },
+  {
+    "id": "hexagonal-lattices",
+    "title": "Hexagonal Lattices",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "crystal-growth"
+  },
+  {
+    "id": "mirror-drawing",
+    "title": "Mirror Drawing",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "snowflake-generator"
+  },
+  {
+    "id": "procedural-geometry",
+    "title": "Procedural Geometry",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "generative-art"
+  },
+  {
+    "id": "rotational-symmetry",
+    "title": "Rotational Symmetry",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "procedural-geometry"
+  },
+  {
+    "id": "simulations",
+    "title": "Simulations",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "projects-and-experimentation"
+  },
+  {
+    "id": "discrete-simulation",
+    "title": "Discrete Simulation",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "simulations"
+  },
+  {
+    "id": "time-stepping",
+    "title": "Time Stepping",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "discrete-simulation"
+  },
+  {
+    "id": "creative-coding",
+    "title": "Creative Coding",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "projects-and-experimentation"
+  },
+  {
+    "id": "interactive-drawing",
+    "title": "Interactive Drawing",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "creative-coding"
+  },
+  {
+    "id": "pointer-input",
+    "title": "Pointer Input",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "interactive-drawing"
+  },
+  {
+    "id": "personal-software-projects",
+    "title": "Personal Software Projects",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "projects-and-experimentation"
+  },
+  {
+    "id": "project-documentation",
+    "title": "Project Documentation",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "personal-software-projects"
+  },
+  {
+    "id": "run-instructions",
+    "title": "Run Instructions",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "project-documentation"
+  },
+  {
+    "id": "research-experiments",
+    "title": "Research Experiments",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "projects-and-experimentation"
+  },
+  {
+    "id": "reproducibility",
+    "title": "Reproducibility",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "research-experiments"
+  },
+  {
+    "id": "random-seeds",
+    "title": "Random Seeds",
+    "description": "",
+    "category": "Projects and Experimentation",
+    "parent": "reproducibility"
+  },
+  {
+    "id": "stochastic-processes",
+    "title": "Stochastic Processes",
+    "description": "Random variables evolving over time or space.",
+    "category": "Mathematics and Statistics",
+    "parent": "probability"
+  },
+  {
+    "id": "point-processes",
+    "title": "Point Processes",
+    "description": "Random collections of isolated events in time or space.",
+    "category": "Mathematics and Statistics",
+    "parent": "stochastic-processes"
+  },
+  {
+    "id": "queueing-theory",
+    "title": "Queueing Theory",
+    "description": "Mathematical analysis of waiting lines, arrival rates and service capacity.",
+    "category": "Mathematics and Statistics",
+    "parent": "stochastic-processes"
+  },
+  {
+    "id": "monte-carlo-methods",
+    "title": "Monte Carlo Methods",
+    "description": "Estimating integrals, expectations and distributions through repeated random sampling.",
+    "category": "Mathematics and Statistics",
+    "parent": "probability"
+  },
+  {
+    "id": "covariance-and-correlation",
+    "title": "Covariance and Correlation",
+    "description": "Measuring linear co-variation and normalized dependence between variables.",
+    "category": "Mathematics and Statistics",
+    "parent": "statistics"
+  },
+  {
+    "id": "constrained-optimization",
+    "title": "Constrained Optimization",
+    "description": "Minimizing or maximizing objectives subject to equality and inequality constraints.",
+    "category": "Mathematics and Statistics",
+    "parent": "optimization"
+  },
+  {
+    "id": "quadratic-programming",
+    "title": "Quadratic Programming",
+    "description": "Optimizing quadratic objectives subject to linear constraints.",
+    "category": "Mathematics and Statistics",
+    "parent": "convex-optimization"
+  },
+  {
+    "id": "differential-equations",
+    "title": "Differential Equations",
+    "description": "Relating functions to their rates of change across continuous systems.",
+    "category": "Mathematics and Statistics",
+    "parent": "mathematics"
+  },
+  {
+    "id": "applied-mathematics",
+    "title": "Applied Mathematics",
+    "description": "Formulating and solving mathematical problems arising in science and engineering.",
+    "category": "Mathematics and Statistics",
+    "parent": "mathematics"
+  },
+  {
+    "id": "mathematical-modeling",
+    "title": "Mathematical Modeling",
+    "description": "Translating physical, biological or computational systems into formal equations.",
+    "category": "Mathematics and Statistics",
+    "parent": "applied-mathematics"
+  },
+  {
+    "id": "parallel-computing",
+    "title": "Parallel Computing",
+    "description": "Decomposing computations to execute simultaneously across multiple processors.",
+    "category": "Computer Science",
+    "parent": "concurrency"
+  },
+  {
+    "id": "low-latency-systems",
+    "title": "Low-Latency Systems",
+    "description": "Designing software and memory layouts for predictable, minimal response time.",
+    "category": "Computer Science",
+    "parent": "computer-architecture"
+  },
+  {
+    "id": "performance-engineering",
+    "title": "Performance Engineering",
+    "description": "Measuring and reducing execution time, memory traffic and contention.",
+    "category": "Computer Science",
+    "parent": "software-engineering"
+  },
+  {
+    "id": "network-programming",
+    "title": "Network Programming",
+    "description": "Building reliable socket communication and protocol implementations.",
+    "category": "Computer Science",
+    "parent": "computer-networks"
+  },
+  {
+    "id": "event-driven-systems",
+    "title": "Event-Driven Systems",
+    "description": "Structuring reactive software around asynchronous event streams and handlers.",
+    "category": "Computer Science",
+    "parent": "distributed-systems"
+  }
+]

@@ -1,0 +1,362 @@
+[
+  {
+    "from": "algorithms",
+    "to": "data-structures-and-algorithms",
+    "type": "related concept"
+  },
+  {
+    "from": "algorithms",
+    "to": "graph-theory",
+    "type": "related concept"
+  },
+  {
+    "from": "algorithms",
+    "to": "recursion",
+    "type": "related concept"
+  },
+  {
+    "from": "data-structures-and-algorithms",
+    "to": "c-",
+    "type": "related concept"
+  },
+  {
+    "from": "data-structures-and-algorithms",
+    "to": "competitive-programming",
+    "type": "related concept"
+  },
+  {
+    "from": "operating-systems",
+    "to": "linux",
+    "type": "related concept"
+  },
+  {
+    "from": "operating-systems",
+    "to": "c-",
+    "type": "related concept"
+  },
+  {
+    "from": "operating-systems",
+    "to": "concurrency",
+    "type": "related concept"
+  },
+  {
+    "from": "computer-networks",
+    "to": "operating-systems",
+    "type": "related concept"
+  },
+  {
+    "from": "computer-networks",
+    "to": "graph-theory",
+    "type": "related concept"
+  },
+  {
+    "from": "artificial-intelligence",
+    "to": "python",
+    "type": "related concept"
+  },
+  {
+    "from": "artificial-intelligence",
+    "to": "mathematics",
+    "type": "related concept"
+  },
+  {
+    "from": "artificial-intelligence",
+    "to": "probability",
+    "type": "related concept"
+  },
+  {
+    "from": "artificial-intelligence",
+    "to": "computer-vision",
+    "type": "related concept"
+  },
+  {
+    "from": "database-management-systems",
+    "to": "sql",
+    "type": "related concept"
+  },
+  {
+    "from": "database-management-systems",
+    "to": "data-structures-and-algorithms",
+    "type": "related concept"
+  },
+  {
+    "from": "c-",
+    "to": "concurrency",
+    "type": "related concept"
+  },
+  {
+    "from": "python",
+    "to": "snowflake-generator",
+    "type": "related concept"
+  },
+  {
+    "from": "linux",
+    "to": "concurrency",
+    "type": "related concept"
+  },
+  {
+    "from": "mathematics",
+    "to": "probability",
+    "type": "related concept"
+  },
+  {
+    "from": "mathematics",
+    "to": "computational-geometry",
+    "type": "related concept"
+  },
+  {
+    "from": "mathematics",
+    "to": "graph-theory",
+    "type": "related concept"
+  },
+  {
+    "from": "competitive-programming",
+    "to": "algorithms",
+    "type": "related concept"
+  },
+  {
+    "from": "competitive-programming",
+    "to": "c-",
+    "type": "related concept"
+  },
+  {
+    "from": "snowflake-generator",
+    "to": "computational-geometry",
+    "type": "related concept"
+  },
+  {
+    "from": "snowflake-generator",
+    "to": "generative-art",
+    "type": "related concept"
+  },
+  {
+    "from": "snowflake-generator",
+    "to": "recursion",
+    "type": "related concept"
+  },
+  {
+    "from": "snowflake-generator",
+    "to": "cellular-automata",
+    "type": "related concept"
+  },
+  {
+    "from": "graph-theory",
+    "to": "data-structures-and-algorithms",
+    "type": "related concept"
+  },
+  {
+    "from": "computational-geometry",
+    "to": "generative-art",
+    "type": "related concept"
+  },
+  {
+    "from": "computer-vision",
+    "to": "python",
+    "type": "related concept"
+  },
+  {
+    "from": "computer-vision",
+    "to": "mathematics",
+    "type": "related concept"
+  },
+  {
+    "from": "recursion",
+    "to": "algorithms",
+    "type": "related concept"
+  },
+  {
+    "from": "cellular-automata",
+    "to": "mathematics",
+    "type": "related concept"
+  },
+  {
+    "from": "threads",
+    "to": "synchronization",
+    "type": "related concept"
+  },
+  {
+    "from": "synchronization",
+    "to": "deadlocks",
+    "type": "related concept"
+  },
+  {
+    "from": "processes",
+    "to": "inter-process-communication",
+    "type": "related concept"
+  },
+  {
+    "from": "processes",
+    "to": "memory-management",
+    "type": "related concept"
+  },
+  {
+    "from": "threads",
+    "to": "cpu-scheduling",
+    "type": "related concept"
+  },
+  {
+    "to": "access-control",
+    "type": "subtopic",
+    "from": "information-security"
+  },
+  {
+    "to": "processes",
+    "type": "subtopic",
+    "from": "linux"
+  },
+  {
+    "to": "version-control",
+    "type": "subtopic",
+    "from": "git-and-github"
+  },
+  {
+    "to": "feature-detection",
+    "type": "subtopic",
+    "from": "opencv"
+  },
+  {
+    "to": "transactions",
+    "type": "subtopic",
+    "from": "postgresql"
+  },
+  {
+    "to": "sorting",
+    "type": "subtopic",
+    "from": "competitive-programming"
+  },
+  {
+    "to": "dynamic-programming",
+    "type": "subtopic",
+    "from": "competitive-programming"
+  },
+  {
+    "to": "graph-algorithms",
+    "type": "subtopic",
+    "from": "competitive-programming"
+  },
+  {
+    "to": "trees",
+    "type": "subtopic",
+    "from": "competitive-programming"
+  },
+  {
+    "to": "combinatorics",
+    "type": "subtopic",
+    "from": "competitive-programming"
+  },
+  {
+    "to": "artificial-intelligence",
+    "type": "applied in",
+    "from": "graph-theory"
+  },
+  {
+    "to": "graph-algorithms",
+    "type": "prerequisite",
+    "from": "graph-theory"
+  },
+  {
+    "to": "recursion",
+    "type": "related concept",
+    "from": "dynamic-programming"
+  },
+  {
+    "to": "snowflake-generator",
+    "type": "used in project",
+    "from": "python"
+  },
+  {
+    "to": "python",
+    "type": "implemented using",
+    "from": "snowflake-generator"
+  },
+  {
+    "to": "snowflake-generator",
+    "type": "used in project",
+    "from": "computational-geometry"
+  },
+  {
+    "to": "competitive-programming",
+    "type": "practiced through",
+    "from": "dynamic-programming"
+  },
+  {
+    "from": "snowflake-generator",
+    "to": "simulations",
+    "type": "related concept"
+  },
+  {
+    "from": "snowflake-generator",
+    "to": "hexagonal-lattices",
+    "type": "related concept"
+  },
+  {
+    "from": "statistical-modeling",
+    "to": "python",
+    "type": "related concept"
+  },
+  {
+    "from": "numerical-methods",
+    "to": "python",
+    "type": "related concept"
+  },
+  {
+    "from": "linear-regression",
+    "to": "regression",
+    "type": "related concept"
+  },
+  {
+    "from": "stochastic-processes",
+    "to": "time-series-analysis",
+    "type": "related concept"
+  },
+  {
+    "from": "probability",
+    "to": "statistics",
+    "type": "prerequisite"
+  },
+  {
+    "from": "linear-algebra",
+    "to": "optimization",
+    "type": "prerequisite"
+  },
+  {
+    "from": "calculus",
+    "to": "differential-equations",
+    "type": "prerequisite"
+  },
+  {
+    "from": "differential-equations",
+    "to": "mathematical-modeling",
+    "type": "applied in"
+  },
+  {
+    "from": "monte-carlo-methods",
+    "to": "simulations",
+    "type": "applied in"
+  },
+  {
+    "from": "low-latency-systems",
+    "to": "cache-locality",
+    "type": "related concept"
+  },
+  {
+    "from": "performance-engineering",
+    "to": "memory-hierarchy",
+    "type": "related concept"
+  },
+  {
+    "from": "parallel-computing",
+    "to": "threads",
+    "type": "related concept"
+  },
+  {
+    "from": "network-programming",
+    "to": "transport-layer",
+    "type": "related concept"
+  },
+  {
+    "from": "event-driven-systems",
+    "to": "asynchronous-execution",
+    "type": "related concept"
+  }
+]

@@ -1,0 +1,530 @@
+[
+  {
+    "id": "mit",
+    "title": "Introduction to Algorithms",
+    "author": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/",
+    "type": "Lecture notes",
+    "description": "Lecture sequence on data structures, traversal, shortest paths and dynamic programming.",
+    "topics": [
+      "data-structures-and-algorithms",
+      "design-and-analysis-of-algorithms",
+      "dynamic-programming",
+      "graph-algorithms",
+      "shortest-paths"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10",
+    "license": "CC BY-NC-SA, except where noted by MIT OpenCourseWare"
+  },
+  {
+    "id": "ods",
+    "title": "Open Data Structures",
+    "author": "Pat Morin",
+    "url": "https://opendatastructures.org/",
+    "type": "Textbook",
+    "description": "Open textbook covering implementations and analysis of fundamental data structures.",
+    "topics": [
+      "data-structures-and-algorithms",
+      "trees",
+      "advanced-data-structures"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "cs61b",
+    "title": "CS 61B \u00b7 Fall 2026 course calendar",
+    "author": "UC Berkeley",
+    "url": "https://fa26.datastructur.es/",
+    "type": "Course",
+    "description": "Course materials for implementation and analysis of data structures.",
+    "topics": [
+      "data-structures-and-algorithms",
+      "object-oriented-programming"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "cses",
+    "title": "CSES Problem Set",
+    "author": "CSES",
+    "url": "https://cses.fi/problemset/",
+    "type": "Exercises",
+    "description": "Practice collections grouped by algorithmic technique.",
+    "topics": [
+      "competitive-programming",
+      "dynamic-programming",
+      "graph-algorithms",
+      "range-queries",
+      "string-algorithms",
+      "searching",
+      "sorting",
+      "implementation",
+      "binary-search",
+      "trees",
+      "combinatorics",
+      "number-theory"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "knap",
+    "title": "Knapsack Problem",
+    "author": "CP-Algorithms",
+    "url": "https://cp-algorithms.com/dynamic_programming/knapsack.html",
+    "type": "Article",
+    "description": "Recurrences and iteration order for knapsack variants.",
+    "topics": [
+      "knapsack",
+      "0-1-knapsack"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "algs",
+    "title": "Graph processing",
+    "author": "Princeton University \u00b7 Sedgewick and Wayne",
+    "url": "https://algs4.cs.princeton.edu/40graphs/",
+    "type": "Textbook",
+    "description": "Graph representations, traversals and path algorithms.",
+    "topics": [
+      "graph-theory",
+      "graph-algorithms"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "cp",
+    "title": "Algorithms for Competitive Programming",
+    "author": "CP-Algorithms",
+    "url": "https://cp-algorithms.com/",
+    "type": "Reference",
+    "description": "Algorithms, complexity analysis and implementations organized by topic.",
+    "topics": [
+      "competitive-programming",
+      "number-theory",
+      "greedy-algorithms",
+      "binary-search",
+      "computational-geometry"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "os",
+    "title": "Operating Systems: Three Easy Pieces",
+    "author": "University of Wisconsin\u2013Madison \u00b7 Arpaci-Dusseau and Arpaci-Dusseau",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+    "type": "Textbook",
+    "description": "Virtualization, concurrency and persistence, with scheduling chapters.",
+    "topics": [
+      "operating-systems",
+      "concurrency",
+      "parallel-computing"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "net",
+    "title": "Introduction to Computer Communication Networks",
+    "author": "University of Washington",
+    "url": "https://courses.cs.washington.edu/courses/cse461/",
+    "type": "Course outline",
+    "description": "Protocol layers, routing and transport.",
+    "topics": [
+      "computer-networks",
+      "network-programming"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ml",
+    "title": "Machine Learning",
+    "author": "Stanford Engineering Everywhere",
+    "url": "https://see.stanford.edu/Course/CS229",
+    "type": "Course",
+    "description": "Statistical learning, supervised learning and inference.",
+    "topics": [
+      "machine-learning",
+      "statistical-modeling"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "cs50",
+    "title": "CS50x",
+    "author": "Harvard University",
+    "url": "https://cs50.harvard.edu/x/",
+    "type": "Course",
+    "description": "Introductory computing with C, Python, SQL and web programming.",
+    "topics": [
+      "c",
+      "python",
+      "web-development",
+      "sql"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "cmu",
+    "title": "Introduction to Computer Systems",
+    "author": "Carnegie Mellon University",
+    "url": "https://www.cs.cmu.edu/~213/",
+    "type": "Course",
+    "description": "Machine-level programs, memory, networking and concurrency.",
+    "topics": [
+      "computer-architecture",
+      "operating-systems",
+      "low-latency-systems",
+      "performance-engineering"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "arm",
+    "title": "Embedded System Design with ARM",
+    "author": "IIT Kharagpur \u00b7 NPTEL",
+    "url": "https://onlinecourses.nptel.ac.in/noc25_cs29/preview",
+    "type": "Course outline",
+    "description": "ARM microcontrollers and sensor and actuator interfacing.",
+    "topics": [
+      "embedded-systems",
+      "sensors-and-microcontrollers",
+      "internet-of-things",
+      "digital-design"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "missing",
+    "title": "The Missing Semester of Your CS Education",
+    "author": "MIT Missing Semester instructors",
+    "url": "https://missing.csail.mit.edu/",
+    "type": "Lectures",
+    "description": "Command-line tools, editors and version control.",
+    "topics": [
+      "linux",
+      "git-and-github",
+      "vim-and-neovim",
+      "software-engineering"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-15",
+    "title": "Python tutorial",
+    "author": "Python Software Foundation",
+    "url": "https://docs.python.org/3/tutorial/",
+    "type": "Reference",
+    "description": "Python tutorial with material relevant to Python.",
+    "topics": [
+      "python"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-16",
+    "title": "The Rust Programming Language",
+    "author": "Rust project",
+    "url": "https://doc.rust-lang.org/book/",
+    "type": "Reference",
+    "description": "The Rust Programming Language with material relevant to Rust.",
+    "topics": [
+      "rust"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-17",
+    "title": "JavaScript Guide",
+    "author": "MDN contributors",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+    "type": "Reference",
+    "description": "JavaScript Guide with material relevant to JavaScript.",
+    "topics": [
+      "javascript"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-18",
+    "title": "PostgreSQL manuals",
+    "author": "PostgreSQL Global Development Group",
+    "url": "https://www.postgresql.org/docs/current/",
+    "type": "Reference",
+    "description": "PostgreSQL manuals with material relevant to PostgreSQL.",
+    "topics": [
+      "postgresql",
+      "sql",
+      "database-management-systems"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-19",
+    "title": "OpenCV tutorials",
+    "author": "OpenCV",
+    "url": "https://docs.opencv.org/4.x/d9/df8/tutorial_root.html",
+    "type": "Reference",
+    "description": "OpenCV tutorials with material relevant to OpenCV.",
+    "topics": [
+      "opencv",
+      "computer-vision",
+      "digital-image-processing"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-20",
+    "title": "q reference",
+    "author": "KX",
+    "url": "https://code.kx.com/q/",
+    "type": "Reference",
+    "description": "q reference with material relevant to kdb+.",
+    "topics": [
+      "kdb"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-21",
+    "title": "MATLAB documentation",
+    "author": "MathWorks",
+    "url": "https://www.mathworks.com/help/matlab/",
+    "type": "Reference",
+    "description": "MATLAB documentation with material relevant to MATLAB.",
+    "topics": [
+      "matlab"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-22",
+    "title": "Convex Optimization",
+    "author": "Stanford \u00b7 Boyd and Vandenberghe",
+    "url": "https://web.stanford.edu/~boyd/cvxbook/",
+    "type": "Reference",
+    "description": "Convex Optimization with material relevant to Optimization.",
+    "topics": [
+      "optimization",
+      "convex-optimization",
+      "constrained-optimization"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-23",
+    "title": "Mathematics for Computer Science",
+    "author": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+    "type": "Reference",
+    "description": "Mathematics for Computer Science with material relevant to Discrete Mathematics.",
+    "topics": [
+      "discrete-mathematics",
+      "graph-theory",
+      "probability"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10",
+    "license": "CC BY-NC-SA, except where noted by MIT OpenCourseWare"
+  },
+  {
+    "id": "ref-24",
+    "title": "Introduction to Applied Linear Algebra",
+    "author": "Boyd and Vandenberghe",
+    "url": "https://web.stanford.edu/~boyd/vmls/",
+    "type": "Reference",
+    "description": "Introduction to Applied Linear Algebra with material relevant to Linear Algebra.",
+    "topics": [
+      "linear-algebra",
+      "numerical-methods",
+      "linear-systems"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-25",
+    "title": "Forecasting: Principles and Practice",
+    "author": "Hyndman and Athanasopoulos",
+    "url": "https://otexts.com/fpp3/",
+    "type": "Reference",
+    "description": "Forecasting: Principles and Practice with material relevant to Time-Series Analysis.",
+    "topics": [
+      "time-series-analysis",
+      "statistics"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-26",
+    "title": "Distributed Systems",
+    "author": "MIT PDOS",
+    "url": "https://pdos.csail.mit.edu/6.824/",
+    "type": "Reference",
+    "description": "Distributed Systems with material relevant to Distributed Systems.",
+    "topics": [
+      "distributed-systems"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-27",
+    "title": "AI materials",
+    "author": "UC Berkeley",
+    "url": "https://inst.eecs.berkeley.edu/~cs188/",
+    "type": "Reference",
+    "description": "AI materials with material relevant to Artificial Intelligence.",
+    "topics": [
+      "artificial-intelligence"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-28",
+    "title": "p5.js Reference",
+    "author": "Processing Foundation",
+    "url": "https://p5js.org/reference/",
+    "type": "Reference",
+    "description": "p5.js Reference with material relevant to Creative Coding.",
+    "topics": [
+      "creative-coding",
+      "generative-art"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "ref-29",
+    "title": "C++ reference",
+    "author": "cppreference contributors",
+    "url": "https://en.cppreference.com/w/",
+    "type": "Reference",
+    "description": "C++ reference with material relevant to C++.",
+    "topics": [
+      "c-"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "calc",
+    "title": "Single Variable Calculus",
+    "author": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+    "type": "Course",
+    "description": "Differentiation, integration and their applications.",
+    "topics": [
+      "calculus"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10",
+    "license": "CC BY-NC-SA, except where noted by MIT OpenCourseWare"
+  },
+  {
+    "id": "security",
+    "title": "Introduction to Cybersecurity",
+    "author": "Harvard University",
+    "url": "https://cs50.harvard.edu/cybersecurity/",
+    "type": "Course",
+    "description": "Defensive principles for accounts, data, systems and software.",
+    "topics": [
+      "information-security"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "cloud",
+    "title": "Kubernetes overview",
+    "author": "Kubernetes project",
+    "url": "https://kubernetes.io/docs/concepts/overview/",
+    "type": "Documentation",
+    "description": "Container orchestration and scaling application workloads.",
+    "topics": [
+      "cloud-computing"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "rng",
+    "title": "Random sampling",
+    "author": "NumPy project",
+    "url": "https://numpy.org/doc/stable/reference/random/index.html",
+    "type": "Documentation",
+    "description": "Random generators and repeatable sampling for computer experiments.",
+    "topics": [
+      "simulations",
+      "research-experiments",
+      "reproducibility",
+      "monte-carlo-methods"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "readme",
+    "title": "About READMEs",
+    "author": "GitHub Docs",
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+    "type": "Documentation",
+    "description": "Guidance for documenting setup and use of a repository.",
+    "topics": [
+      "personal-software-projects"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "bookshop",
+    "title": "Book Shop",
+    "author": "CSES",
+    "url": "https://cses.fi/problemset/task/1158/",
+    "type": "Practice problem",
+    "description": "Select books under a budget with at most one copy of each book.",
+    "topics": [
+      "0-1-knapsack",
+      "dynamic-programming"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  },
+  {
+    "id": "route",
+    "title": "Message Route",
+    "author": "CSES",
+    "url": "https://cses.fi/problemset/task/1667/",
+    "type": "Practice problem",
+    "description": "Find a minimum-hop route in an unweighted network.",
+    "topics": [
+      "breadth-first-search",
+      "graph-algorithms"
+    ],
+    "added": "2026-12-10",
+    "verified": "2026-12-10"
+  }
+]

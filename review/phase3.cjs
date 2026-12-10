@@ -1,0 +1,41 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+(async () => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  try {
+    const page = await browser.newPage({viewport:{width:1440,height:900}});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    const url='http://127.0.0.1:5173';
+    await page.goto(url+'/knowledge/data-structures-and-algorithms');
+    await page.waitForTimeout(1500);
+    await page.screenshot({animations:'disabled',path:path.join(__dirname,'phase3-labels.png')});
+    console.log('Graph cadence',await page.locator('footer').innerText());
+    await page.getByRole('button',{name:/Read dossier/}).click();
+    await page.locator('.topicLinks button').filter({hasText:'Dynamic Programming'}).click();
+    await page.waitForURL('**/dynamic-programming/dossier');
+    assert(await page.getByText(/No dated practice records/).isVisible());
+    await page.screenshot({animations:'disabled',path:path.join(__dirname,'phase3-dp.png')});
+    await page.locator('.topicLinks button').filter({hasText:'Knapsack'}).click();
+    await page.locator('.topicLinks button').filter({hasText:'0/1 Knapsack'}).click();
+    await page.goBack();await page.waitForURL('**/knapsack/dossier');
+    await page.getByTitle('Return to full organism').click();
+    await page.waitForURL('**/universe');
+    await page.goto(url+'/knowledge/competitive-programming/dossier');
+    await page.getByLabel('Measure').selectOption('Cumulative solves');
+    await page.locator('.instrument').scrollIntoViewIfNeeded();
+    await page.locator('.heat [data-level="1"]').first().click();
+    await page.screenshot({animations:'disabled',path:path.join(__dirname,'phase3-activity.png')});
+    await page.getByLabel('Range',{exact:true}).selectOption('30');
+    await page.getByLabel('Interval').selectOption('Week');
+    await page.getByLabel('Measure').selectOption('Contest rating');
+    await page.getByLabel('Source').selectOption('Codeforces');
+    assert.equal(await page.locator('.heat button').count(),30);
+    await page.goto(url+'/knowledge/graph-algorithms/dossier');
+    assert(await page.getByRole('link',{name:/Graph processing/}).isVisible());
+    await page.setViewportSize({width:390,height:844});await page.waitForTimeout(500);
+    await page.screenshot({animations:'disabled',path:path.join(__dirname,'phase3-mobile.png')});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    assert.deepEqual(errors,[]);console.log('Dossier routes, history, minimap, topic resources, genuine sparse records, charts, heatmap and mobile passed.');
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
