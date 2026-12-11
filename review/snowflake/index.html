@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Snowflake — isolated engineering harness</title>
+    <style>
+      body {
+        margin: 0;
+        background: #080e10;
+        color: #dce5e7;
+        font: 13px monospace;
+      }
+      #harness-tools {
+        padding: 12px;
+      }
+      button {
+        font: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="harness-tools">
+      <button id="mount">Mount simulator</button>
+      <button id="unmount">Unmount simulator</button>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="./harness.tsx"></script>
+  </body>
+</html>

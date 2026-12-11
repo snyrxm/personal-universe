@@ -4,6 +4,8 @@ dist/
 .pnpm-store/
 __pycache__/
 *.py[cod]
+.venv/
+venv/
 .env
 .env.*
 .dev.vars

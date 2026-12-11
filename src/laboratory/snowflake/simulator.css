@@ -1,0 +1,240 @@
+.snowflake-simulator {
+  --sf-ink: #dce5e7;
+  --sf-muted: #9daeb3;
+  --sf-rule: #2a393e;
+  --sf-accent: #a3c8c7;
+  color: var(--sf-ink);
+  background: #080e10;
+  font:
+    12px/1.5 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  max-width: 100%;
+  min-width: 0;
+  color-scheme: dark;
+}
+.snowflake-simulator * {
+  box-sizing: border-box;
+}
+.snowflake-simulator button,
+.snowflake-simulator input,
+.snowflake-simulator select {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  border-radius: 0;
+}
+.snowflake-simulator button {
+  background: transparent;
+  border: 1px solid var(--sf-rule);
+  padding: 7px 10px;
+  cursor: pointer;
+  text-align: left;
+}
+.snowflake-simulator button:hover,
+.snowflake-simulator button[aria-pressed="true"] {
+  background: #17252a;
+  border-color: #719396;
+  color: #ecf9f8;
+}
+.snowflake-simulator button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.snowflake-simulator :focus-visible {
+  outline: 2px solid var(--sf-accent);
+  outline-offset: 3px;
+}
+.snowflake-simulator input,
+.snowflake-simulator select {
+  background: #10191d;
+  border: 1px solid var(--sf-rule);
+  padding: 6px;
+  min-width: 0;
+}
+.snowflake-simulator input[type="range"] {
+  padding: 0;
+  width: 100%;
+  accent-color: var(--sf-accent);
+}
+.snowflake-simulator input[type="checkbox"] {
+  accent-color: var(--sf-accent);
+  margin-right: 7px;
+}
+.snowflake-simulator .sf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--sf-rule);
+}
+.snowflake-simulator .sf-toolbar > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.snowflake-simulator .sf-toolbar > span {
+  font-size: 10px;
+  color: var(--sf-muted);
+  letter-spacing: 0.08em;
+}
+.snowflake-simulator .sf-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 285px;
+  min-height: 600px;
+}
+.snowflake-simulator .sf-field {
+  position: relative;
+  min-width: 0;
+  align-self: start;
+  position: sticky;
+  top: 0;
+}
+.snowflake-simulator canvas {
+  display: block;
+  width: 100%;
+  height: clamp(380px, 65vh, 800px);
+  outline-offset: -3px;
+}
+.snowflake-simulator .sf-camera {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+}
+.snowflake-simulator .sf-touch {
+  display: block;
+  padding: 0 16px 8px;
+  color: var(--sf-muted);
+}
+.snowflake-simulator .sf-readout {
+  display: block;
+  padding: 6px 16px 18px;
+  color: var(--sf-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.snowflake-simulator .sf-controls {
+  position: static;
+  background: transparent;
+  width: auto;
+  max-height: 760px;
+  overflow: auto;
+  padding: 16px 20px;
+  border: 0;
+  border-left: 1px solid var(--sf-rule);
+  z-index: auto;
+}
+.snowflake-simulator .sf-controls > label {
+  display: block;
+  margin: 0 0 16px;
+}
+.snowflake-simulator label > select,
+.snowflake-simulator .sf-seed input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.snowflake-simulator .sf-param {
+  margin: 16px 0;
+}
+.snowflake-simulator .sf-param label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.snowflake-simulator .sf-param input[type="number"] {
+  width: 76px;
+}
+.snowflake-simulator .sf-param input[type="range"] {
+  margin-top: 8px;
+}
+.snowflake-simulator .sf-checks label {
+  display: block;
+  margin: 9px 0;
+}
+.snowflake-simulator .sf-actions,
+.snowflake-simulator .sf-seed {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.snowflake-simulator .sf-seed label {
+  width: 100%;
+}
+.snowflake-simulator .sf-note {
+  font-size: 11px;
+  color: var(--sf-muted);
+}
+.snowflake-simulator .sf-exports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid var(--sf-rule);
+  padding-top: 18px;
+  margin-top: 20px;
+}
+.snowflake-simulator .sf-exports label {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+.snowflake-simulator .sf-exports input {
+  width: 100%;
+  margin-top: 6px;
+}
+.snowflake-simulator .sf-message {
+  padding: 12px 16px;
+  margin: 0;
+  border-top: 1px solid var(--sf-rule);
+  min-height: 45px;
+}
+.snowflake-simulator .sf-help {
+  padding: 12px 16px 20px;
+  color: var(--sf-muted);
+}
+.snowflake-simulator summary {
+  cursor: pointer;
+  color: var(--sf-ink);
+}
+.snowflake-simulator .sf-help p {
+  max-width: 80ch;
+}
+@media (max-width: 800px) {
+  .snowflake-simulator .sf-workspace {
+    grid-template-columns: 1fr;
+  }
+  .snowflake-simulator .sf-field {
+    position: relative;
+  }
+  .snowflake-simulator .sf-controls {
+    border-left: 0;
+    border-top: 1px solid var(--sf-rule);
+    max-height: none;
+  }
+  .snowflake-simulator canvas {
+    height: 420px;
+  }
+  .snowflake-simulator button {
+    min-height: 42px;
+  }
+  .snowflake-simulator input:not([type="checkbox"]):not([type="range"]),
+  .snowflake-simulator select {
+    min-height: 42px;
+  }
+  .snowflake-simulator .sf-toolbar {
+    padding: 12px;
+  }
+  .snowflake-simulator .sf-toolbar > div {
+    gap: 4px;
+  }
+  .snowflake-simulator .sf-toolbar button {
+    font-size: 11px;
+    padding: 7px;
+  }
+}

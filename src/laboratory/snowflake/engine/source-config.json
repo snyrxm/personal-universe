@@ -1,0 +1,429 @@
+{
+  "draw": {
+    "defaults": {
+      "symmetry": 6,
+      "line_width": 3.0,
+      "mirror": true,
+      "constrain": true,
+      "snap": false
+    },
+    "params": [
+      {
+        "name": "symmetry",
+        "label": "Symmetry (N)",
+        "minimum": 2,
+        "maximum": 12,
+        "step": 1,
+        "is_int": true,
+        "fmt": "{:d}",
+        "help": "Number of rotated copies",
+        "curve": 1.0
+      },
+      {
+        "name": "line_width",
+        "label": "Line thickness",
+        "minimum": 1.0,
+        "maximum": 12.0,
+        "step": 0.5,
+        "is_int": false,
+        "fmt": "{:.1f}",
+        "help": "",
+        "curve": 1.0
+      }
+    ],
+    "presets": {
+      "Snowflake (6)": {
+        "symmetry": 6,
+        "mirror": true
+      },
+      "Square (4)": {
+        "symmetry": 4,
+        "mirror": true
+      },
+      "Star (5)": {
+        "symmetry": 5,
+        "mirror": true
+      },
+      "Pinwheel (8)": {
+        "symmetry": 8,
+        "mirror": false
+      }
+    }
+  },
+  "procedural": {
+    "defaults": {
+      "symmetry": 6,
+      "depth": 3,
+      "branch_sites": 4,
+      "branch_length": 0.42,
+      "branch_angle": 60.0,
+      "branch_probability": 0.8,
+      "length_decay": 0.35,
+      "angle_variation": 4.0,
+      "randomness": 0.25,
+      "thickness": 3.0,
+      "core_radius": 0.12,
+      "arm_length": 1.0,
+      "seed": 2026
+    },
+    "params": [
+      {
+        "name": "symmetry",
+        "label": "Symmetry (N)",
+        "minimum": 2,
+        "maximum": 12,
+        "step": 1,
+        "is_int": true,
+        "fmt": "{:d}",
+        "help": "",
+        "curve": 1.0
+      },
+      {
+        "name": "depth",
+        "label": "Recursion depth",
+        "minimum": 0,
+        "maximum": 6,
+        "step": 1,
+        "is_int": true,
+        "fmt": "{:d}",
+        "help": "Levels of sub-branching",
+        "curve": 1.0
+      },
+      {
+        "name": "branch_sites",
+        "label": "Branches per level",
+        "minimum": 1,
+        "maximum": 8,
+        "step": 1,
+        "is_int": true,
+        "fmt": "{:d}",
+        "help": "",
+        "curve": 1.0
+      },
+      {
+        "name": "branch_length",
+        "label": "Branch length",
+        "minimum": 0.05,
+        "maximum": 0.9,
+        "step": 0.01,
+        "is_int": false,
+        "fmt": "{:.2f}",
+        "help": "Side-branch length relative to the main arm",
+        "curve": 1.0
+      },
+      {
+        "name": "branch_angle",
+        "label": "Branch angle",
+        "minimum": 10.0,
+        "maximum": 85.0,
+        "step": 1.0,
+        "is_int": false,
+        "fmt": "{:.0f}\u00b0",
+        "help": "",
+        "curve": 1.0
+      },
+      {
+        "name": "branch_probability",
+        "label": "Branch probability",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "step": 0.01,
+        "is_int": false,
+        "fmt": "{:.2f}",
+        "help": "",
+        "curve": 1.0
+      },
+      {
+        "name": "length_decay",
+        "label": "Length decay",
+        "minimum": 0.1,
+        "maximum": 0.9,
+        "step": 0.01,
+        "is_int": false,
+        "fmt": "{:.2f}",
+        "help": "Sub-branch length relative to its parent branch (deeper levels)",
+        "curve": 1.0
+      },
+      {
+        "name": "angle_variation",
+        "label": "Angle variation",
+        "minimum": 0.0,
+        "maximum": 30.0,
+        "step": 0.5,
+        "is_int": false,
+        "fmt": "{:.1f}\u00b0",
+        "help": "",
+        "curve": 1.0
+      },
+      {
+        "name": "randomness",
+        "label": "Randomness",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "step": 0.01,
+        "is_int": false,
+        "fmt": "{:.2f}",
+        "help": "Jitter of branch positions and lengths",
+        "curve": 1.0
+      },
+      {
+        "name": "thickness",
+        "label": "Thickness",
+        "minimum": 0.5,
+        "maximum": 10.0,
+        "step": 0.25,
+        "is_int": false,
+        "fmt": "{:.2f}",
+        "help": "",
+        "curve": 1.0
+      },
+      {
+        "name": "core_radius",
+        "label": "Central plate",
+        "minimum": 0.0,
+        "maximum": 0.5,
+        "step": 0.01,
+        "is_int": false,
+        "fmt": "{:.2f}",
+        "help": "",
+        "curve": 1.0
+      }
+    ],
+    "presets": {
+      "Classic Snowflake": {
+        "symmetry": 6,
+        "depth": 3,
+        "branch_sites": 4,
+        "branch_length": 0.42,
+        "branch_angle": 60.0,
+        "branch_probability": 0.8,
+        "length_decay": 0.35,
+        "angle_variation": 4.0,
+        "randomness": 0.25,
+        "thickness": 3.0,
+        "core_radius": 0.12
+      },
+      "Delicate": {
+        "symmetry": 6,
+        "depth": 4,
+        "branch_sites": 3,
+        "branch_length": 0.38,
+        "branch_angle": 55.0,
+        "branch_probability": 0.75,
+        "length_decay": 0.45,
+        "angle_variation": 6.0,
+        "randomness": 0.35,
+        "thickness": 1.5,
+        "core_radius": 0.06
+      },
+      "Dendritic": {
+        "symmetry": 6,
+        "depth": 3,
+        "branch_sites": 5,
+        "branch_length": 0.5,
+        "branch_angle": 60.0,
+        "branch_probability": 0.9,
+        "length_decay": 0.32,
+        "angle_variation": 3.0,
+        "randomness": 0.45,
+        "thickness": 2.25,
+        "core_radius": 0.0
+      },
+      "Plate": {
+        "symmetry": 6,
+        "depth": 1,
+        "branch_sites": 3,
+        "branch_length": 0.22,
+        "branch_angle": 60.0,
+        "branch_probability": 0.7,
+        "length_decay": 0.5,
+        "angle_variation": 0.0,
+        "randomness": 0.1,
+        "thickness": 5.0,
+        "core_radius": 0.42
+      },
+      "Stellar": {
+        "symmetry": 6,
+        "depth": 2,
+        "branch_sites": 5,
+        "branch_length": 0.2,
+        "branch_angle": 60.0,
+        "branch_probability": 1.0,
+        "length_decay": 0.5,
+        "angle_variation": 0.0,
+        "randomness": 0.05,
+        "thickness": 3.5,
+        "core_radius": 0.1
+      }
+    }
+  },
+  "growth": {
+    "defaults": {
+      "supersaturation": 0.5,
+      "attachment": 0.0005,
+      "diffusion": 1.0,
+      "threshold": 1.0,
+      "anisotropy": 0.0,
+      "noise": 0.0,
+      "symmetric_noise": true,
+      "steps_per_frame": 12,
+      "grid_radius": 160,
+      "seed": 2026
+    },
+    "params": [
+      {
+        "name": "supersaturation",
+        "label": "Supersaturation \u03b2",
+        "minimum": 0.05,
+        "maximum": 0.95,
+        "step": 0.01,
+        "is_int": false,
+        "fmt": "{:.2f}",
+        "help": "Background vapour level",
+        "curve": 1.0
+      },
+      {
+        "name": "attachment",
+        "label": "Attachment \u03b3",
+        "minimum": 0.0,
+        "maximum": 0.05,
+        "step": 0.0001,
+        "is_int": false,
+        "fmt": "{:.4f}",
+        "help": "Vapour added to boundary cells per step",
+        "curve": 3.0
+      },
+      {
+        "name": "diffusion",
+        "label": "Diffusion \u03b1",
+        "minimum": 0.1,
+        "maximum": 2.0,
+        "step": 0.05,
+        "is_int": false,
+        "fmt": "{:.2f}",
+        "help": "",
+        "curve": 1.0
+      },
+      {
+        "name": "threshold",
+        "label": "Growth threshold",
+        "minimum": 0.6,
+        "maximum": 1.5,
+        "step": 0.01,
+        "is_int": false,
+        "fmt": "{:.2f}",
+        "help": "Mass at which a cell freezes",
+        "curve": 1.0
+      },
+      {
+        "name": "anisotropy",
+        "label": "Anisotropy",
+        "minimum": -0.9,
+        "maximum": 0.9,
+        "step": 0.01,
+        "is_int": false,
+        "fmt": "{:+.2f}",
+        "help": "Six-fold directional bias of attachment",
+        "curve": 1.0
+      },
+      {
+        "name": "noise",
+        "label": "Irregularity",
+        "minimum": 0.0,
+        "maximum": 0.5,
+        "step": 0.01,
+        "is_int": false,
+        "fmt": "{:.2f}",
+        "help": "Seeded random variation of attachment",
+        "curve": 1.0
+      },
+      {
+        "name": "steps_per_frame",
+        "label": "Speed (steps/frame)",
+        "minimum": 1,
+        "maximum": 60,
+        "step": 1,
+        "is_int": true,
+        "fmt": "{:d}",
+        "help": "",
+        "curve": 1.0
+      },
+      {
+        "name": "grid_radius",
+        "label": "Grid radius (cells)",
+        "minimum": 40,
+        "maximum": 280,
+        "step": 10,
+        "is_int": true,
+        "fmt": "{:d}",
+        "help": "",
+        "curve": 1.0
+      }
+    ],
+    "presets": {
+      "Stellar": {
+        "diffusion": 1.0,
+        "threshold": 1.0,
+        "anisotropy": 0.0,
+        "noise": 0.0,
+        "symmetric_noise": true,
+        "supersaturation": 0.5,
+        "attachment": 0.0005
+      },
+      "Dendritic": {
+        "diffusion": 1.0,
+        "threshold": 1.0,
+        "anisotropy": 0.0,
+        "noise": 0.0,
+        "symmetric_noise": true,
+        "supersaturation": 0.4,
+        "attachment": 0.0005
+      },
+      "Delicate Plate": {
+        "diffusion": 1.0,
+        "threshold": 1.0,
+        "anisotropy": -0.12,
+        "noise": 0.0,
+        "symmetric_noise": true,
+        "supersaturation": 0.35,
+        "attachment": 0.02
+      },
+      "Sectored Plate": {
+        "diffusion": 1.0,
+        "threshold": 1.0,
+        "anisotropy": -0.2,
+        "noise": 0.0,
+        "symmetric_noise": true,
+        "supersaturation": 0.5,
+        "attachment": 0.01
+      },
+      "Branching Crystal": {
+        "diffusion": 1.0,
+        "threshold": 1.0,
+        "anisotropy": 0.0,
+        "noise": 0.2,
+        "symmetric_noise": true,
+        "supersaturation": 0.65,
+        "attachment": 0.006
+      },
+      "Needle Star": {
+        "diffusion": 1.0,
+        "threshold": 1.0,
+        "anisotropy": 0.0,
+        "noise": 0.0,
+        "symmetric_noise": true,
+        "supersaturation": 0.9,
+        "attachment": 0.0
+      },
+      "Wild Fern": {
+        "diffusion": 1.0,
+        "threshold": 1.0,
+        "anisotropy": 0.0,
+        "noise": 0.3,
+        "symmetric_noise": false,
+        "supersaturation": 0.5,
+        "attachment": 0.0005
+      }
+    }
+  }
+}

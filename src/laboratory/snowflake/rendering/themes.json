@@ -1,0 +1,358 @@
+{
+  "Ice": {
+    "name": "Ice",
+    "background": [
+      13,
+      27,
+      46
+    ],
+    "background_edge": [
+      3,
+      7,
+      14
+    ],
+    "crystal_inner": [
+      233,
+      246,
+      255
+    ],
+    "crystal_outer": [
+      127,
+      200,
+      255
+    ],
+    "glow": [
+      61,
+      143,
+      224
+    ],
+    "glow_strength": 0.9,
+    "vapor": [
+      42,
+      93,
+      143
+    ],
+    "guide": [
+      75,
+      108,
+      143
+    ],
+    "wedge": [
+      95,
+      168,
+      255
+    ],
+    "panel": [
+      11,
+      19,
+      32
+    ],
+    "panel_border": [
+      31,
+      48,
+      73
+    ],
+    "widget": [
+      22,
+      36,
+      58
+    ],
+    "widget_hover": [
+      33,
+      53,
+      83
+    ],
+    "text": [
+      219,
+      232,
+      247
+    ],
+    "text_dim": [
+      125,
+      147,
+      173
+    ],
+    "accent": [
+      95,
+      180,
+      255
+    ],
+    "accent_text": [
+      4,
+      18,
+      31
+    ],
+    "warning": [
+      255,
+      184,
+      107
+    ]
+  },
+  "Aurora": {
+    "name": "Aurora",
+    "background": [
+      19,
+      16,
+      42
+    ],
+    "background_edge": [
+      5,
+      4,
+      12
+    ],
+    "crystal_inner": [
+      216,
+      255,
+      241
+    ],
+    "crystal_outer": [
+      176,
+      123,
+      255
+    ],
+    "glow": [
+      47,
+      214,
+      161
+    ],
+    "glow_strength": 0.85,
+    "vapor": [
+      58,
+      42,
+      122
+    ],
+    "guide": [
+      93,
+      84,
+      144
+    ],
+    "wedge": [
+      79,
+      224,
+      176
+    ],
+    "panel": [
+      14,
+      11,
+      31
+    ],
+    "panel_border": [
+      43,
+      35,
+      80
+    ],
+    "widget": [
+      27,
+      22,
+      56
+    ],
+    "widget_hover": [
+      41,
+      33,
+      79
+    ],
+    "text": [
+      236,
+      230,
+      255
+    ],
+    "text_dim": [
+      154,
+      143,
+      196
+    ],
+    "accent": [
+      79,
+      224,
+      176
+    ],
+    "accent_text": [
+      6,
+      26,
+      19
+    ],
+    "warning": [
+      255,
+      184,
+      107
+    ]
+  },
+  "Monochrome": {
+    "name": "Monochrome",
+    "background": [
+      26,
+      26,
+      26
+    ],
+    "background_edge": [
+      5,
+      5,
+      5
+    ],
+    "crystal_inner": [
+      255,
+      255,
+      255
+    ],
+    "crystal_outer": [
+      189,
+      189,
+      189
+    ],
+    "glow": [
+      138,
+      138,
+      138
+    ],
+    "glow_strength": 0.6,
+    "vapor": [
+      74,
+      74,
+      74
+    ],
+    "guide": [
+      92,
+      92,
+      92
+    ],
+    "wedge": [
+      208,
+      208,
+      208
+    ],
+    "panel": [
+      17,
+      17,
+      17
+    ],
+    "panel_border": [
+      44,
+      44,
+      44
+    ],
+    "widget": [
+      30,
+      30,
+      30
+    ],
+    "widget_hover": [
+      44,
+      44,
+      44
+    ],
+    "text": [
+      238,
+      238,
+      238
+    ],
+    "text_dim": [
+      154,
+      154,
+      154
+    ],
+    "accent": [
+      230,
+      230,
+      230
+    ],
+    "accent_text": [
+      17,
+      17,
+      17
+    ],
+    "warning": [
+      255,
+      204,
+      128
+    ]
+  },
+  "Crystal": {
+    "name": "Crystal",
+    "background": [
+      8,
+      34,
+      42
+    ],
+    "background_edge": [
+      1,
+      7,
+      8
+    ],
+    "crystal_inner": [
+      255,
+      251,
+      232
+    ],
+    "crystal_outer": [
+      94,
+      242,
+      230
+    ],
+    "glow": [
+      255,
+      211,
+      107
+    ],
+    "glow_strength": 0.7,
+    "vapor": [
+      17,
+      80,
+      90
+    ],
+    "guide": [
+      63,
+      122,
+      128
+    ],
+    "wedge": [
+      255,
+      211,
+      107
+    ],
+    "panel": [
+      6,
+      26,
+      32
+    ],
+    "panel_border": [
+      23,
+      64,
+      73
+    ],
+    "widget": [
+      12,
+      42,
+      50
+    ],
+    "widget_hover": [
+      20,
+      59,
+      69
+    ],
+    "text": [
+      227,
+      251,
+      250
+    ],
+    "text_dim": [
+      128,
+      179,
+      180
+    ],
+    "accent": [
+      255,
+      211,
+      107
+    ],
+    "accent_text": [
+      29,
+      21,
+      3
+    ],
+    "warning": [
+      255,
+      158,
+      122
+    ]
+  }
+}
