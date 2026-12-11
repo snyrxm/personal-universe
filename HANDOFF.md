@@ -8,8 +8,8 @@
 ## Production & Deployment State
 
 - **Hosting provider:** Cloudflare Pages (Free plan — HTTPS, unlimited static requests/bandwidth, automatic GitHub builds, automatic SPA fallback to `index.html`).
-- **Production deployment:** Live at `https://snyrxm.pages.dev/` from `main` commit `5e99986` (`v0.3.2`), Cloudflare Pages check run `completed / success`.
-- **Development previews:** Branch pushes to `dev` (`https://dev.snyrxm.pages.dev/`) and `feature/*` / `fix/*` branches trigger isolated Cloudflare Pages preview deployments without replacing production. Note: Cloudflare Pages preview URLs are publicly accessible over HTTPS unless protected via Cloudflare Access.
+- **Production deployment:** Live at `https://snyrxm.pages.dev/` from `main` commit `5e99986` (`v0.3.2`), Cloudflare Pages check run `completed / success` (immutable commit preview `https://9762fe62.snyrxm.pages.dev`).
+- **Development previews:** Verified live on `dev` commit `e653941`: Cloudflare Pages check run `completed / success` deployed `https://dev.snyrxm.pages.dev/` (HTTP `200`, `46,000 samples · 16.7 ms/frame`, nested route `/knowledge/time-series-analysis/dossier` HTTP `200`, `0` console errors) and immutable preview `https://c49bb263.snyrxm.pages.dev`, while production (`https://snyrxm.pages.dev/`) stayed untouched on `main` (`5e99986`). Any `feature/*` or `fix/*` branch pushed to GitHub automatically triggers isolated Cloudflare Pages preview deployments (`<branch-slug>.snyrxm.pages.dev`). **Visibility note:** Preview URLs on `*.pages.dev` are publicly accessible over HTTPS without authentication unless Cloudflare Access is configured on preview deployments.
 - **Repository visibility:** Private (`snyrxm/personal-universe`). Production assets are bundled static client files with zero secrets, credentials, local filesystem paths, or finance/trading terms.
 
 ## Production Verification Results (`https://snyrxm.pages.dev/`)
