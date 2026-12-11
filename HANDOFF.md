@@ -1,37 +1,32 @@
 # Agent Handoff
 
 **Updated:** 2026-12-11  
-**Phase:** 3.3 — Production Release & Multi-Agent Infrastructure Complete  
-**Production URL:** `https://snyrxm.pages.dev/` (deployed from `main` @ `5e99986`, tag `v0.3.2`)  
-**Repository:** `https://github.com/snyrxm/personal-universe` (private; `main` production, `dev` integration)
+**Phase:** 4B — Laboratory, Scientific Archive & Snowflake Simulator Integration (feature branch preview; production stays on `v0.3.2`)  
+**Current Worktree / Branch:** `feature/laboratory` (branched from `feature/snowflake-generator` @ `5994b1f`)  
+**Production URL (unchanged):** `https://snyrxm.pages.dev/` (`main` @ `5e99986`, tag `v0.3.2`)  
+**Development Branch (unchanged):** `dev` (`d5d382d`)  
+**Repository:** `https://github.com/snyrxm/personal-universe` (private)
 
-## Production & Deployment State
+## Completed in Phase 4B (`feature/laboratory`)
 
-- **Hosting provider:** Cloudflare Pages (Free plan — HTTPS, unlimited static requests/bandwidth, automatic GitHub builds, automatic SPA fallback to `index.html`).
-- **Production deployment:** Live at `https://snyrxm.pages.dev/` from `main` commit `5e99986` (`v0.3.2`), Cloudflare Pages check run `completed / success` (immutable commit preview `https://9762fe62.snyrxm.pages.dev`).
-- **Development previews:** Verified live on `dev` commit `e653941`: Cloudflare Pages check run `completed / success` deployed `https://dev.snyrxm.pages.dev/` (HTTP `200`, `46,000 samples · 16.7 ms/frame`, nested route `/knowledge/time-series-analysis/dossier` HTTP `200`, `0` console errors) and immutable preview `https://c49bb263.snyrxm.pages.dev`, while production (`https://snyrxm.pages.dev/`) stayed untouched on `main` (`5e99986`). Any `feature/*` or `fix/*` branch pushed to GitHub automatically triggers isolated Cloudflare Pages preview deployments (`<branch-slug>.snyrxm.pages.dev`). **Visibility note:** Preview URLs on `*.pages.dev` are publicly accessible over HTTPS without authentication unless Cloudflare Access is configured on preview deployments.
-- **Repository visibility:** Private (`snyrxm/personal-universe`). Production assets are bundled static client files with zero secrets, credentials, local filesystem paths, or finance/trading terms.
+- **Laboratory shell & typed project registry:** Added `src/laboratory/projects.ts`, `LaboratoryRouter.tsx`, `Laboratory.tsx`, `ProjectPage.tsx`, `ProjectDossier.tsx`, `components/{ErrorBoundary,GallerySection,SourceDistribution}.tsx`, and scoped `laboratory.css`.
+- **Canonical routes:** Implemented `/laboratory` (editorial archive featuring `LAB / 001` Snowflake Simulator), `/laboratory/snowflake` (full-width workspace mounting lazy `SnowflakeSimulator` inside `ErrorBoundary` + `Suspense`), and `/laboratory/snowflake/dossier` (Sections A–H scientific dossier).
+- **Navigation & Knowledge Atlas integration:** Added subtle `Laboratory` navigation link in `src/main.tsx` (`Field | Atlas | Laboratory`), unmounted background `Organism` WebGL canvas while on `/laboratory*`, and linked `projects-and-experimentation`, `snowflake-generator`, `mirror-drawing`, `crystal-growth`, and `hexagonal-lattices` bidirectionally between Atlas and Laboratory.
+- **Curated specimen gallery & source distribution:** Added 7 optimized `640×640` WebP specimen plates (`22.5–74.5 KB`), `mirror_drawing.svg`, and 6 validated `snowflake-browser-1` `.json` specimens under `public/laboratory/snowflake/` generated from `snyrxm/snowflake @ a7ef9f8`, with `<dialog>` lightbox inspection and honest source-archive installation docs (noting prebuilt binaries are unavailable).
+- **Documentation:** Created `docs/phase4/laboratory-interface.md` and updated `ROADMAP.md` (marking Phase 4 implementation complete on feature branch without releasing `v0.4.0`).
 
-## Production Verification Results (`https://snyrxm.pages.dev/`)
+## Verification & Bundle Measurements
 
-Verified directly in headless Chrome against `https://snyrxm.pages.dev/` with `0` console errors and `0` failed network requests:
-
-- **Desktop (`1440x900`):** Verified `/` (`Neural organism`, `46,000 samples · 16.8 ms/frame`, `Minimal` / `Balanced` / `Dense` presets), `/universe` (`5` primary domains, orbit & zoom, `KNOWLEDGE INDEX / 260`, `0` finance search matches, recursive search -> `Time-Series Analysis`), `GLOBAL VIEW ↗` & `Navigate map…` minimap navigation, and direct load + browser refresh + Back/Forward history across `/`, `/universe`, `/knowledge/mathematics`, `/knowledge/computer-science`, `/knowledge/operating-systems`, `/knowledge/cpu-scheduling`, `/knowledge/time-series-analysis/dossier`, `/knowledge/competitive-programming/dossier` (Codeforces `snyrxm`: `8` distinct solved, `17` submissions, rating `940 / peak 940`, activity chart & heatmap, LeetCode HTTP 403 fallback), and `/knowledge/nonexistent` (clean fallback to global `Knowledge organism`).
-- **Tablet (`780x840`) & Mobile (`390x844`):** Verified zero horizontal overflow, zero clipped labels, `Signal legend` / `Hide interface` clearance, `.atlasTitle` clearance, and docked mobile minimap bar on dossiers.
-- **Privacy & bundle scan:** Verified `0` occurrences of `/Users/`, tokens, private emails, or prohibited finance/trading terminology in live DOM text and `dist/assets/index-DqHZM0UO.js`.
+- `pnpm run validate` (`python3 scripts/content.py`), `python3 scripts/test_records.py` (4/4), `tsc --noEmit`, `node scripts/test-snowflake.mjs` (38/38), and `pnpm run build` all pass.
+- Integrated bundle chunks (`dist/assets/`): entry `index-*.js` ~826 kB (`index.css` ~14.3 kB), lazy `LaboratoryRouter-*.js` ~32 kB (`LaboratoryRouter.css` ~6.4 kB), lazy `SnowflakeSimulator-*.js` ~36.7 kB (`SnowflakeSimulator.css` ~4.2 kB), and `growth.worker-*.js` ~12.1 kB.
+- Verified in headless Google Chrome across Desktop (`1440×900`), Tablet (`780×840`), and Mobile (`390×844`) with `0` console errors, `0` failed requests, lazy asset isolation, worker termination on navigation away from running growth (`workerAudit.active === 0`), reduced-motion paused startup, and zero horizontal overflow.
 
 ## Known Limitations
 
-- `content/leetcode.json` remains unpopulated (`HTTP 403` on automated fetch; manual snapshot import supported via `scripts/content.py --import-leetcode`).
-- Production JS bundle (`dist/assets/index-*.js`, ~822 kB) exceeds Vite's 500 kB chunk warning; code-splitting is deferred to the dedicated optimization phase.
-- Physical mobile GPU performance remains unmeasured (mobile checks used Chrome viewport emulation).
-- Codeforces synchronization is currently build-time (`python3 scripts/sync.py` before committing/deploying); scheduled CI/Worker sync is not yet automated.
+- Safari, Firefox, and physical mobile devices were not tested (only macOS headless Chrome emulation was available).
+- `content/leetcode.json` remains unpopulated (`HTTP 403` on public fetch); main entry JS chunk (~826 kB) optimization remains scheduled for a later phase.
+- `feature/laboratory` has not yet been merged into `dev` or released to `main`.
 
-## Recommended Next Step (Phase 4 Preparation)
+## Recommended Next Step
 
-Begin **Phase 4 — Laboratory and Snowflake Generator** on isolated feature branches/worktrees off `dev` (do not commit unfinished work to `main`):
-
-```sh
-git fetch origin dev
-git worktree add ../personal-universe-snowflake -b feature/snowflake-generator origin/dev
-```
+Inspect the live Cloudflare Pages preview at `https://feature-laboratory.snyrxm.pages.dev/` (`/laboratory`, `/laboratory/snowflake`, `/laboratory/snowflake/dossier`). After approval, merge `feature/laboratory` into `dev` for integration verification before any future `main` release.
