@@ -4,7 +4,7 @@ This sequence favors a visually faithful, small, complete and maintainable immer
 
 ## Phase 3 delivery — knowledge and activity
 
-The approved organism now supports a five-domain curriculum, linked educational resources, personal progress records, topic dossiers, time-series charts, activity calendars and cached competitive-programming data. Codeforces retrieval and a manual LeetCode import path are available. Public hosting capabilities and automated production refresh remain unverified. The laboratory, audio, GitHub, garden and alternative presentation remain on the longer-term roadmap below.
+The approved organism now supports a five-domain curriculum, linked educational resources, personal progress records, topic dossiers, time-series charts, activity calendars and cached competitive-programming data. Codeforces retrieval and a manual LeetCode import path are available. Production hosting is live on Cloudflare Pages (`https://snyrxm.pages.dev/`); automated scheduled refresh remains pending. The laboratory, audio, GitHub, garden and alternative presentation remain on the longer-term roadmap below.
 
 ## Phase 0 — Discovery and decisions
 
@@ -13,7 +13,7 @@ The approved organism now supports a five-domain curriculum, linked educational 
 - [x] Review seven supplied screenshots and map their visual/interaction patterns to implementation requirements.
 - [x] Record revised rendering architecture, design system, and reference analysis.
 - [x] Identify the actual deployment repository (`snyrxm/personal-universe`, private) and select hosting architecture (Cloudflare Pages).
-- [ ] Complete Cloudflare Pages authorization/deployment and verify direct-route support on the live host.
+- [x] Complete Cloudflare Pages deployment (`https://snyrxm.pages.dev/`) and verify direct-route SPA support on the live host.
 - [ ] Receive portrait and alternative-experience references only when those phases need them.
 - [ ] Confirm public profile facts, service usernames, project source attribution, and which personal data may be published before adding them.
 

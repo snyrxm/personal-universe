@@ -67,6 +67,12 @@ If an agent environment lacks `node` on `PATH` or uses a sandboxed Node binary t
 
 1. Read `HANDOFF.md` and run `git status` before editing any file.
 2. Preserve existing uncommitted work and avoid touching unrelated modules.
-3. Do not run two agents simultaneously in the same working tree; use `git worktree` on separate `feature/*` or `fix/*` branches if parallel work is needed.
+3. Do not run two agents simultaneously in the same working tree; use `git worktree` on separate `feature/*` or `fix/*` branches if parallel work is needed:
+   ```sh
+   git fetch origin dev
+   git worktree add ../personal-universe-<topic> -b feature/<topic> origin/dev
+   # After merging to dev, clean up:
+   git worktree remove ../personal-universe-<topic>
+   ```
 4. Never merge unfinished features into `main`, and never trigger or alter production hosting/domains without explicit user approval.
-5. Before concluding work, run `pnpm run validate`, `python3 scripts/test_records.py`, `tsc --noEmit`, `pnpm run build`, and inspect affected routes in a browser; then update `HANDOFF.md` with exact commands, outcomes, modified files, known issues, and next steps.
+5. Before concluding work, run `pnpm run validate`, `python3 scripts/test_records.py`, `tsc --noEmit`, `pnpm run build`, and inspect affected routes in a browser (or Cloudflare Pages preview deployment); then update `HANDOFF.md` with exact commands, outcomes, modified files, known issues, and next steps.

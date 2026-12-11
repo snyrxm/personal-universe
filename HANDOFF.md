@@ -1,36 +1,37 @@
 # Agent Handoff
 
-**Updated:** 2026-12-10  
-**Phase:** 3.3 — Version Control, Multi-Agent Infrastructure & Cloudflare Pages Setup  
-**Repository:** `https://github.com/snyrxm/personal-universe` (private; `main` production, `dev` development)
+**Updated:** 2026-12-11  
+**Phase:** 3.3 — Production Release & Multi-Agent Infrastructure Complete  
+**Production URL:** `https://snyrxm.pages.dev/` (deployed from `main` @ `5e99986`, tag `v0.3.2`)  
+**Repository:** `https://github.com/snyrxm/personal-universe` (private; `main` production, `dev` integration)
 
-## Completed in Phase 3.3 (Pre-Cloudflare Authorization)
+## Production & Deployment State
 
-- **Privacy & security audit:** Audited source, `content/*.json`, docs, and built `dist/` assets. Removed local machine paths from `README.md` and `HANDOFF.md`; excluded `.pnpm-store/`, `__pycache__/`, `*.py[cod]`, `.env*`, `.dev.vars`, `.wrangler/`, `release/`, `review/*.png`, and `review/*.jpg` via `.gitignore`. Verified zero secrets, tokens, private emails, or finance terminology exist in tracked files or `dist/`.
-- **Final taxonomy & unknown-route cleanup (`src/main.tsx`):** Removed the temporary FNV-1a hash-based legacy redirect mechanism; unknown `/knowledge/...` and `/knowledge/.../dossier` paths now fall back cleanly to the application's standard global spatial view (`Knowledge organism`). Preserved all 5 domains and 260 topics from Phase 3.2.
-- **Reproducible build config (`pnpm-workspace.yaml`, `package.json`):** Set `allowBuilds: { esbuild: true }` and pinned `"packageManager": "pnpm@11.25.0"` so `pnpm install --frozen-lockfile && pnpm run build` passes reproducibly in local and Cloudflare v3 CI environments.
-- **Multi-agent infrastructure:** Added shared [AGENTS.md](AGENTS.md) and lightweight Antigravity rule [.agents/rules/project-workflow.md](.agents/rules/project-workflow.md) defining workflow, branch rules (`main`, `dev`, `feature/*`, `fix/*`), validation gates, and handoff procedures for both OpenAI Codex and Google Antigravity.
-- **Hosting architecture & release workflow documented (`README.md`, `ARCHITECTURE.md`, `ROADMAP.md`):** Selected **Cloudflare Pages** (Free plan, GitHub integration, automatic SPA fallback to `index.html`, `main` production, `dev`/PR previews) over Workers Static Assets, and documented build, preview, rollback, and scheduled Codeforces sync strategy.
-- **Version control & GitHub remote:** Initialized Git, committed clean release on `main`, created `dev` branch and annotated release tag `v0.3.2`, and pushed to `https://github.com/snyrxm/personal-universe` (private).
+- **Hosting provider:** Cloudflare Pages (Free plan — HTTPS, unlimited static requests/bandwidth, automatic GitHub builds, automatic SPA fallback to `index.html`).
+- **Production deployment:** Live at `https://snyrxm.pages.dev/` from `main` commit `5e99986` (`v0.3.2`), Cloudflare Pages check run `completed / success`.
+- **Development previews:** Branch pushes to `dev` (`https://dev.snyrxm.pages.dev/`) and `feature/*` / `fix/*` branches trigger isolated Cloudflare Pages preview deployments without replacing production. Note: Cloudflare Pages preview URLs are publicly accessible over HTTPS unless protected via Cloudflare Access.
+- **Repository visibility:** Private (`snyrxm/personal-universe`). Production assets are bundled static client files with zero secrets, credentials, local filesystem paths, or finance/trading terms.
 
-## Validation & Build Results
+## Production Verification Results (`https://snyrxm.pages.dev/`)
 
-- `pnpm install --frozen-lockfile`: **Passed** (`pnpm@11.25.0`).
-- `pnpm run build` (`python3 scripts/content.py && tsc --noEmit && vite build`): **Passed** (`Public atlas content validated`, exit code `0`, `dist/` built).
-- `python3 scripts/test_records.py`: **Passed** (`4` tests).
-- Bundle note: `dist/assets/index-*.js` is ~822 kB; code-splitting remains deferred to the dedicated optimization phase.
+Verified directly in headless Chrome against `https://snyrxm.pages.dev/` with `0` console errors and `0` failed network requests:
 
-## Pending Action (Blocked on Cloudflare Authorization)
-
-- **Cloudflare Pages connection & live deployment:** Connect `snyrxm/personal-universe` in Cloudflare Dashboard (**Workers & Pages → Create → Pages → Import an existing Git repository**) or authorize Wrangler/Cloudflare access, configure `snyrxm` (or fallback `snyrxm-atlas`, `manas-atlas`, `manasshrivastava`) with production branch `main`, build command `pnpm run build`, output directory `dist`, and verify all nested routes live in the browser.
+- **Desktop (`1440x900`):** Verified `/` (`Neural organism`, `46,000 samples · 16.8 ms/frame`, `Minimal` / `Balanced` / `Dense` presets), `/universe` (`5` primary domains, orbit & zoom, `KNOWLEDGE INDEX / 260`, `0` finance search matches, recursive search -> `Time-Series Analysis`), `GLOBAL VIEW ↗` & `Navigate map…` minimap navigation, and direct load + browser refresh + Back/Forward history across `/`, `/universe`, `/knowledge/mathematics`, `/knowledge/computer-science`, `/knowledge/operating-systems`, `/knowledge/cpu-scheduling`, `/knowledge/time-series-analysis/dossier`, `/knowledge/competitive-programming/dossier` (Codeforces `snyrxm`: `8` distinct solved, `17` submissions, rating `940 / peak 940`, activity chart & heatmap, LeetCode HTTP 403 fallback), and `/knowledge/nonexistent` (clean fallback to global `Knowledge organism`).
+- **Tablet (`780x840`) & Mobile (`390x844`):** Verified zero horizontal overflow, zero clipped labels, `Signal legend` / `Hide interface` clearance, `.atlasTitle` clearance, and docked mobile minimap bar on dossiers.
+- **Privacy & bundle scan:** Verified `0` occurrences of `/Users/`, tokens, private emails, or prohibited finance/trading terminology in live DOM text and `dist/assets/index-DqHZM0UO.js`.
 
 ## Known Limitations
 
-- Production deployment is not live until Cloudflare authorization and GitHub app connection are completed.
-- `content/leetcode.json` remains unpopulated (`HTTP 403` on public fetch; manual import supported via `scripts/content.py --import-leetcode`).
-- Production JS bundle exceeds Vite's 500 kB chunk warning (~822 kB, deferred to optimization phase).
-- Future roadmap phases (Phase 4 Laboratory / Snowflake Generator, audio, alternative presentation) are unimplemented.
+- `content/leetcode.json` remains unpopulated (`HTTP 403` on automated fetch; manual snapshot import supported via `scripts/content.py --import-leetcode`).
+- Production JS bundle (`dist/assets/index-*.js`, ~822 kB) exceeds Vite's 500 kB chunk warning; code-splitting is deferred to the dedicated optimization phase.
+- Physical mobile GPU performance remains unmeasured (mobile checks used Chrome viewport emulation).
+- Codeforces synchronization is currently build-time (`python3 scripts/sync.py` before committing/deploying); scheduled CI/Worker sync is not yet automated.
 
-## Recommended Next Step
+## Recommended Next Step (Phase 4 Preparation)
 
-Authorize Cloudflare and link `snyrxm/personal-universe` to Cloudflare Pages (`snyrxm.pages.dev`), then verify `/`, `/universe`, `/knowledge/mathematics`, `/knowledge/computer-science`, `/knowledge/operating-systems`, `/knowledge/cpu-scheduling`, and `/knowledge/time-series-analysis/dossier` on the live HTTPS URL.
+Begin **Phase 4 — Laboratory and Snowflake Generator** on isolated feature branches/worktrees off `dev` (do not commit unfinished work to `main`):
+
+```sh
+git fetch origin dev
+git worktree add ../personal-universe-snowflake -b feature/snowflake-generator origin/dev
+```

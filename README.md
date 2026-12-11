@@ -21,7 +21,8 @@ The local development server runs at http://127.0.0.1:5173/.
 
 - **GitHub repository:** `https://github.com/snyrxm/personal-universe` (private; `main` production, `dev` integration, `feature/*`, `fix/*`)
 - **Hosting provider:** Cloudflare Pages (Free plan — unlimited static bandwidth/requests, HTTPS, native GitHub integration, automatic SPA fallback to `index.html`, automatic preview URLs for `dev` and PR branches)
-- **Production URL:** Pending Cloudflare authorization (`https://snyrxm.pages.dev` preferred; fallbacks `snyrxm-atlas`, `manas-atlas`, `manasshrivastava`)
+- **Production URL:** `https://snyrxm.pages.dev/` (deployed from `main` at commit `5e99986`, release tag `v0.3.2`)
+- **Preview URLs:** `https://dev.snyrxm.pages.dev/` (`dev` branch) and per-branch/PR Cloudflare Pages aliases (`<branch-slug>.snyrxm.pages.dev` / `<hash>.snyrxm.pages.dev`); previews are publicly accessible over HTTPS unless restricted with Cloudflare Access and never overwrite production.
 - **Build configuration:** Build command `pnpm run build` (runs `python3 scripts/content.py && tsc --noEmit && vite build`), output directory `dist`
 - **Data synchronization:** Currently static at build time (`python3 scripts/sync.py` writes `content/codeforces.json` before committing/building). Future automation will run `scripts/sync.py` on a schedule via GitHub Actions or a Cloudflare Worker trigger, commit verified changes to `dev`/`main`, and trigger a fresh Cloudflare Pages build.
 
@@ -56,4 +57,4 @@ The curriculum includes recursive paths for operating systems, networking, dynam
 
 Open /knowledge/data-structures-and-algorithms and select Read dossier. The programming overview is at /knowledge/competitive-programming/dossier. Readings and recommended exercises are distinct from your recorded progress. The Codeforces snapshot contains real public submissions and rated contest history. The public LeetCode request returned HTTP 403. Its panel will display sourced totals after a successful refresh or manual import.
 
-Use Python 3.11+ for validation and refresh. See [CONTENT_GUIDE.md](CONTENT_GUIDE.md). Run `python3 scripts/test_records.py` for the deduplication, failed-refresh retention, schema and aggregate-only tests. Browser checks and captures are in review/phase3.cjs and review/phase3-*.png. The static host must serve index.html for dossier and graph routes. Production hosting and scheduled synchronization have not been verified.
+Use Python 3.11+ for validation and refresh. See [CONTENT_GUIDE.md](CONTENT_GUIDE.md). Run `python3 scripts/test_records.py` for the deduplication, failed-refresh retention, schema and aggregate-only tests. Browser checks and captures are in review/phase3.cjs and review/phase3-*.png. Production hosting on Cloudflare Pages (`https://snyrxm.pages.dev/`) and direct SPA fallback routes are verified; automated scheduled synchronization remains pending.
