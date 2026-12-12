@@ -74,6 +74,12 @@ The approved organism now supports a five-domain curriculum, linked educational 
 
 **Exit (on `feature/experience-refinement` preview, pending release approval):** The global graph remains present through deep topic selection, Snowflake scientific parity remains intact, and project/artwork compositions have been refined. Personal Studio, physical-device tuning and production release remain pending.
 
+## Phase 4.5C.1 — UI-001 pointer polish
+
+- [x] Fix hero particle pointer tracking across headings, supporting copy and buttons; preserve scroll and button behavior, and ease pointer recovery when leaving the hero.
+- [x] Pass focused browser regression, TypeScript and production build; user manually accepted the visual response on the feature preview.
+- [x] Release as `v0.4.1`; keep the original WIP branch as an archival reference.
+
 ## Phase 5 — Personal content and audio
 
 - Add digital garden, research/interests, creative archive, collections, public profile, and Now page using the shared content repository.

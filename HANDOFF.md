@@ -7,6 +7,12 @@
 **Development Branch (unchanged):** `dev` (`d5d382d`)  
 **Repository:** `https://github.com/snyrxm/personal-universe` (private)
 
+## v0.4.1 — UI-001 homepage pointer fix
+
+- **Resolved:** Hero-level pointer tracking now continues over foreground content; the renderer normalizes coordinates against its canvas bounds and eases back to neutral on hero exit, window blur, or document hiding. Manual visual acceptance was confirmed by the user on the feature preview.
+- **Validation:** TypeScript and production build pass. `review/pointer-regression.cjs` passes for artwork, heading, supporting copy, button, scroll, navigation and exit/re-entry with no page or network errors. The automated test checks browser route interaction; visual particle response was manually accepted by the user.
+- **Release:** v0.4.1 promotes the UI-001 fix. The original `fix/home-hero-pointer-wip` branch remains as an archival reference.
+
 ## Phase 4.5B implementation and verification
 
 The audit and complete technical handoff are in `docs/design/experience-refinement-{audit,handoff}.md`. This branch now has one stable 3D graph for all 260 canonical topics, a full-data minimap and camera-aware focus, four evolving hero formations, stronger editorial home/project/gallery presentation, a verified 84-day Codeforces first-solve calendar, a Snowflake loading-space reservation, and a fix for JSON config export missing `mode`. No production branch was changed.
