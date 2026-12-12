@@ -1,37 +1,39 @@
 # Agent Handoff
 
-**Updated:** 2026-12-11  
-**Phase:** 3.3 — Production Release & Multi-Agent Infrastructure Complete  
-**Production URL:** `https://snyrxm.pages.dev/` (deployed from `main` @ `5e99986`, tag `v0.3.2`)  
-**Repository:** `https://github.com/snyrxm/personal-universe` (private; `main` production, `dev` integration)
+**Updated:** 2026-12-12  
+**Phase:** 4.5B — Creative Experience Refinement (feature preview only; `v0.4.0` NOT released)
+**Current Branch:** `feature/experience-refinement` (branched from `feature/visual-redesign` @ `f76f941`)
+**Production URL (unchanged):** `https://snyrxm.pages.dev/` (`main` @ `5e99986`, tag `v0.3.2`)  
+**Development Branch (unchanged):** `dev` (`d5d382d`)  
+**Repository:** `https://github.com/snyrxm/personal-universe` (private)
 
-## Production & Deployment State
+## Phase 4.5B implementation and verification
 
-- **Hosting provider:** Cloudflare Pages (Free plan — HTTPS, unlimited static requests/bandwidth, automatic GitHub builds, automatic SPA fallback to `index.html`).
-- **Production deployment:** Live at `https://snyrxm.pages.dev/` from `main` commit `5e99986` (`v0.3.2`), Cloudflare Pages check run `completed / success` (immutable commit preview `https://9762fe62.snyrxm.pages.dev`).
-- **Development previews:** Verified live on `dev` commit `e653941`: Cloudflare Pages check run `completed / success` deployed `https://dev.snyrxm.pages.dev/` (HTTP `200`, `46,000 samples · 16.7 ms/frame`, nested route `/knowledge/time-series-analysis/dossier` HTTP `200`, `0` console errors) and immutable preview `https://c49bb263.snyrxm.pages.dev`, while production (`https://snyrxm.pages.dev/`) stayed untouched on `main` (`5e99986`). Any `feature/*` or `fix/*` branch pushed to GitHub automatically triggers isolated Cloudflare Pages preview deployments (`<branch-slug>.snyrxm.pages.dev`). **Visibility note:** Preview URLs on `*.pages.dev` are publicly accessible over HTTPS without authentication unless Cloudflare Access is configured on preview deployments.
-- **Repository visibility:** Private (`snyrxm/personal-universe`). Production assets are bundled static client files with zero secrets, credentials, local filesystem paths, or finance/trading terms.
+The audit and complete technical handoff are in `docs/design/experience-refinement-{audit,handoff}.md`. This branch now has one stable 3D graph for all 260 canonical topics, a full-data minimap and camera-aware focus, four evolving hero formations, stronger editorial home/project/gallery presentation, a verified 84-day Codeforces first-solve calendar, a Snowflake loading-space reservation, and a fix for JSON config export missing `mode`. No production branch was changed.
 
-## Production Verification Results (`https://snyrxm.pages.dev/`)
+Exact checks passed in this worktree: `pnpm run validate`; Python 3.12 `scripts/test_records.py` (4 tests); `node scripts/test-atlas.mjs` (3 tests); `pnpm run build` (content validation, `tsc --noEmit`, Vite build); `node scripts/test-snowflake.mjs` (38 groups); headless Chrome `review/experience.cjs`, `review/routes.cjs`, `review/snowflake/integrated.cjs`, and `review/performance.cjs`. Two exported PNGs were parsed as 2048px images; two SVGs were parsed as SVG XML. The old `review/snowflake/browser.cjs` uses pre-redesign labels and times out, so the new integrated script covers the current UI. Six representative viewport widths had no horizontal overflow; 120 headless rAF intervals had 16.7ms median and p95. Main JS is 883.23kB / 239.22kB gzip. Physical mobile GPU, Safari, Firefox, screen-reader output and zoom remain unverified in this phase.
 
-Verified directly in headless Chrome against `https://snyrxm.pages.dev/` with `0` console errors and `0` failed network requests:
+Cloudflare Pages check for `c2f84ca` completed successfully. The actual branch alias is `https://feature-experience-refinemen.snyrxm.pages.dev/` (Cloudflare truncated the expected branch label). Root, a deep topic URL and Snowflake returned HTTP 200. Headless Chromium route and viewport checks passed on the live alias with zero page/request errors. Next step: request visual approval before any merge or production release.
 
-- **Desktop (`1440x900`):** Verified `/` (`Neural organism`, `46,000 samples · 16.8 ms/frame`, `Minimal` / `Balanced` / `Dense` presets), `/universe` (`5` primary domains, orbit & zoom, `KNOWLEDGE INDEX / 260`, `0` finance search matches, recursive search -> `Time-Series Analysis`), `GLOBAL VIEW ↗` & `Navigate map…` minimap navigation, and direct load + browser refresh + Back/Forward history across `/`, `/universe`, `/knowledge/mathematics`, `/knowledge/computer-science`, `/knowledge/operating-systems`, `/knowledge/cpu-scheduling`, `/knowledge/time-series-analysis/dossier`, `/knowledge/competitive-programming/dossier` (Codeforces `snyrxm`: `8` distinct solved, `17` submissions, rating `940 / peak 940`, activity chart & heatmap, LeetCode HTTP 403 fallback), and `/knowledge/nonexistent` (clean fallback to global `Knowledge organism`).
-- **Tablet (`780x840`) & Mobile (`390x844`):** Verified zero horizontal overflow, zero clipped labels, `Signal legend` / `Hide interface` clearance, `.atlasTitle` clearance, and docked mobile minimap bar on dossiers.
-- **Privacy & bundle scan:** Verified `0` occurrences of `/Users/`, tokens, private emails, or prohibited finance/trading terminology in live DOM text and `dist/assets/index-DqHZM0UO.js`.
+## Completed in Phase 4.5A (`feature/visual-redesign`)
 
-## Known Limitations
+- **Design system & audit docs:** Created `docs/design/visual-redesign-audit.md`, `docs/design/design-system.md`, and `docs/design/visual-redesign-handoff.md`. Replaced muddy green monochrome styling with neutral `#000000` / `#FFFFFF` polarity, five distinct domain hues + shape markers (`src/core/domains.ts`), unified SVG iconography (`src/components/Icons.tsx`), and self-hosted `Geist Variable` + `JetBrains Mono Variable` fonts.
+- **Branding & navigation:** Simplified header wordmark to lowercase `manas` (removing the asterisk symbol and full name), updated nav to `Home | Explore | Projects` with compact Settings drawer trigger and mobile menu sheet (`SiteHeader.tsx`, `SettingsDrawer.tsx`), and kept legacy routes compatible (`/universe`, `/knowledge/*`, `/laboratory/*`, plus `/projects` alias).
+- **Scrollable homepage (`src/features/HomePage.tsx`):** Removed scroll lock; authored opening hero (`Explore what I've done.`) paired with a colorful pointer-reactive 5-domain particle cluster (zero jellyfish hero), followed by a light editorial `Snowflake Generator` showcase with live mode/plate preview, 5-discipline Knowledge Map intro with real counts, verified Codeforces activity snapshot (`snyrxm`), and minimal footer.
+- **Knowledge Map visuals & Explore UX (`src/engines/{anatomy,Organism,LivingMap}.tsx`, `src/features/ExploreView.tsx`):** Replaced mini-jellyfish topic bells with domain-colored 3D node clusters, project halo orbital rings, colored neural splines, hover hit-testing + pause on interaction, real coordinate `LivingMap`, left contextual drawer + mobile bottom sheet (`Learn more` / `Try simulation` / `How it works`), and top-right Search / Related / Map legend popovers + camera controls (`Zoom in`, `Zoom out`, `Fit map`). Moved sample/ms diagnostics behind an explicit opt-in toggle in Preferences (`OFF` by default).
+- **Editorial reading dossiers (`src/features/{Dossier,Activity}.tsx`, `src/laboratory/ProjectDossier.tsx`):** Redesigned knowledge and scientific dossiers onto `#FFFFFF` editorial reading surfaces with `Geist` typography and light-surface SVG/heatmap charts.
+- **Projects & Snowflake Generator workspace (`src/laboratory/{Laboratory,ProjectPage}.tsx`, `snowflake/SnowflakeSimulator.tsx`):** Overhauled `/laboratory` as a visual `Projects` showcase and `/laboratory/snowflake` into a dominant studio workspace (`Draw`, `Generate`, `Grow crystal`), live vector preset thumbnails, prominent top playback/generate/export controls, collapsible `Advanced settings`, fullscreen toggle, one-click gallery specimen loading (`specimenRequest`), and desktop source details tucked cleanly below.
 
-- `content/leetcode.json` remains unpopulated (`HTTP 403` on automated fetch; manual snapshot import supported via `scripts/content.py --import-leetcode`).
-- Production JS bundle (`dist/assets/index-*.js`, ~822 kB) exceeds Vite's 500 kB chunk warning; code-splitting is deferred to the dedicated optimization phase.
-- Physical mobile GPU performance remains unmeasured (mobile checks used Chrome viewport emulation).
-- Codeforces synchronization is currently build-time (`python3 scripts/sync.py` before committing/deploying); scheduled CI/Worker sync is not yet automated.
+## Verification & Bundle Measurements
 
-## Recommended Next Step (Phase 4 Preparation)
+- Checks verified on `feature/visual-redesign`: `pnpm run validate`, `python3 scripts/test_records.py` (4/4), `tsc --noEmit`, `node scripts/test-snowflake.mjs` (38/38), and `pnpm run build`.
+- Browser verification in headless Chrome (`1920×1080`, `1440×900`, `1280×800`, `1024×768`, `780×840`, `390×844` + `125%`–`200%` zoom) confirmed zero horizontal overflow, lazy chunk isolation on `/` (`0` Lab/Snowflake/Worker/WebP fetches prior to scroll), `workerAudit.active === 0` after leaving Crystal Growth, `reducedMotion` paused start, zero console errors, and non-overlapping Explore/Simulator controls.
 
-Begin **Phase 4 — Laboratory and Snowflake Generator** on isolated feature branches/worktrees off `dev` (do not commit unfinished work to `main`):
+## Pending Engineering Handoff to Codex & Known Limitations
 
-```sh
-git fetch origin dev
-git worktree add ../personal-universe-snowflake -b feature/snowflake-generator origin/dev
-```
+- **Graph engineering deferred to Codex (`docs/design/visual-redesign-handoff.md`):** Persistent simultaneous 260-node 3D scene topology (instead of `neighborhood(mode)` swapping), full 260-node synchronized minimap viewport box, 3D mesh raycasting, semantic zoom, and camera history persistence across browser navigation.
+- Safari, Firefox, and physical mobile hardware remain untested in automation; main entry chunk (`index-*.js` ~864 kB / `232 kB` gzip) optimization remains scheduled for Phase 9.
+
+## Recommended Next Step
+
+Inspect the live Cloudflare preview (`https://feature-visual-redesign.snyrxm.pages.dev/`) across `/` Home, `/universe` Explore, `/laboratory` Projects, `/laboratory/snowflake`, and `/laboratory/snowflake/dossier`, then either approve merging `feature/visual-redesign` → `dev` or pass `docs/design/visual-redesign-handoff.md` to Codex for Phase 4.5B persistent graph engineering.

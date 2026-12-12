@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "engine": "snowflake-browser-1",
+  "mode": "procedural",
+  "theme": "Aurora",
+  "seed": 2026,
+  "parameters": {
+    "symmetry": 6,
+    "depth": 1,
+    "branch_sites": 3,
+    "branch_length": 0.22,
+    "branch_angle": 60.0,
+    "branch_probability": 0.7,
+    "length_decay": 0.5,
+    "angle_variation": 0.0,
+    "randomness": 0.1,
+    "thickness": 5.0,
+    "core_radius": 0.42,
+    "arm_length": 1.0,
+    "seed": 2026
+  }
+}

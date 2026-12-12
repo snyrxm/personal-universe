@@ -63,14 +63,16 @@ The approved organism now supports a five-domain curriculum, linked educational 
 
 ## Phase 4 — Laboratory and Snowflake Generator
 
-- Add typed project registry, project detail pages, runtime contract, isolation/error boundary, docs, and only available actions.
-- Ship existing desktop project information and links first; verify source location and licensing before republishing code/assets.
-- Port deterministic procedural generation and geometry to TypeScript with Python parity fixtures.
-- Port growth simulation to a Web Worker with typed arrays, bounded work per frame, seeded reproducibility, and model parity checks.
-- Add drawing mode and PNG/SVG export after simulator interaction and export behavior are established.
-- Expose downloads only for real, versioned, tested release files; create no placeholder links.
+- [x] Add typed project registry, project detail pages (`/laboratory`, `/laboratory/snowflake`, `/laboratory/snowflake/dossier`), runtime contract, isolation/error boundary, docs, and only available actions (`feature/laboratory`).
+- [x] Ship existing desktop project information, source archive links, and curated specimen gallery with verified provenance.
+- [x] Port deterministic procedural generation and geometry to TypeScript with Python parity fixtures (`feature/snowflake-generator`).
+- [x] Port growth simulation to a Web Worker with typed arrays, bounded work per frame, seeded reproducibility, and model parity checks.
+- [x] Add drawing mode and PNG/SVG export after simulator interaction and export behavior are established.
+- [x] Expose downloads only for real, verified files (`mirror_drawing.svg`, validated specimen `.json` configs, and source `.zip`); state clearly that packaged desktop binaries are unavailable.
+- [x] Complete Phase 4.5A full visual redesign & UX overhaul (`feature/visual-redesign`: neutral `#000`/`#FFF` design system, `Geist`/`JetBrains Mono` typography, scrollable editorial homepage, `manas` nav & mobile menu, multi-domain 3D constellation network, coordinate minimap, light editorial dossiers, and Snowflake Generator studio overhaul).
+- [x] Complete Phase 4.5B feature-branch refinement (`feature/experience-refinement`): persistent ID-stable 3D atlas for all 260 canonical records, actual-edge minimap and camera focus, evolving home field, more editorial project/gallery presentation, verified activity calendar, Snowflake loading-space reservation and config-export regression fix. See `docs/design/experience-refinement-handoff.md` for checks and limitations.
 
-**Exit:** Snowflake browser demo can generate reproducible work without freezing the site; limitations and supported functionality are explicit.
+**Exit (on `feature/experience-refinement` preview, pending release approval):** The global graph remains present through deep topic selection, Snowflake scientific parity remains intact, and project/artwork compositions have been refined. Personal Studio, physical-device tuning and production release remain pending.
 
 ## Phase 5 — Personal content and audio
 

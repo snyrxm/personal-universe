@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});try{
+ const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto((process.env.SNOWFLAKE_BASE||'http://127.0.0.1:5175')+'/review/snowflake/index.html');
+ await page.getByRole('button',{name:'Mirror Drawing',exact:true}).click();await page.getByLabel('Enable touch drawing / pan').check();await page.locator('canvas').scrollIntoViewIfNeeded();
+ const cdp=await page.context().newCDPSession(page),b=await page.locator('canvas').boundingBox();const p={x:b.x+b.width*.7,y:b.y+b.height*.55};
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});for(let i=1;i<=8;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:p.x+i*3,y:p.y+i*3}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ assert(await page.getByRole('button',{name:'Undo',exact:true}).isEnabled());assert.match(await page.locator('.sf-readout').innerText(),/^12 strokes/);
+ await page.locator('canvas').focus();await page.keyboard.press('Control+z');assert.match(await page.locator('.sf-readout').innerText(),/^0 strokes/);await page.keyboard.press('Control+Shift+z');assert.match(await page.locator('.sf-readout').innerText(),/^12 strokes/);
+ await page.getByLabel('Enable touch drawing / pan').uncheck();assert.equal(await page.locator('canvas').evaluate(e=>getComputedStyle(e).touchAction),'pan-y');
+ await page.getByRole('button',{name:'Crystal Growth',exact:true}).click();await page.getByLabel('Grid radius (cells)',{exact:true}).fill('40');await page.getByLabel('Grid radius (cells)',{exact:true}).press('Tab');
+ await page.waitForFunction(()=>document.querySelector('.sf-readout')?.textContent.startsWith('0 steps · 1 frozen'));
+ await page.getByRole('button',{name:'Single step',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.sf-readout')?.textContent.startsWith('1 steps'));
+ await page.getByLabel('Speed (steps/frame)',{exact:true}).fill('24');await page.getByLabel('Speed (steps/frame)',{exact:true}).press('Tab');assert.match(await page.locator('.sf-readout').innerText(),/^1 steps/);
+ await page.getByLabel('Grid radius (cells)',{exact:true}).fill('5000');await page.getByLabel('Grid radius (cells)',{exact:true}).press('Tab');assert.match(await page.locator('.sf-message').innerText(),/40–280/);assert.equal(await page.getByLabel('Grid radius (cells)',{exact:true}).inputValue(),'40');
+ await page.getByRole('button',{name:'Start',exact:true}).click();await page.getByRole('button',{name:'Restart',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.sf-readout')?.textContent.startsWith('0 steps · 1 frozen'));await page.waitForTimeout(150);assert.match(await page.locator('.sf-readout').innerText(),/^0 steps/);
+ for(let i=0;i<3;i++){await page.getByRole('button',{name:'Start',exact:true}).click();await page.getByRole('button',{name:'Procedural Generation',exact:true}).click();await page.getByRole('button',{name:'Crystal Growth',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.sf-readout')?.textContent.startsWith('0 steps · 1 frozen'))}
+ await page.getByLabel('Import specimen',{exact:true}).setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"schemaVersion":99}')});await page.waitForFunction(()=>/Unsupported specimen version/.test(document.querySelector('.sf-message')?.textContent||''));assert.match(await page.locator('.sf-message').innerText(),/Unsupported specimen version/);
+ await page.getByRole('button',{name:'Unmount simulator',exact:true}).click();await page.waitForTimeout(150);assert.deepEqual(errors,[]);console.log('Touch drawing, scoped keyboard undo/redo, scroll opt-in, live speed, invalid parameters, running resets/switches and malformed import passed.');
+ }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

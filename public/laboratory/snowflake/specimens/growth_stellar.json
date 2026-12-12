@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "engine": "snowflake-browser-1",
+  "mode": "growth",
+  "theme": "Crystal",
+  "seed": 2026,
+  "parameters": {
+    "supersaturation": 0.5,
+    "attachment": 0.0005,
+    "diffusion": 1.0,
+    "threshold": 1.0,
+    "anisotropy": 0.0,
+    "noise": 0.0,
+    "symmetric_noise": true,
+    "steps_per_frame": 12,
+    "grid_radius": 160,
+    "seed": 2026
+  },
+  "steps": 1510
+}
