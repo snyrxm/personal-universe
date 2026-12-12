@@ -131,3 +131,13 @@ The approved organism now supports a five-domain curriculum, linked educational 
 - Docs and limitations reflect what is actually implemented.
 - No dead controls, fake statistics, broken links, accidental private content, or unverified download claims.
 - Visual review checks reference principles rather than copied assets: density with legibility, controlled green illumination, compact alignment, black negative space, and restrained motion.
+
+## Phase 4.6A — Personal Studio data architecture
+
+- [x] Document current static data boundaries, proposed Pages Functions + D1 architecture, schema, migrations, auth, APIs, visibility, graph contract, history, backup/recovery, free-tier feasibility, security tests and implementation sequence.
+- [x] Keep Studio scope intentionally plain: fast private-first activity entry, searchable topic selection, records table, edit/delete and validated bulk entry; public site owns expressive visualization.
+- [ ] Confirm Access identity/hostname and D1 account quotas before implementation.
+- [ ] Build local schema and migration tests, then authenticated APIs against synthetic preview data.
+- [ ] Usability and privacy acceptance before provisioning production storage or migrating personal data.
+
+**Exit:** private data is server-side only; every API path is independently authorized; preview is isolated; restore and visibility downgrade are tested. No production resources were provisioned in Phase 4.6A.
