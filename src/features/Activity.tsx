@@ -6,6 +6,8 @@ const DAY = 86400000;
 const utc = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
 const metricDefinitions = [
+  ["Study minutes", (e: EventRecord) => e.kind === "study" ? (e.hours ?? 0) * 60 : 0],
+  ["Learning sessions", (e: EventRecord) => Number(e.kind === "study")],
   ["Distinct problems solved", (e: EventRecord) => Number(e.firstSolve === true)],
   ["Cumulative solves", (e: EventRecord) => Number(e.firstSolve === true)],
   ["Submissions", (e: EventRecord) => Number(e.kind === "submission")],
