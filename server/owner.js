@@ -25,13 +25,19 @@ export async function handle(request,env){try{
  const h=new Headers({Location:'/knowledge/competitive-programming/dossier','Cache-Control':'no-store'});h.append('Set-Cookie',cookie('owner_session',await seal({owner:env.OWNER_ID,csrf:token(),exp:Date.now()+3600000},env.OWNER_SECRET),3600));h.append('Set-Cookie',cookie('owner_flow','',0));return new Response(null,{status:302,headers:h})}
  const s=await open(c.owner_session||'',env.OWNER_SECRET);if(!s||s.owner!==env.OWNER_ID)return json({error:'Unauthorized'},401);
  if(action==='session'&&request.method==='GET')return json({owner:true,csrf:s.csrf});
+ if(action==='deployment'&&request.method==='GET'){
+ const sha=new URL(request.url).searchParams.get('commit');if(!/^[a-f0-9]{40}$/.test(sha||''))return json({error:'Invalid commit'},400);
+ const checks=await gh('commits/'+sha+'/check-runs',env);const pages=checks.check_runs?.filter(c=>c.name==='Cloudflare Pages')??[];
+ return json({state:pages.some(c=>c.conclusion==='failure')?'failed':pages.some(c=>c.conclusion==='success')?'published':'pending'});
+ }
  if(request.method!=='POST'||request.headers.get('Origin')!==env.OWNER_ORIGIN||request.headers.get('X-CSRF-Token')!==s.csrf)return json({error:'Request rejected'},403);
  if(action==='logout')return new Response(null,{status:204,headers:{'Set-Cookie':cookie('owner_session','',0),'Cache-Control':'no-store'}});
  if(action!=='activity')return json({error:'Not found'},404);
- if(!env.CONTENT_TOKEN||env.CONTENT_BRANCH!=='content/owner-activity')return json({error:'Content publishing is not configured'},503);
+ const target=env.OWNER_ORIGIN==='https://snyrxm.pages.dev'?'main':'feature/owner-editing';
+ if(!env.CONTENT_TOKEN||env.CONTENT_BRANCH!==target)return json({error:'Content publishing is not configured'},503);
  const text=await request.text();if(text.length>16000)return json({error:'Request too large'},413);const body=JSON.parse(text);if(Object.keys(body).some(k=>!['sha','items'].includes(k))||!Array.isArray(body.items)||body.items.length<1||body.items.length>20)return json({error:'Invalid batch'},400);
  const ref=encodeURIComponent(env.CONTENT_BRANCH),file=await gh('contents/content/personal.json?ref='+ref,env),topics=await gh('contents/content/topics.json?ref='+ref,env);if(body.sha&&body.sha!==file.sha)return json({error:'Content changed. Reload before saving.'},409);
  const data=JSON.parse(new TextDecoder().decode(decode(file.content.replace(/\s/g,'')))),ids=new Set(JSON.parse(new TextDecoder().decode(decode(topics.content.replace(/\s/g,'')))).map(t=>t.id));
  const items=body.items.map(v=>validateActivity(v,ids));if(new Set(items.map(v=>v.id)).size!==items.length||items.some(v=>data.activity.some(a=>a.id===v.id)))return json({error:'Duplicate activity'},409);
- data.activity.push(...items);const result=await gh('contents/content/personal.json',env,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'content: record learning activity',branch:env.CONTENT_BRANCH,sha:file.sha,content:b64(enc.encode(JSON.stringify(data,null,2)+'\n'))})});return json({saved:true,commit:result.commit.sha,message:'Saved to content branch. Publishing requires review and merge of content only.'});
+ data.activity.push(...items);const result=await gh('contents/content/personal.json',env,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'content: record learning activity',branch:env.CONTENT_BRANCH,sha:file.sha,content:b64(enc.encode(JSON.stringify(data,null,2)+'\n'))})});return json({saved:true,commit:result.commit.sha,message:'Content saved. Deployment pending; check publishing status.'});
  }catch(e){return json({error:e.message==='CONFLICT'?'Content changed. Reload and retry.':e.message==='INVALID_ACTIVITY'?'Invalid activity.':'Save unavailable; no success confirmed.'},e.message==='CONFLICT'?409:e.message==='INVALID_ACTIVITY'||e instanceof SyntaxError||e instanceof RangeError?400:502)}}
