@@ -13,7 +13,7 @@ The audit and complete technical handoff are in `docs/design/experience-refineme
 
 Exact checks passed in this worktree: `pnpm run validate`; Python 3.12 `scripts/test_records.py` (4 tests); `node scripts/test-atlas.mjs` (3 tests); `pnpm run build` (content validation, `tsc --noEmit`, Vite build); `node scripts/test-snowflake.mjs` (38 groups); headless Chrome `review/experience.cjs`, `review/routes.cjs`, `review/snowflake/integrated.cjs`, and `review/performance.cjs`. Two exported PNGs were parsed as 2048px images; two SVGs were parsed as SVG XML. The old `review/snowflake/browser.cjs` uses pre-redesign labels and times out, so the new integrated script covers the current UI. Six representative viewport widths had no horizontal overflow; 120 headless rAF intervals had 16.7ms median and p95. Main JS is 883.23kB / 239.22kB gzip. Physical mobile GPU, Safari, Firefox, screen-reader output and zoom remain unverified in this phase.
 
-Next step: verify the feature preview URL and request visual approval before any merge or production release. The worktree is intended to be committed and pushed only on `feature/experience-refinement`.
+Cloudflare Pages check for `c2f84ca` completed successfully. The actual branch alias is `https://feature-experience-refinemen.snyrxm.pages.dev/` (Cloudflare truncated the expected branch label). Root, a deep topic URL and Snowflake returned HTTP 200. Headless Chromium route and viewport checks passed on the live alias with zero page/request errors. Next step: request visual approval before any merge or production release.
 
 ## Completed in Phase 4.5A (`feature/visual-redesign`)
 
