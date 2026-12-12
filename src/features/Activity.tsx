@@ -1,3 +1,4 @@
+import {OwnerActivity} from "../components/OwnerActivity";
 import { useMemo, useState } from "react";
 import { recordsFor, snapshots, type EventRecord } from "../core/activity";
 
@@ -26,7 +27,7 @@ export function Activity({ id }: { id: string }) {
   const [period, setPeriod] = useState("Day");
   const [heatKind, setHeatKind] = useState("all");
 
-  if (!records.length) return null;
+  if (!records.length) return <OwnerActivity />;
 
   const filtered = records.filter((e) => source === "All" || e.platform === source);
   const options = metricDefinitions.filter(([, value]) => filtered.some((e) => value(e) > 0));
@@ -123,6 +124,7 @@ export function Activity({ id }: { id: string }) {
       <div className="activity-head">
         <div>
           <p className="mono-meta section-label">TIMELINE &amp; CALENDAR · UTC</p>
+          <OwnerActivity />
           <h2 id="activity-over-time">Activity over time</h2>
         </div>
       </div>

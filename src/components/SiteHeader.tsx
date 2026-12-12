@@ -1,3 +1,4 @@
+import {OwnerActivity} from "./OwnerActivity";
 import { useEffect, useRef, useState } from "react";
 import { IconClose, IconMenu, IconSettings } from "./Icons";
 
@@ -58,6 +59,7 @@ export function SiteHeader({
           manas
         </button>
 
+        <OwnerActivity login />
         <nav className="desktop-nav" aria-label="Primary navigation">
           <button
             type="button"

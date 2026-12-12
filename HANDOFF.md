@@ -43,3 +43,7 @@ Cloudflare Pages check for `c2f84ca` completed successfully. The actual branch a
 ## Recommended Next Step
 
 Inspect the live Cloudflare preview (`https://feature-visual-redesign.snyrxm.pages.dev/`) across `/` Home, `/universe` Explore, `/laboratory` Projects, `/laboratory/snowflake`, and `/laboratory/snowflake/dossier`, then either approve merging `feature/visual-redesign` → `dev` or pass `docs/design/visual-redesign-handoff.md` to Codex for Phase 4.5B persistent graph engineering.
+
+## Owner editing feature foundation
+
+`feature/owner-editing` adds GitHub owner OAuth, signed expiring sessions, CSRF-protected activity saves and contextual entry controls. Writes stage only public activity data to a dedicated content branch. See `docs/OWNER_EDITING.md` for exact configuration, publishing, tests and security limits. Local mocked security tests (5) and production build pass. Live OAuth and remote writes are not configured or verified. No production merge is authorized by this feature task.
