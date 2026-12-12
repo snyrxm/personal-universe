@@ -34,7 +34,7 @@ export function Laboratory({ navigate, openTopic }: Props) {
 
           return (
             <section
-              className="project-showcase surface-light"
+              className="project-showcase"
               key={project.id}
               aria-labelledby={`lab-project-${project.id}`}
             >
@@ -80,7 +80,7 @@ export function Laboratory({ navigate, openTopic }: Props) {
                     className="ui-btn-ghost"
                     href={project.originalRepo}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     <span>GitHub source</span>
                     <IconArrowUpRight size={15} />

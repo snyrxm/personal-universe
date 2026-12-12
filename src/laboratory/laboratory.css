@@ -50,14 +50,13 @@
   margin: 0;
 }
 
-/* Bright Light Editorial Showcase inside Projects */
+/* Artwork-led editorial project spread */
 .project-showcase {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
   gap: clamp(28px, 4vw, 56px);
-  padding: clamp(28px, 4vw, 52px);
-  border-radius: 10px;
-  border: 1px solid var(--border-light);
+  padding: 0;
+  border: 0;
   align-items: center;
 }
 
@@ -67,12 +66,12 @@
 }
 
 .project-code {
-  color: var(--ink-light-muted);
+  color: var(--ink-dark-muted);
   margin: 0 0 10px;
 }
 
 .project-showcase-copy h2 {
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-size: clamp(2.5rem, 4.8vw, 5.5rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.05;
@@ -82,7 +81,7 @@
 .project-summary {
   font-size: 1.0625rem;
   line-height: 1.65;
-  color: var(--ink-light-muted);
+  color: var(--ink-dark-muted);
   margin: 0 0 24px;
   max-width: 56ch;
 }
@@ -92,13 +91,13 @@
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 16px;
   padding: 18px 0;
-  border-top: 1px solid var(--border-light);
-  border-bottom: 1px solid var(--border-light);
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
   margin-bottom: 24px;
 }
 
 .project-specs-list span {
-  color: var(--ink-light-muted);
+  color: var(--ink-dark-muted);
 }
 
 .project-specs-list p {
@@ -119,7 +118,7 @@
 }
 
 .project-topics-label {
-  color: var(--ink-light-muted);
+  color: var(--ink-dark-muted);
   margin: 0 0 10px;
 }
 
@@ -127,7 +126,7 @@
   margin: 0;
   background: #000000;
   color: var(--ink-dark);
-  border-radius: 8px;
+  border-radius: 0;
   overflow: hidden;
   border: 1px solid var(--border-dark);
 }
@@ -171,23 +170,23 @@
   gap: 8px;
   padding: 6px 8px;
   border-radius: 6px;
-  border: 1px solid var(--border-light);
-  background: var(--bg-light-subtle);
-  color: var(--ink-light-muted);
+  border: 1px solid var(--border-dark);
+  background: #0b0c10;
+  color: var(--ink-dark-muted);
   font-size: 0.8125rem;
   font-weight: 500;
   min-height: 48px;
 }
 
 .plate-thumb-btn:hover {
-  border-color: var(--ink-light);
-  color: var(--ink-light);
+  border-color: var(--ink-dark);
+  color: var(--ink-dark);
 }
 
 .plate-thumb-btn.is-active {
-  background: var(--ink-light);
-  color: var(--bg-light);
-  border-color: var(--ink-light);
+  background: var(--ink-dark);
+  color: var(--bg-dark);
+  border-color: var(--ink-dark);
 }
 
 .plate-thumb-btn img {
@@ -261,6 +260,18 @@
   background: var(--bg-dark-subtle);
 }
 
+.lab-studio-loading {
+  min-height: clamp(520px, calc(100svh - 180px), 760px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-dark-muted);
+  background: radial-gradient(circle at 50% 44%, #10151b 0, #050607 34%, #000 72%);
+}
+.lab-studio-loading strong { font-size: clamp(1.25rem, 2.5vw, 2rem); color: var(--ink-dark); font-weight: 560; }
+
 .lab-error-note {
   color: var(--danger);
   margin: 0 0 24px;
@@ -300,17 +311,28 @@
 
 .lab-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .lab-specimen {
+  grid-column: span 3;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--border-dark);
-  border-radius: 8px;
-  background: var(--bg-dark-subtle);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   overflow: hidden;
+}
+
+.lab-specimen:nth-child(1), .lab-specimen:nth-child(2) { grid-column: span 6; }
+.lab-specimen:nth-child(3), .lab-specimen:nth-child(4), .lab-specimen:nth-child(5) { grid-column: span 4; }
+
+@media (max-width: 900px) {
+  .lab-specimen, .lab-specimen:nth-child(n) { grid-column: span 6; }
+}
+@media (max-width: 560px) {
+  .lab-specimen, .lab-specimen:nth-child(n) { grid-column: span 12; }
 }
 
 .surface-light .lab-specimen {
@@ -322,7 +344,7 @@
   display: block;
   width: 100%;
   background: #000000;
-  border-bottom: 1px solid var(--border-dark);
+  border-bottom: 0;
 }
 
 .lab-specimen-thumb img {
@@ -342,7 +364,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 16px;
+  padding: 14px 4px 22px;
   flex: 1;
 }
 

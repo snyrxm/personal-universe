@@ -6,8 +6,8 @@ import { signal, statusOf, topicSignal } from "../core/activity";
 import { DOMAIN_STYLES, domainStyleFor } from "../core/domains";
 import {
   anchors,
-  clusterCenter,
-  clusterSample,
+  heroCenter,
+  heroSample,
   neighborhood,
   random,
   strand,
@@ -90,7 +90,7 @@ void main() {
   // Smooth tangential & outward curl around pointer on Home and Atlas
   vec2 radial = normalize(diff + vec2(1e-4));
   vec2 tang = vec2(-radial.y, radial.x);
-  clip.xy += (radial * .018 + tang * sin(wave + length(diff) * 14.) * .012) * touch * clip.w;
+  clip.xy += (radial * .052 + tang * sin(wave + length(diff) * 14.) * .022) * touch * clip.w;
   gl_Position = clip;
 
   vDepth = clamp((20. + mv.z) / 11., .22, 1.);
@@ -256,6 +256,13 @@ export function Organism(props: SceneProps) {
     let dragging = false;
     let userCamera = false;
     let hoveredId: string | null = null;
+    let homeFormation = 0;
+    let nextFormationAt = performance.now() + 6800;
+    let inView = true;
+    const visibility = new IntersectionObserver((entries) => {
+      inView = entries.some((entry) => entry.isIntersecting);
+    }, { threshold: .01 });
+    visibility.observe(el);
 
     const poses = new Map<string, CameraPose>();
     let begin: CameraPose;
@@ -365,7 +372,7 @@ export function Organism(props: SceneProps) {
       const oldKey = key,
         oldFocus = mode;
       mode = p.id ?? "";
-      key = p.home ? "home" : mode || "global";
+      key = p.home ? `home-${homeFormation}` : mode || "global";
       if (oldKey) poses.set(oldKey, pose());
       prior = active;
       active = anchors(p.home ? null : mode || null, p.settings.separation);
@@ -445,7 +452,7 @@ export function Organism(props: SceneProps) {
           const gCount = DOMAIN_STYLES.length;
           if (k < 0.74) {
             const g = i % gCount;
-            pt.copy(clusterSample(g, rand));
+            pt.copy(heroSample(homeFormation, g, rand));
             const rgb = DOMAIN_STYLES[g].rgb;
             colorTo[j] = rgb[0];
             colorTo[j + 1] = rgb[1];
@@ -456,7 +463,7 @@ export function Organism(props: SceneProps) {
             const gB = (gA + 1 + (i % 2)) % gCount;
             const u = rand();
             flow[i] = u;
-            pt.copy(strand(clusterCenter(gA), clusterCenter(gB), u, i % 13, 0.42));
+            pt.copy(strand(heroCenter(homeFormation, gA), heroCenter(homeFormation, gB), u, i % 13, 0.36));
             const ca = DOMAIN_STYLES[gA].rgb;
             const cb = DOMAIN_STYLES[gB].rgb;
             colorTo[j] = ca[0] + (cb[0] - ca[0]) * u;
@@ -711,10 +718,14 @@ export function Organism(props: SceneProps) {
 
     function animate(now: number) {
       frame = requestAnimationFrame(animate);
-      if (document.hidden || latest.current.hidden) return;
+      if (document.hidden || latest.current.hidden || !inView) return;
 
       const p = latest.current;
-      const k = p.home ? "home" : p.id || "global";
+      if (p.home && now >= nextFormationAt && !p.reducedMotion && !mediaReduced.matches) {
+        homeFormation = (homeFormation + 1) % 4;
+        nextFormationAt = now + 7600;
+      }
+      const k = p.home ? `home-${homeFormation}` : p.id || "global";
       if (
         k !== key ||
         lastSeparation !== p.settings.separation ||
@@ -925,6 +936,7 @@ export function Organism(props: SceneProps) {
 
     return () => {
       cancelAnimationFrame(frame);
+      visibility.disconnect();
       ro.disconnect();
       window.removeEventListener("ascii-export", exportPlate);
       el.removeEventListener("pointermove", onPointerMove);

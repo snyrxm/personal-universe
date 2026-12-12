@@ -534,6 +534,7 @@ export default function SnowflakeSimulator({
     return {
       schemaVersion: 1,
       engine: "snowflake-browser-1",
+      mode,
       theme,
       seed: configs[mode].seed,
       parameters: configs[mode],

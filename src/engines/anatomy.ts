@@ -63,6 +63,34 @@ export function clusterSample(groupIndex: number, rand: () => number): Vector3 {
   );
 }
 
+/** Four related, identity-preserving target formations for the homepage field. */
+export function heroCenter(formation: number, groupIndex: number): Vector3 {
+  if (formation === 0) return clusterCenter(groupIndex);
+  if (formation === 1) {
+    const t = groupIndex / 4;
+    return new Vector3(0.15 + t * 5.4, -1.9 + t * 3.3 + sin(t * TAU) * .65, (groupIndex % 2 ? -1 : 1) * .65);
+  }
+  if (formation === 2) {
+    const t = groupIndex * 1.31;
+    return new Vector3(2.6 + cos(t) * (groupIndex % 2 ? 2.1 : 1.4), sin(t) * 1.8, sin(t * 1.8) * 1.35);
+  }
+  const t = groupIndex / 4;
+  return new Vector3(1.15 + t * 5, sin(t * Math.PI) * 2.3 - .85, (t - .5) * 3.2);
+}
+
+export function heroSample(formation: number, groupIndex: number, rand: () => number): Vector3 {
+  if (formation === 0) return clusterSample(groupIndex, rand);
+  const center = heroCenter(formation, groupIndex);
+  const a = rand() * TAU;
+  const b = Math.acos(rand() * 2 - 1);
+  const r = Math.pow(rand(), .54) * (formation === 3 ? 1.15 : 1.55);
+  return center.add(new Vector3(
+    cos(a) * sin(b) * r * (formation === 1 ? 1.5 : .85),
+    cos(b) * r * (formation === 3 ? .55 : .85),
+    sin(a) * sin(b) * r * (formation === 2 ? 1.6 : .8),
+  ));
+}
+
 export function globalAnchor(n: Topic): Vector3 {
   const gIdx = Math.max(0, categories.indexOf(n.category));
   return domainHub(gIdx);

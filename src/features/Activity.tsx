@@ -278,7 +278,7 @@ export function Activity({ id }: { id: string }) {
             daily.map((e) => (
               <p key={e.platform + e.id}>
                 {e.url ? (
-                  <a href={e.url} target="_blank" rel="noreferrer">
+                  <a href={e.url} target="_blank" rel="noopener noreferrer">
                     {e.title} ↗
                   </a>
                 ) : (

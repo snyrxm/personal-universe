@@ -1,11 +1,19 @@
 # Agent Handoff
 
 **Updated:** 2026-12-12  
-**Phase:** 4.5A — Complete Visual Redesign, Art Direction & UX Overhaul (feature preview only; `v0.4.0` NOT released)  
-**Current Branch:** `feature/visual-redesign` (branched from `feature/laboratory` @ `18bede7`)  
+**Phase:** 4.5B — Creative Experience Refinement (feature preview only; `v0.4.0` NOT released)
+**Current Branch:** `feature/experience-refinement` (branched from `feature/visual-redesign` @ `f76f941`)
 **Production URL (unchanged):** `https://snyrxm.pages.dev/` (`main` @ `5e99986`, tag `v0.3.2`)  
 **Development Branch (unchanged):** `dev` (`d5d382d`)  
 **Repository:** `https://github.com/snyrxm/personal-universe` (private)
+
+## Phase 4.5B implementation and verification
+
+The audit and complete technical handoff are in `docs/design/experience-refinement-{audit,handoff}.md`. This branch now has one stable 3D graph for all 260 canonical topics, a full-data minimap and camera-aware focus, four evolving hero formations, stronger editorial home/project/gallery presentation, a verified 84-day Codeforces first-solve calendar, a Snowflake loading-space reservation, and a fix for JSON config export missing `mode`. No production branch was changed.
+
+Exact checks passed in this worktree: `pnpm run validate`; Python 3.12 `scripts/test_records.py` (4 tests); `node scripts/test-atlas.mjs` (3 tests); `pnpm run build` (content validation, `tsc --noEmit`, Vite build); `node scripts/test-snowflake.mjs` (38 groups); headless Chrome `review/experience.cjs`, `review/routes.cjs`, `review/snowflake/integrated.cjs`, and `review/performance.cjs`. Two exported PNGs were parsed as 2048px images; two SVGs were parsed as SVG XML. The old `review/snowflake/browser.cjs` uses pre-redesign labels and times out, so the new integrated script covers the current UI. Six representative viewport widths had no horizontal overflow; 120 headless rAF intervals had 16.7ms median and p95. Main JS is 883.23kB / 239.22kB gzip. Physical mobile GPU, Safari, Firefox, screen-reader output and zoom remain unverified in this phase.
+
+Next step: verify the feature preview URL and request visual approval before any merge or production release. The worktree is intended to be committed and pushed only on `feature/experience-refinement`.
 
 ## Completed in Phase 4.5A (`feature/visual-redesign`)
 

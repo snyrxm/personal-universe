@@ -123,6 +123,23 @@ export function Dossier({
           </div>
         </header>
 
+        {(topic.parent || subtopics.length > 0) && (
+          <figure className="dossier-topology">
+            <div className="dossier-topology-head"><span className="mono-meta">POSITION IN THE ATLAS</span><span className="mono-meta">{path.length - 1} / {subtopics.length} DIRECT BRANCHES</span></div>
+            <svg viewBox="0 0 760 220" role="img" aria-label={`${topic.title} connected to ${topic.parent ? byId.get(topic.parent)?.title + " and " : ""}${subtopics.length} direct subtopics`}>
+              {topic.parent && <g><path d="M 145 112 C 216 112, 213 112, 285 112" fill="none" stroke="#777b85" strokeWidth="1.3" /><circle cx="115" cy="112" r="4" fill="#797e88" /><text x="20" y="90" fill="#aeb0b6">{(byId.get(topic.parent)?.title ?? "Parent").slice(0, 22)}</text></g>}
+              {subtopics.slice(0, 6).map((n, i, list) => {
+                const y = 30 + (i + .5) * (160 / list.length);
+                return <g key={n.id}><path d={`M 413 112 C 490 112, 500 ${y}, 558 ${y}`} fill="none" stroke={domain.color} strokeOpacity=".7" strokeWidth="1.2" /><circle cx="565" cy={y} r="3" fill={domain.color} /><text x="578" y={y + 4} fill="#dce0e6">{n.title.slice(0, 23)}</text></g>;
+              })}
+              <circle cx="350" cy="112" r="29" fill={domain.color} fillOpacity=".08" stroke={domain.color} strokeOpacity=".48" />
+              <circle cx="350" cy="112" r="5" fill={domain.color} />
+              <text x="350" y="162" textAnchor="middle" fill="#fff" fontWeight="600">{topic.title.slice(0, 32)}</text>
+            </svg>
+            <figcaption>Only recorded parent–subtopic relationships are shown. Open the map to explore the full network.</figcaption>
+          </figure>
+        )}
+
         {openLab && (topic.id === "projects-and-experimentation" || isSnowflakeLinked) && (
           <section className="dossier-section dossier-spotlight">
             <p className="mono-meta section-label">INTERACTIVE PROJECT</p>
@@ -210,7 +227,7 @@ export function Dossier({
                         : "https://leetcode.com/u/snyrxm/"
                     }
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="provider-title-link"
                   >
                     <span>
@@ -253,7 +270,7 @@ export function Dossier({
             <div className="solve-log-list">
               {solved.map((e) => (
                 <p key={e.platform + e.id} className="solve-log-row">
-                  <a href={e.url} target="_blank" rel="noreferrer">
+                  <a href={e.url} target="_blank" rel="noopener noreferrer">
                     {e.title} <IconArrowUpRight size={13} />
                   </a>
                   <span className="mono-meta">
@@ -313,7 +330,7 @@ export function Dossier({
                   <a
                     href={r.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="reading-link"
                   >
                     <span>{r.title}</span>
@@ -347,7 +364,7 @@ export function Dossier({
             <h2>{n.title}</h2>
             {n.kind === "code" ? <pre className="dossier-code">{n.text}</pre> : <p>{n.text}</p>}
             {n.url && (
-              <a href={n.url} target="_blank" rel="noreferrer" className="ui-btn-ghost">
+              <a href={n.url} target="_blank" rel="noopener noreferrer" className="ui-btn-ghost">
                 <span>Open source</span>
                 <IconArrowUpRight size={14} />
               </a>

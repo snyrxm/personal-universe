@@ -19,7 +19,7 @@ export function SourceDistribution({ distribution, sourceCommit }: Props) {
             className="ui-btn-secondary"
             href={distribution.repoUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             <span>Source repository</span>
             <IconArrowUpRight size={15} />
@@ -41,7 +41,7 @@ export function SourceDistribution({ distribution, sourceCommit }: Props) {
             <a
               href={`${distribution.repoUrl}/tree/${sourceCommit}`}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <code>{sourceCommit.slice(0, 7)}</code> ↗
             </a>

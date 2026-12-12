@@ -4,7 +4,7 @@ import { statusOf } from "../core/activity";
 import { DOMAIN_STYLES, domainStyleFor } from "../core/domains";
 import type { Settings } from "../engines/Ascii";
 import { LivingMap } from "../engines/LivingMap";
-import { Organism, type OrganismCameraActions } from "../engines/Organism";
+import { KnowledgeField, type AtlasCameraActions, type AtlasCameraState } from "../engines/KnowledgeField";
 import {
   IconArrowRight,
   IconArrowUpRight,
@@ -31,7 +31,7 @@ interface Props {
   onSelect: (id: string | null) => void;
   onOpenDossier: (id: string) => void;
   onOpenLab: (path: string) => void;
-  cameraRef?: React.MutableRefObject<OrganismCameraActions | null>;
+  cameraRef?: React.MutableRefObject<AtlasCameraActions | null>;
 }
 
 export function ExploreView({
@@ -49,10 +49,11 @@ export function ExploreView({
   onOpenLab,
   cameraRef,
 }: Props) {
-  const internalCamRef = useRef<OrganismCameraActions | null>(null);
+  const internalCamRef = useRef<AtlasCameraActions | null>(null);
   const activeCamRef = cameraRef ?? internalCamRef;
 
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [cameraState, setCameraState] = useState<AtlasCameraState | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [relatedOpen, setRelatedOpen] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
@@ -101,17 +102,16 @@ export function ExploreView({
     <div className="explore-shell">
       {/* Interactive 3D Knowledge Network */}
       <div className="explore-stage">
-        <Organism
-          home={false}
-          hidden={false}
-          id={node?.id ?? null}
+        <KnowledgeField
+          selected={node?.id ?? null}
+          hovered={hoveredId}
           category={category}
           quality={quality}
-          reducedMotion={reduced}
-          settings={settings}
+          reduced={reduced}
           onSelect={(id) => onSelect(id)}
           onHover={setHoveredId}
           onStats={onStats}
+          onCamera={setCameraState}
           controlsRef={activeCamRef}
         />
       </div>
@@ -283,7 +283,7 @@ export function ExploreView({
                         className="ui-btn-ghost"
                         href="https://github.com/snyrxm/snowflake"
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                       >
                         <span>Source</span>
                         <IconArrowUpRight size={14} />
@@ -378,6 +378,8 @@ export function ExploreView({
             hoveredId={hoveredId}
             visit={(next) => onSelect(next)}
             onFitMap={() => activeCamRef.current?.fitMap()}
+            onFocusPoint={(point) => activeCamRef.current?.focusAt(point)}
+            camera={cameraState}
           />
         </div>
       </div>
@@ -524,9 +526,9 @@ export function ExploreView({
           <div className="legend-group">
             <p className="legend-sub">Node markers &amp; activity</p>
             <p className="legend-copy">
-              Focused topics expand into local child and neighbor clusters.
-              Orbital rings mark active selections and interactive project hubs;
-              brighter points reflect verified practice activity.
+              Every point is a canonical topic. Fine lines are recorded
+              relationships. Focus brightens the ancestor path and immediate
+              connections while the full atlas remains present.
             </p>
           </div>
         </aside>
@@ -562,13 +564,7 @@ export function ExploreView({
             type="button"
             className="camera-btn camera-btn-label"
             title="Fit map"
-            onClick={() => {
-              if (node && !userInteractedHint(selected)) {
-                activeCamRef.current?.fitMap();
-              } else {
-                activeCamRef.current?.fitMap();
-              }
-            }}
+            onClick={() => activeCamRef.current?.fitMap()}
           >
             <IconFit size={15} />
             <span>Fit map</span>
@@ -577,8 +573,4 @@ export function ExploreView({
       </div>
     </div>
   );
-}
-
-function userInteractedHint(selected: string | null) {
-  return Boolean(selected);
 }

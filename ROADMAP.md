@@ -70,8 +70,9 @@ The approved organism now supports a five-domain curriculum, linked educational 
 - [x] Add drawing mode and PNG/SVG export after simulator interaction and export behavior are established.
 - [x] Expose downloads only for real, verified files (`mirror_drawing.svg`, validated specimen `.json` configs, and source `.zip`); state clearly that packaged desktop binaries are unavailable.
 - [x] Complete Phase 4.5A full visual redesign & UX overhaul (`feature/visual-redesign`: neutral `#000`/`#FFF` design system, `Geist`/`JetBrains Mono` typography, scrollable editorial homepage, `manas` nav & mobile menu, multi-domain 3D constellation network, coordinate minimap, light editorial dossiers, and Snowflake Generator studio overhaul).
+- [x] Complete Phase 4.5B feature-branch refinement (`feature/experience-refinement`): persistent ID-stable 3D atlas for all 260 canonical records, actual-edge minimap and camera focus, evolving home field, more editorial project/gallery presentation, verified activity calendar, Snowflake loading-space reservation and config-export regression fix. See `docs/design/experience-refinement-handoff.md` for checks and limitations.
 
-**Exit (on `feature/visual-redesign` preview, pending release approval & Codex graph engineering):** Visual overhaul and Snowflake studio run smoothly without freezing the site; full persistent 260-node graph architecture and Personal Studio remain scheduled for Codex (`Phase 4.5B` / `Phase 5`). Production release (`v0.4.0`) remains pending user approval.
+**Exit (on `feature/experience-refinement` preview, pending release approval):** The global graph remains present through deep topic selection, Snowflake scientific parity remains intact, and project/artwork compositions have been refined. Personal Studio, physical-device tuning and production release remain pending.
 
 ## Phase 5 — Personal content and audio
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { children, edges, nodes, roots } from "../core/data";
 import { snapshots } from "../core/activity";
 import { domainStyleFor } from "../core/domains";
@@ -60,29 +60,23 @@ export function HomePage({
   onOpenLab,
 }: Props) {
   const [plateIdx, setPlateIdx] = useState(0);
-  const [plateVisible, setPlateVisible] = useState(false);
-  const featureRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = featureRef.current;
-    if (!el || plateVisible) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setPlateVisible(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.01 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [plateVisible]);
 
   const activePlate = FEATURED_PLATES[plateIdx];
   const cf = snapshots.Codeforces;
   const lc = snapshots.LeetCode;
   const recentEvents = cf.events.filter((e) => e.firstSolve).slice(-5).reverse();
+  const snapshotDay = (cf.syncedAt ?? cf.events.at(-1)?.at ?? "2026-12-01").slice(0, 10);
+  const dayCounts = new Map<string, number>();
+  cf.events.filter((e) => e.firstSolve).forEach((e) => {
+    const key = e.at.slice(0, 10);
+    dayCounts.set(key, (dayCounts.get(key) ?? 0) + 1);
+  });
+  const calendar = Array.from({ length: 84 }, (_, i) => {
+    const date = new Date(`${snapshotDay}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() - (83 - i));
+    const key = date.toISOString().slice(0, 10);
+    return { day: key, count: dayCounts.get(key) ?? 0 };
+  });
 
   return (
     <div className="home-root">
@@ -117,10 +111,7 @@ export function HomePage({
             <p className="mono-meta hero-eyebrow">
               PERSONAL KNOWLEDGE ATLAS &amp; COMPUTATIONAL WORKS
             </p>
-            <h1>
-              Explore what{" "}
-              <span className="spectral-word">I&rsquo;ve done.</span>
-            </h1>
+            <h1><span>Explore what</span><span className="spectral-word">I&rsquo;ve done.</span></h1>
             <p className="hero-lead">
               A living map of {nodes.length} mathematics and computing ideas,
               interactive crystal simulations, and verified coding activity.
@@ -160,7 +151,6 @@ export function HomePage({
       {/* 2. Featured Interactive Work — Light Editorial Inset */}
       <section
         id="featured-project"
-        ref={featureRef}
         className="editorial-band surface-light"
         aria-labelledby="featured-heading"
       >
@@ -216,7 +206,7 @@ export function HomePage({
                   className="ui-btn-ghost"
                   href="https://github.com/snyrxm/snowflake"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   <span>Python source</span>
                   <IconArrowUpRight size={15} />
@@ -226,14 +216,13 @@ export function HomePage({
 
             <figure className="featured-plate-card">
               <div className="featured-plate-media">
-                {plateVisible && (
-                  <img
-                    src={activePlate.image}
-                    alt={`${activePlate.title} specimen`}
-                    width={640}
-                    height={640}
-                  />
-                )}
+                <img
+                  src={activePlate.image}
+                  alt={`${activePlate.title} specimen`}
+                  width={640}
+                  height={640}
+                  fetchPriority="high"
+                />
               </div>
               <figcaption>
                 <strong>{activePlate.title}</strong>
@@ -360,6 +349,13 @@ export function HomePage({
             </div>
 
             <div className="recent-solves-list">
+              <div className="activity-calendar-block">
+                <p className="mono-meta recent-heading">RECORDED FIRST SOLVES / 12 WEEKS</p>
+                <div className="activity-calendar" role="img" aria-label={`Daily first solves in the verified Codeforces snapshot for 12 weeks ending ${snapshotDay}`}>
+                  {calendar.map(({ day, count }) => <span key={day} className="activity-day" data-count={Math.min(count, 4)} title={`${day}: ${count} recorded first ${count === 1 ? "solve" : "solves"}`} />)}
+                </div>
+                <p className="activity-calendar-foot">Days without recorded first solves remain unfilled. Snapshot through {snapshotDay}.</p>
+              </div>
               <p className="mono-meta recent-heading">RECENT RECORDED SOLVES</p>
               <ul>
                 {recentEvents.map((ev) => (
@@ -367,7 +363,7 @@ export function HomePage({
                     <a
                       href={ev.url}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="recent-solve-link"
                     >
                       <span>{ev.title}</span>
@@ -402,14 +398,14 @@ export function HomePage({
             <a
               href="https://github.com/snyrxm/snowflake"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               GitHub ↗
             </a>
             <a
               href="https://codeforces.com/profile/snyrxm"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               Codeforces ↗
             </a>

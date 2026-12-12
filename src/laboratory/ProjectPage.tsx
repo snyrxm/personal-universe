@@ -111,8 +111,9 @@ export function ProjectPage({
           <ErrorBoundary onNavigate={navigate} dossierPath={project.routes.dossier}>
             <Suspense
               fallback={
-                <div className="lab-loading" role="status">
-                  Loading Snowflake Generator…
+                <div className="lab-loading lab-studio-loading" role="status">
+                  <span className="mono-meta">SNOWFLAKE GENERATOR / STUDIO</span>
+                  <strong>Opening the workspace…</strong>
                 </div>
               }
             >

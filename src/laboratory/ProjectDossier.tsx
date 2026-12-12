@@ -56,7 +56,7 @@ export function ProjectDossier({ project, navigate, openTopic }: Props) {
               className="ui-btn-secondary"
               href={project.originalRepo}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <span>Original Python repository</span>
               <IconArrowUpRight size={15} />
@@ -256,7 +256,7 @@ Pillow PNG + SVG exporter        ──▶    Canvas 2048px PNG + SVG + validate
               <a
                 href={`${project.originalRepo}/tree/${project.sourceCommit}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 github.com/snyrxm/snowflake ({project.sourceCommit.slice(0, 7)}) ↗
               </a>

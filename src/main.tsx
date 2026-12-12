@@ -7,7 +7,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { nodes } from "./core/data";
 import type { Settings } from "./engines/Ascii";
-import type { OrganismCameraActions } from "./engines/Organism";
+import type { AtlasCameraActions } from "./engines/KnowledgeField";
 import { SiteHeader, type AppView } from "./components/SiteHeader";
 import { SettingsDrawer } from "./components/SettingsDrawer";
 import { HomePage } from "./features/HomePage";
@@ -70,7 +70,7 @@ function App() {
   const [quality, setQuality] = useState("Auto");
   const [reducedOverride, setReducedOverride] = useState(false);
   const [showDiagnostics, setShowDiagnostics] = useState(false);
-  const cameraRef = useRef<OrganismCameraActions | null>(null);
+  const cameraRef = useRef<AtlasCameraActions | null>(null);
 
   const node = selected ? nodes.find((n) => n.id === selected) ?? null : null;
 
