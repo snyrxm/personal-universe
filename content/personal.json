@@ -1,5 +1,18 @@
 {
   "progress": [],
-  "activity": [],
+  "activity": [
+    {
+      "id": "owner-e2bd1917-4e9b-4d45-a532-4bcc500366cd",
+      "kind": "study",
+      "at": "2026-12-12T12:00:00+05:30",
+      "title": "Owner editing test",
+      "topics": [
+        "dynamic-programming"
+      ],
+      "hours": 0.5,
+      "platform": "Personal",
+      "source": "Personal record"
+    }
+  ],
   "entries": []
 }
