@@ -1,9 +1,20 @@
 export type Mode = "draw" | "procedural" | "growth";
 export type ThemeName = "Ice" | "Aurora" | "Monochrome" | "Crystal";
+
+export interface SpecimenRequest {
+  id: string;
+  nonce: number;
+  specimen: Specimen;
+  note?: string;
+}
+
 export interface SnowflakeSimulatorProps {
   initialMode?: Mode;
   className?: string;
+  showDiagnostics?: boolean;
+  specimenRequest?: SpecimenRequest | null;
 }
+
 export interface Vec {
   readonly x: number;
   readonly y: number;

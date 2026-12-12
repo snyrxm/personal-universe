@@ -1,89 +1,143 @@
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { byId } from "../core/data";
+import { domainStyleFor } from "../core/domains";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconArrowUpRight,
+} from "../components/Icons";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { GallerySection } from "./components/GallerySection";
 import { SourceDistribution } from "./components/SourceDistribution";
-import type { LabProject } from "./projects";
+import type { GallerySpecimen, LabProject } from "./projects";
 import SnowflakeSimulator from "./snowflake";
+import { parseSpecimen } from "./snowflake/engine/specimen";
+import type { SpecimenRequest } from "./snowflake/types";
 
 interface Props {
   project: LabProject;
+  showDiagnostics?: boolean;
   navigate: (path: string) => void;
   openTopic: (id: string, view?: "graph" | "dossier") => void;
 }
 
-export function ProjectPage({ project, navigate, openTopic }: Props) {
-  return (
-    <article className="lab-page">
-      <div className="lab-shell lab-shell-wide">
-        <nav className="lab-crumb" aria-label="Laboratory breadcrumb">
-          <button type="button" onClick={() => navigate("/laboratory")}>
-            ← Laboratory
-          </button>
-          <span>/</span>
-          <span>{project.code}</span>
-          <span>/</span>
-          <span>{project.shortTitle}</span>
-        </nav>
+export function ProjectPage({
+  project,
+  showDiagnostics = false,
+  navigate,
+  openTopic,
+}: Props) {
+  const [specimenRequest, setSpecimenRequest] = useState<SpecimenRequest | null>(null);
+  const [loadingSpecimenId, setLoadingSpecimenId] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState("");
 
-        <div className="lab-workspace-head">
+  async function handleLoadSpecimen(item: GallerySpecimen) {
+    if (!item.specimenUrl) return;
+    setLoadingSpecimenId(item.id);
+    setLoadError("");
+    try {
+      const res = await fetch(item.specimenUrl);
+      if (!res.ok) throw new Error(`Could not load ${item.title} configuration.`);
+      const parsed = parseSpecimen(await res.text());
+      const note =
+        item.id === "growth-wild-fern"
+          ? `${item.title} loaded (browser MT19937 replay; original desktop plate used NumPy PCG64).`
+          : undefined;
+      setSpecimenRequest({
+        id: item.id,
+        nonce: Date.now(),
+        specimen: parsed,
+        note,
+      });
+      const frameEl = document.querySelector(".lab-sim-frame");
+      frameEl?.scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      });
+    } catch (e) {
+      setLoadError(e instanceof Error ? e.message : "Failed to load specimen.");
+    } finally {
+      setLoadingSpecimenId(null);
+    }
+  }
+
+  return (
+    <article className="lab-page project-workspace-page">
+      <div className="lab-shell lab-shell-wide">
+        <div className="workspace-topbar">
           <div>
-            <p className="lab-eyebrow">
-              {project.code} · {project.category.toUpperCase()}
-            </p>
-            <h1>{project.title}</h1>
-            <p className="lab-lead">
-              Local browser port of the Python/Pygame symmetry and crystal growth
-              engine. Switch modes in the instrument toolbar below, export
-              2048px PNGs or vector SVGs, or import any specimen JSON from the
-              archive.
+            <nav className="lab-crumb" aria-label="Breadcrumb">
+              <button type="button" onClick={() => navigate("/laboratory")}>
+                <IconArrowLeft size={14} />
+                <span>Projects</span>
+              </button>
+              <span aria-hidden="true">/</span>
+              <span>Snowflake Generator</span>
+            </nav>
+            <h1 className="workspace-title">Snowflake Generator</h1>
+            <p className="workspace-sub">
+              Interactive mirror symmetry, seeded branching, and cellular crystal growth.
             </p>
           </div>
-          <div className="lab-actions">
+
+          <div className="workspace-top-actions">
             <button
               type="button"
-              className="lab-btn-primary"
+              className="ui-btn-secondary"
               onClick={() => navigate(project.routes.dossier)}
             >
-              Scientific dossier ↗
+              <span>How it works</span>
             </button>
-            <a className="lab-btn" href="#gallery">
-              Specimen gallery ↓
+            <a className="ui-btn-ghost" href="#gallery">
+              <span>Specimens</span>
             </a>
-            <a className="lab-btn" href="#source">
-              Desktop &amp; source ↓
+            <a className="ui-btn-ghost" href="#source">
+              <span>Source</span>
             </a>
             <button
               type="button"
-              className="lab-btn"
+              className="ui-btn-ghost"
               onClick={() => openTopic("snowflake-generator", "graph")}
             >
-              Atlas node ↗
+              <span>Explore map</span>
+              <IconArrowRight size={14} />
             </button>
           </div>
         </div>
 
         <div className="lab-sim-frame">
-          <ErrorBoundary
-            onNavigate={navigate}
-            dossierPath={project.routes.dossier}
-          >
+          <ErrorBoundary onNavigate={navigate} dossierPath={project.routes.dossier}>
             <Suspense
               fallback={
                 <div className="lab-loading" role="status">
-                  Initializing local Snowflake simulator…
+                  Loading Snowflake Generator…
                 </div>
               }
             >
               <SnowflakeSimulator
                 initialMode="procedural"
                 className="lab-sim-host"
+                showDiagnostics={showDiagnostics}
+                specimenRequest={specimenRequest}
               />
             </Suspense>
           </ErrorBoundary>
         </div>
 
-        <GallerySection specimens={project.specimens} includeImportHint />
+        {loadError && (
+          <p className="lab-error-note" role="alert">
+            {loadError}
+          </p>
+        )}
+
+        <GallerySection
+          specimens={project.specimens}
+          includeImportHint
+          onLoadSpecimen={handleLoadSpecimen}
+          loadingId={loadingSpecimenId}
+        />
 
         <SourceDistribution
           distribution={project.distribution}
@@ -91,23 +145,29 @@ export function ProjectPage({ project, navigate, openTopic }: Props) {
         />
 
         <section className="lab-section" aria-labelledby="lab-atlas-links">
-          <p className="lab-eyebrow">KNOWLEDGE ATLAS CONNECTIONS</p>
-          <h2 id="lab-atlas-links">Related concepts</h2>
+          <p className="mono-meta lab-eyebrow">KNOWLEDGE CONNECTIONS</p>
+          <h2 id="lab-atlas-links">Underlying mathematics &amp; computing</h2>
           <p className="lab-muted">
-            Canonical subjects in the Knowledge Atlas connected to{" "}
-            {project.shortTitle}.
+            Topics in the Knowledge Map connected directly to Snowflake Generator.
           </p>
           <div className="lab-tags">
             {project.relatedTopicIds.map((topicId) => {
               const topic = byId.get(topicId);
               if (!topic) return null;
+              const ds = domainStyleFor(topic.category);
               return (
                 <button
                   type="button"
                   key={topic.id}
                   onClick={() => openTopic(topic.id, "dossier")}
                 >
-                  {topic.title} ↗
+                  <span
+                    className="domain-marker"
+                    data-shape={ds.shape}
+                    style={{ "--domain-color": ds.color } as React.CSSProperties}
+                  />
+                  <span>{topic.title}</span>
+                  <IconArrowUpRight size={13} />
                 </button>
               );
             })}

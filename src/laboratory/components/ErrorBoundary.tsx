@@ -7,46 +7,54 @@ interface Props {
 }
 
 interface State {
-  error: Error | null;
-  retryKey: number;
+  hasError: boolean;
+  message: string;
 }
 
 export class ErrorBoundary extends React.Component<Props, State> {
-  state: State = { error: null, retryKey: 0 };
+  state: State = { hasError: false, message: "" };
 
-  static getDerivedStateFromError(error: Error): Partial<State> {
-    return { error };
+  static getDerivedStateFromError(error: unknown): State {
+    return {
+      hasError: true,
+      message:
+        error instanceof Error ? error.message : "Failed to initialize simulator module.",
+    };
   }
 
-  render(): React.ReactNode {
-    if (this.state.error) {
+  render() {
+    if (this.state.hasError) {
       return (
-        <section className="lab-fallback" role="alert">
-          <p className="lab-eyebrow">SIMULATOR RECOVERY</p>
-          <h2>The interactive simulator could not be mounted.</h2>
-          <p>{this.state.error.message || "An unexpected error interrupted initialization."}</p>
+        <div className="lab-fallback" role="alert">
+          <p className="mono-meta lab-eyebrow">SIMULATOR UNAVAILABLE</p>
+          <h2>The interactive simulator could not be started</h2>
+          <p>{this.state.message}</p>
           <div className="lab-actions">
             <button
-              onClick={() =>
-                this.setState((s) => ({ error: null, retryKey: s.retryKey + 1 }))
-              }
+              type="button"
+              className="ui-btn-primary"
+              onClick={() => this.setState({ hasError: false, message: "" })}
             >
               Retry simulator
             </button>
-            <button onClick={() => this.props.onNavigate(this.props.dossierPath)}>
-              Read scientific dossier ↗
+            <button
+              type="button"
+              className="ui-btn-secondary"
+              onClick={() => this.props.onNavigate(this.props.dossierPath)}
+            >
+              Read how it works
             </button>
-            <button onClick={() => this.props.onNavigate("/laboratory")}>
-              Return to Laboratory
+            <button
+              type="button"
+              className="ui-btn-ghost"
+              onClick={() => this.props.onNavigate("/laboratory")}
+            >
+              Return to Projects
             </button>
           </div>
-        </section>
+        </div>
       );
     }
-    return (
-      <React.Fragment key={this.state.retryKey}>
-        {this.props.children}
-      </React.Fragment>
-    );
+    return this.props.children;
   }
 }

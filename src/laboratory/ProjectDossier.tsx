@@ -1,4 +1,10 @@
 import { byId } from "../core/data";
+import { domainStyleFor } from "../core/domains";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconArrowUpRight,
+} from "../components/Icons";
 import { GallerySection } from "./components/GallerySection";
 import { SourceDistribution } from "./components/SourceDistribution";
 import type { LabProject } from "./projects";
@@ -11,321 +17,278 @@ interface Props {
 
 export function ProjectDossier({ project, navigate, openTopic }: Props) {
   return (
-    <article className="lab-page">
-      <div className="lab-shell lab-shell-reading">
-        <nav className="lab-crumb" aria-label="Dossier breadcrumb">
-          <button type="button" onClick={() => navigate("/laboratory")}>
-            ← Laboratory
-          </button>
-          <span>/</span>
+    <article className="dossier-page surface-light lab-scientific-dossier">
+      <div className="dossier-container">
+        <nav className="dossier-crumb" aria-label="Breadcrumb">
           <button
             type="button"
+            className="dossier-back-btn"
             onClick={() => navigate(project.routes.experiment)}
           >
-            {project.shortTitle}
+            <IconArrowLeft size={15} />
+            <span>Back to simulator</span>
           </button>
-          <span>/</span>
-          <span>Scientific dossier</span>
+          <span className="crumb-sep" aria-hidden="true">/</span>
+          <button type="button" onClick={() => navigate("/laboratory")}>
+            Projects
+          </button>
+          <span className="crumb-sep" aria-hidden="true">/</span>
+          <span>How Snowflake Generator works</span>
         </nav>
 
-        <p className="lab-eyebrow">SCIENTIFIC DOSSIER · {project.code}</p>
-        <h1>{project.title}</h1>
-        <p className="lab-lead">{project.summary}</p>
+        <header className="dossier-hero">
+          <p className="mono-meta section-label">
+            HOW IT WORKS · COMPUTATIONAL GEOMETRY &amp; CELLULAR AUTOMATA
+          </p>
+          <h1>Snowflake Generator</h1>
+          <p className="dossier-lead">{project.summary}</p>
 
-        <div className="lab-actions">
-          <button
-            type="button"
-            className="lab-btn-primary"
-            onClick={() => navigate(project.routes.experiment)}
-          >
-            Launch interactive simulator ↗
-          </button>
-          <a
-            className="lab-btn"
-            href={project.originalRepo}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Original Python repository ↗
-          </a>
-        </div>
+          <div className="dossier-actions">
+            <button
+              type="button"
+              className="ui-btn-primary"
+              onClick={() => navigate(project.routes.experiment)}
+            >
+              <span>Open Snowflake Generator</span>
+              <IconArrowRight size={15} />
+            </button>
+            <a
+              className="ui-btn-secondary"
+              href={project.originalRepo}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>Original Python repository</span>
+              <IconArrowUpRight size={15} />
+            </a>
+          </div>
+        </header>
 
-        <section className="lab-section">
-          <p className="lab-eyebrow">SECTION A</p>
+        <section className="dossier-section">
+          <p className="mono-meta section-label">SECTION A</p>
           <h2>Overview</h2>
           <p>
-            The Snowflake Simulator investigates geometric symmetry and
-            diffusion-driven crystal growth through three complementary modes
-            operating over shared world coordinates:
+            Snowflake Generator investigates geometric symmetry and diffusion-driven
+            crystal morphology through three complementary simulation modes
+            operating over shared normalized world coordinates:
           </p>
-          <ul className="lab-list">
+          <ul className="dossier-list">
             <li>
-              <strong>Mirror Drawing:</strong> Interactive planar polyline
-              authoring inside a single fundamental sector, replicated under
-              cyclic (<em>C</em><sub>N</sub>) or dihedral (<em>D</em><sub>N</sub>)
-              symmetry.
+              <strong>Draw:</strong> Interactive planar polyline authoring inside a
+              single fundamental sector, replicated across <em>C</em><sub>N</sub>{" "}
+              rotational or <em>D</em><sub>N</sub> dihedral symmetry.
             </li>
             <li>
-              <strong>Procedural Generation:</strong> Deterministic recursive
-              branching driven by an integer seed, geometric tapering, paired
-              child reflection, and a strict per-arm segment budget.
+              <strong>Generate:</strong> Deterministic recursive branching driven by an
+              unsigned 32-bit integer seed, paired child reflection, and a hard
+              per-arm segment budget.
             </li>
             <li>
-              <strong>Crystal Growth:</strong> A Reiter-inspired local
-              hexagonal cellular automaton modeling vapour diffusion,
-              receptive boundary absorption, attachment kinetics, sixfold
-              anisotropy, and optional seeded irregularity.
+              <strong>Grow crystal:</strong> A Reiter-inspired hexagonal cellular
+              automaton modeling vapour diffusion, receptive boundary sinks, kinetics
+              anisotropy, and seeded irregularity.
             </li>
           </ul>
         </section>
 
-        <section className="lab-section">
-          <p className="lab-eyebrow">SECTION B</p>
+        <section className="dossier-section">
+          <p className="mono-meta section-label">SECTION B</p>
           <h2>Mathematical symmetry</h2>
           <p>
-            Vector geometry lives in normalized world coordinates rather than
-            screen pixels, decoupling zoom and pan from symmetry transformations.
-            For symmetry order <em>N</em> ∈ [2, 12], the <em>k</em>-th copy is
-            generated by rotating about the origin by θ<sub>k</sub> = 2πk / N:
+            Vector strokes live in camera-independent world coordinates. For symmetry
+            order <em>N</em> ∈ [2, 12], the <em>k</em>-th rotated copy transforms
+            every vertex by angle θ<sub>k</sub> = 2πk / N:
           </p>
-          <pre className="lab-equation">
+          <pre className="dossier-equation">
 {`R(θ) = [ cos θ   −sin θ ]    x' = x cos θ − y sin θ
        [ sin θ    cos θ ]    y' = x sin θ + y cos θ`}
           </pre>
           <p>
-            Because <code>R(θ)</code> is orthogonal, arm lengths and interior
-            angles remain invariant across all <em>N</em> copies. Under dihedral
-            symmetry (<em>D</em><sub>N</sub>), each arm is additionally paired
-            with its reflection across the arm axis φ (aligned to{" "}
-            <code>ARM_AXIS = π/2</code>):
+            Under dihedral reflection (<em>D</em><sub>N</sub>), each vertex reflects across
+            arm axis φ aligned to <code>ARM_AXIS = π/2</code>:
           </p>
-          <pre className="lab-equation">
+          <pre className="dossier-equation">
 {`M(φ) = [ cos 2φ   sin 2φ ]
        [ sin 2φ  −cos 2φ ]`}
           </pre>
           <p>
-            In Mirror Drawing, the active fundamental domain spans{" "}
-            <code>θ ∈ [π/2 − π/N, π/2 + π/N]</code> (and half that width under
-            reflection). Starting a stroke in any other sector rotates the
-            stroke’s initial sector angle into the active wedge so its
-            replicated copy appears directly under the pointer while subsequent
-            stray points clamp cleanly onto the wedge boundary.
+            In Draw mode, the fundamental domain spans{" "}
+            <code>θ ∈ [π/2 − π/N, π/2 + π/N]</code> (halved when reflection is
+            enabled). Strokes initiated anywhere on the canvas fold into the
+            primary sector while their visual copy remains directly beneath the pointer.
           </p>
         </section>
 
-        <section className="lab-section">
-          <p className="lab-eyebrow">SECTION C</p>
+        <section className="dossier-section">
+          <p className="mono-meta section-label">SECTION C</p>
           <h2>Procedural generation</h2>
           <p>
-            Procedural synthesis builds a single base arm along the local{" "}
-            <code>+x</code> axis using an isolated MT19937 random generator
-            seeded with an unsigned 32-bit integer, then rotates it onto the
-            vertical axis and replicates it across <em>N</em> arms.
+            Generate mode builds one canonical arm along the local <code>+x</code> axis
+            using an isolated CPython-compatible MT19937 Mersenne Twister before
+            revolving it across <em>N</em> copies. At each branch site{" "}
+            <code>t ∈ [0.12, 0.92]</code>, four pseudo-random numbers are sampled in a
+            fixed sequence even when a site does not spawn.
           </p>
-          <p>
-            At each candidate site <code>t ∈ [0.12, 0.92]</code> along a branch,
-            four random samples are consumed in fixed order regardless of
-            whether a branch spawns. When active, a single child subtree is
-            recursively generated and placed symmetrically at <code>+angle</code>{" "}
-            and <code>−angle</code>, tapering outward via{" "}
-            <code>(1 − 0.75·t)</code> and width decay <code>0.72</code>.
-          </p>
-          <pre className="lab-equation">
+          <pre className="dossier-equation">
 {`child_length = parent_length × ratio × (1 − 0.75 · t) × jitter
 segment_budget_per_arm <= 2,500 segments (+ up to 2 central plate edges)`}
           </pre>
           <p>
-            To prevent exponential blowup at depth 6, remaining segment budget is
-            divided evenly across remaining branch sites before descending.
-            Across all five tested presets (<em>Classic Snowflake</em>,{" "}
-            <em>Delicate</em>, <em>Dendritic</em>, <em>Plate</em>, and{" "}
-            <em>Stellar</em>) at seed <code>2026</code>, the TypeScript engine
-            matches the Python reference base-arm coordinates, widths, segment
-            counts, and budget flags within <code>1e-11</code>. Exhaustive
-            cross-language testing across every parameter tuple is not claimed.
+            Remaining segment budget is distributed fairly across sibling sites prior
+            to recursion. Across all five verified presets (<em>Classic Snowflake</em>,{" "}
+            <em>Delicate</em>, <em>Dendritic</em>, <em>Plate</em>, <em>Stellar</em>)
+            at seed <code>2026</code>, browser output matches the Python reference within{" "}
+            <code>1e-11</code> floating-point tolerance.
           </p>
         </section>
 
-        <section className="lab-section">
-          <p className="lab-eyebrow">SECTION D</p>
+        <section className="dossier-section">
+          <p className="mono-meta section-label">SECTION D</p>
           <h2>Crystal growth</h2>
           <p>
-            Growth mode uses a hexagonal lattice in axial coordinates{" "}
-            <code>(q, r)</code> with implicit cube coordinate{" "}
-            <code>s = −q − r</code> and six equidistant neighbours at spacing{" "}
+            The cellular automaton runs on axial hexagonal coordinates <code>(q, r)</code>{" "}
+            with implicit <code>s = −q − r</code> and six equidistant neighbors scaled by{" "}
             <code>1 / R</code>:
           </p>
-          <pre className="lab-equation">
+          <pre className="dossier-equation">
 {`world(q, r) = ( (√3/2)·q / R, (r + q/2) / R )
 u_next = u + (α / 2) · (mean_6(u) − u)
 receptive_mass += (γ + u_next) · (1 + A·cos(6(φ − π/2))) · noise_field`}
           </pre>
           <p>
-            Cells begin at background supersaturation <code>β</code> around a
-            single frozen seed cell at <code>(0, 0)</code>. Frozen cells and
-            their immediate six-neighbour perimeter form the{" "}
-            <strong>receptive boundary</strong> where free vapour{" "}
-            <code>u = 0</code>, creating diffusion sinks. Tips protrude into
-            undepleted vapour and outgrow flat faces at low <code>β</code>{" "}
-            (dendrites), whereas higher background attachment <code>γ</code>{" "}
-            fills facets into sectored plates displaying 90-step growth
-            isochrones. Outer reservoir cells reset to <code>β</code> each step,
-            and growth halts automatically at distance <code>R − 3</code>.
+            Starting from background supersaturation <code>β</code> around a center
+            frozen seed at <code>(0, 0)</code>, frozen cells and adjacent neighbors form
+            the receptive boundary where free vapour vanishes (<code>u = 0</code>),
+            driving tip instabilities at lower <code>β</code> and faceted growth plates at
+            higher attachment <code>γ</code>. Growth stops cleanly when freezing reaches{" "}
+            <code>R − 3</code>.
           </p>
-          <div className="lab-callout">
-            <strong>Scientific disclaimer:</strong> This cellular automaton is a{" "}
-            <strong>simplified, Reiter-inspired visual model</strong>—not an
-            exact atmospheric physics simulation. It omits latent heat transport,
-            ambient temperature/pressure gradients, real surface-energy faceting
-            kinetics, and three-dimensional crystal growth.
+          <div className="dossier-callout">
+            <strong>Scientific scope note:</strong> This cellular automaton is a{" "}
+            <strong>simplified Reiter-inspired 2D computational model</strong>—not an
+            atmospheric physics simulation. It omits latent heat transport, temperature
+            gradients, surface kinetics tensors, and 3D lattice staking.
           </div>
         </section>
 
-        <section className="lab-section">
-          <p className="lab-eyebrow">SECTION E</p>
+        <section className="dossier-section">
+          <p className="mono-meta section-label">SECTION E</p>
           <h2>Implementation architecture</h2>
           <p>
-            The original desktop application separates pure geometry/lattice
-            models (Python, NumPy) from Pillow layer rendering and Pygame UI
-            compositing. The browser port preserves that separation using pure
-            TypeScript simulation modules, a dedicated ES module Web Worker for
-            crystal growth, typed array transfers (<code>Float64Array</code>{" "}
-            mass, <code>Uint8Array</code> frozen mask, <code>Int32Array</code>{" "}
-            freeze step), and cached Canvas 2D pixel-to-cell lookup maps.
+            The browser implementation mirrors the desktop Python architecture with
+            zero server dependency: pure TypeScript simulation modules drive Canvas 2D
+            rendering and an ES-module Web Worker using transferable typed arrays (
+            <code>Float64Array</code> mass, <code>Uint8Array</code> frozen mask,{" "}
+            <code>Int32Array</code> freeze step).
           </p>
-          <pre className="lab-code">
-{`Python Desktop (a7ef9f8)                Browser Port (5994b1f)
-────────────────────────                ──────────────────────
-core/geometry,symmetry,hexgrid   ──▶    src/laboratory/snowflake/engine/*
-modes/mirror,procedural,ca       ──▶    MirrorDrawing, generate(), ReiterGrowth
-NumPy Float64 + Pygame UI        ──▶    Web Worker (max 1 in-flight batch, ≤60 steps)
-Pillow PNG + SVG exporter        ──▶    Canvas 2048px PNG + world-space SVG + JSON replay`}
+          <pre className="dossier-code">
+{`Python Desktop (a7ef9f8)                Browser Port (src/laboratory/snowflake/)
+────────────────────────                ────────────────────────────────────────
+core/geometry,symmetry,hexgrid   ──▶    engine/geometry, mirror, procedural, hexgrid, growth
+NumPy Float64 + Pygame UI        ──▶    workers/growth.worker.ts (bounded <= 60 steps/batch)
+Pillow PNG + SVG exporter        ──▶    Canvas 2048px PNG + SVG + validated JSON replay`}
           </pre>
         </section>
 
-        <section className="lab-section">
-          <p className="lab-eyebrow">SECTION F</p>
-          <h2>Validation and reproducibility</h2>
+        <section className="dossier-section">
+          <p className="mono-meta section-label">SECTION F</p>
+          <h2>Validation &amp; reproducibility</h2>
           <div className="lab-table-wrap">
             <table className="lab-table">
               <thead>
                 <tr>
-                  <th>Verification scope</th>
-                  <th>Verified result</th>
+                  <th>Verification check</th>
+                  <th>Observed result</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Original desktop suite (reported by Codex on a7ef9f8)</td>
-                  <td>172 Python tests passed with NumPy, Pillow, Pygame, pytest</td>
+                  <td>Desktop Python suite (Codex on a7ef9f8)</td>
+                  <td>172 tests passed (pytest, NumPy, Pillow, Pygame)</td>
                 </tr>
                 <tr>
-                  <td>Browser mathematical &amp; parity suite</td>
-                  <td>38 TypeScript tests passed against pinned Python fixtures</td>
+                  <td>Browser TypeScript parity suite</td>
+                  <td>38 tests passed against pinned Python reference fixtures</td>
                 </tr>
                 <tr>
-                  <td>CPython MT19937 RNG parity</td>
-                  <td>1,000 exact float64 matches for each of 5 seeds (0, 1, 2026, 48291, 2³²−1)</td>
+                  <td>MT19937 seed parity</td>
+                  <td>Exact CPython stream across seeds 0, 1, 2026, 48291, 2³²−1</td>
                 </tr>
                 <tr>
-                  <td>Procedural presets parity</td>
-                  <td>All 5 presets at seed 2026 match Python coordinates within 1e-11</td>
+                  <td>Five procedural presets (seed 2026)</td>
+                  <td>Base-arm coordinates match reference within 1e-11</td>
                 </tr>
                 <tr>
-                  <td>Noise-free crystal growth parity</td>
-                  <td>Mass arrays within 2e-11 (steps 1, 37, 150 anisotropic, 300); exact frozen &amp; freeze-step match</td>
+                  <td>Noise-free crystal growth</td>
+                  <td>Mass fields within 2e-11; exact frozen cell &amp; freeze-step match</td>
                 </tr>
                 <tr>
-                  <td>Noisy growth RNG behavior</td>
-                  <td>Uses browser MT19937 rather than NumPy PCG64; deterministic within browser, not cross-language identical</td>
+                  <td>Noisy crystal growth (noise &gt; 0)</td>
+                  <td>Browser uses MT19937 rather than NumPy PCG64; reproducible per browser</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <section className="lab-section">
-          <p className="lab-eyebrow">SECTION G</p>
+        <section className="dossier-section">
+          <p className="mono-meta section-label">SECTION G</p>
           <h2>Known limitations</h2>
-          <ul className="lab-list">
-            <li>
-              <strong>Simplified physical model:</strong> 2D visual cellular
-              automaton rather than thermodynamic atmospheric snow-crystal
-              simulation.
-            </li>
-            <li>
-              <strong>Bounded lattice &amp; step budget:</strong> Grid radius is
-              capped at <code>40–280</code> cells and browser specimen replay
-              caps at <code>100,000</code> steps (<code>20 KB</code> JSON limit).
-            </li>
-            <li>
-              <strong>Noisy-growth divergence:</strong> Because NumPy uses
-              PCG64 and the browser engine uses MT19937, noisy crystals (
-              <code>noise &gt; 0</code>) differ between Python and browser for
-              the same numeric seed.
-            </li>
-            <li>
-              <strong>Growth export format:</strong> Mirror Drawing and
-              Procedural Generation export both 2048px PNG and vector SVG;
-              Crystal Growth exports 2048px raster PNG only.
-            </li>
-            <li>
-              <strong>Runtime performance &amp; browsers:</strong> Lattice
-              rasterization speed depends on viewport DPR and CPU performance;
-              desktop/mobile Chrome emulation was measured while Safari,
-              Firefox, and physical mobile devices remain unmeasured.
-            </li>
+          <ul className="dossier-list">
+            <li>Reiter-inspired 2D visual lattice model rather than atmospheric cloud physics.</li>
+            <li>Lattice radius bounded to <code>40–280</code> cells; browser replay caps at <code>100,000</code> steps.</li>
+            <li>Noisy growth differs numerically from NumPy PCG64 for the same integer seed.</li>
+            <li>Draw and Generate export both PNG and SVG; Grow crystal exports 2048px PNG only.</li>
           </ul>
         </section>
 
-        <section className="lab-section">
-          <p className="lab-eyebrow">SECTION H</p>
+        <section className="dossier-section">
+          <p className="mono-meta section-label">SECTION H</p>
           <h2>References</h2>
-          <ul className="lab-list">
+          <ul className="dossier-list">
             <li>
               Reiter, C. A. (2005).{" "}
-              <em>A local cellular model for snow crystal growth</em>. Chaos,
-              Solitons &amp; Fractals, 23(4), 1111–1119.
+              <em>A local cellular model for snow crystal growth</em>. Chaos, Solitons &amp;
+              Fractals, 23(4), 1111–1119.
             </li>
             <li>
-              Original desktop source:{" "}
+              Desktop Python source:{" "}
               <a
                 href={`${project.originalRepo}/tree/${project.sourceCommit}`}
                 target="_blank"
                 rel="noreferrer"
               >
-                github.com/snyrxm/snowflake ({project.sourceCommit.slice(0, 7)})
-                ↗
+                github.com/snyrxm/snowflake ({project.sourceCommit.slice(0, 7)}) ↗
               </a>
             </li>
-            <li>
-              Browser engine integration specification:{" "}
-              <code>docs/phase4/snowflake-engine.md</code> (in repository).
-            </li>
+            <li>Reproducible browser specimens &amp; parity fixtures stored under `public/laboratory/snowflake/`.</li>
           </ul>
         </section>
 
         <GallerySection specimens={project.specimens} includeImportHint={false} />
+        <SourceDistribution distribution={project.distribution} sourceCommit={project.sourceCommit} />
 
-        <SourceDistribution
-          distribution={project.distribution}
-          sourceCommit={project.sourceCommit}
-        />
-
-        <section className="lab-section" aria-labelledby="dossier-atlas-links">
-          <p className="lab-eyebrow">KNOWLEDGE ATLAS CROSS-LINKS</p>
+        <section className="dossier-section" aria-labelledby="dossier-atlas-links">
+          <p className="mono-meta section-label">KNOWLEDGE MAP</p>
           <h2 id="dossier-atlas-links">Related topics</h2>
           <div className="lab-tags">
             {project.relatedTopicIds.map((topicId) => {
               const topic = byId.get(topicId);
               if (!topic) return null;
+              const ds = domainStyleFor(topic.category);
               return (
                 <button
                   type="button"
                   key={topic.id}
                   onClick={() => openTopic(topic.id, "dossier")}
                 >
-                  {topic.title} ↗
+                  <span
+                    className="domain-marker"
+                    data-shape={ds.shape}
+                    style={{ "--domain-color": ds.color } as React.CSSProperties}
+                  />
+                  <span>{topic.title}</span>
+                  <IconArrowUpRight size={13} />
                 </button>
               );
             })}

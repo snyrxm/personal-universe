@@ -1,14 +1,241 @@
-import React,{Suspense,lazy,useEffect,useState} from 'react';import{createRoot}from'react-dom/client';import{Ascii,Settings}from'./engines/Ascii';import {Organism} from './engines/Organism';import {LivingMap} from './engines/LivingMap';import{nodes,categories,ancestry,children,neighbors}from'./core/data';import './style.css';
-import {Dossier} from './features/Dossier';
-const LaboratoryRouter=lazy(()=>import('./laboratory/LaboratoryRouter'));
-const isLabPath=(p:string)=>p==='/laboratory'||p.startsWith('/laboratory/');
-const currentView=()=>location.pathname==='/'?'home':isLabPath(location.pathname)?'lab':location.pathname.endsWith('/dossier')?'dossier':'graph';
-function App(){const [view,setView]=useState<string>(currentView),[selected,setSelected]=useState<string|null>(location.pathname.startsWith('/knowledge/')?location.pathname.split('/')[2]||null:null),[labPath,setLabPath]=useState<string>(()=>location.pathname),[panel,setPanel]=useState(false),[image,setImage]=useState<HTMLImageElement|null>(null),[error,setError]=useState(''),[search,setSearch]=useState(''),[category,setCategory]=useState('All'),[stats,setStats]=useState(''),[leaving,setLeaving]=useState(false);const [settings,setSettings]=useState<Settings>({particles:.5,particleBrightness:.65,filamentOpacity:.16,separation:1.25,labels:.7,density:280,brightness:0,contrast:1,edge:.5,intensity:.6,invert:false,color:false,parallax:false,ramp:' .:-=+*#%@'});const [index,setIndex]=useState(false),[quiet,setQuiet]=useState(false),[quality,setQuality]=useState('Auto');const node=nodes.find(n=>n.id===selected);function route(v:string,id:string|null=null){setPanel(false);setIndex(false);setView(v);setSelected(id);history.pushState({},'',id?`/knowledge/${id}${v==='dossier'?'/dossier':''}`:v==='graph'?'/universe':'/')}function navigateLab(path:string){setPanel(false);setIndex(false);setView('lab');setSelected(null);setLabPath(path);history.pushState({},'',path)}useEffect(()=>{const fn=()=>{setView(currentView());setSelected(location.pathname.startsWith('/knowledge/')?location.pathname.split('/')[2]||null:null);setLabPath(location.pathname)};window.addEventListener('popstate',fn);return()=>window.removeEventListener('popstate',fn)},[]);function transition(v:string){setLeaving(false);route(v)}function load(file?:File){if(!file)return;if(!file.type.startsWith('image/')){setError('Choose an image file.');return}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{setImage(img);setError('');URL.revokeObjectURL(url)};img.onerror=()=>{setError('This image could not be decoded.');URL.revokeObjectURL(url)};img.src=url}
-return <main className={quiet?'quiet':''}><header><button className="brand" onClick={()=>transition('home')}><span className="sigil">✳</span> Manas Shrivastava</button><nav><button aria-current={view==='home'?'page':undefined} onClick={()=>transition('home')}>Field</button><button aria-current={view==='graph'||view==='dossier'?'page':undefined} onClick={()=>transition('graph')}>Atlas</button><button aria-current={view==='lab'?'page':undefined} onClick={()=>navigateLab('/laboratory')}>Laboratory</button>{view!=='lab'&&<button aria-expanded={panel} onClick={()=>setPanel(!panel)}>Settings</button>}</nav></header>
-<div className="stage">{view!=='lab'&&<Organism home={view==='home'} hidden={(view==='dossier'&&!!node)||!!image&&view==='home'} id={node?.id??null} category={category} quality={quality} settings={settings} onSelect={id=>route('graph',id)} onStats={setStats}/>}{image&&view==='home'&&<Ascii settings={settings} image={image} leaving={leaving} onStats={setStats}/>}</div>
-<button className="hideUi" onClick={()=>setQuiet(!quiet)}>{quiet?'Show interface':'Hide interface'}</button>
-{view==='lab'?<Suspense fallback={<article className="lab-page"><div className="lab-shell"><div className="lab-loading" role="status">Loading Laboratory…</div></div></article>}><LaboratoryRouter path={labPath} navigate={navigateLab} openTopic={(id,v='dossier')=>route(v,id)}/></Suspense>:view==='dossier'&&node?<><Dossier key={node.id} topic={node} visit={id=>route('dossier',id)} back={()=>route('graph',node.id)} openLab={navigateLab}/><LivingMap id={node.id} visit={id=>route('graph',id)}/></>:view==='home'?<section className="intro"><p className="eyebrow">PERSONAL KNOWLEDGE ATLAS</p><h1>Neural<br/><em>organism</em></h1><p className="subtitle">An interactive study of knowledge,<br/>structure and connection.</p><button className="enter" onClick={()=>transition('graph')}>Explore the organism <b>↗</b></button></section>:<><section className="atlasTitle"><div className="crumb"><button onClick={()=>route('graph')}>Atlas</button>{ancestry(selected).map(n=><React.Fragment key={n.id}> / <button onClick={()=>route('graph',n.id)}>{n.title}</button></React.Fragment>)}</div><h2>{node?.title??'Knowledge organism'}</h2><p>{node?.description??'Orbit the organism or select a subject to expand its structure.'}</p>{node&&<button className="indexToggle" onClick={()=>route('dossier',node.id)}>Read dossier ↗</button>}{node?.id==='snowflake-generator'&&<button className="indexToggle" onClick={()=>navigateLab('/laboratory/snowflake')}>Open in Laboratory ↗</button>}{node?.id==='projects-and-experimentation'&&<button className="indexToggle" onClick={()=>navigateLab('/laboratory')}>Explore Laboratory ↗</button>}{node&&<small>{children(node.id).length} subtopics · {neighbors(node.id).length} connections</small>}<button className="indexToggle" aria-expanded={index} onClick={()=>setIndex(!index)}>{index?'Close index':'Search topics'} ⌕</button></section>{node&&<details className="connections"><summary>Connected topics</summary>{neighbors(node.id).map(n=><button key={n.id} onClick={()=>route('graph',n.id)}>{n.title} ↗</button>)}</details>}<details className="signalLegend"><summary>Signal legend</summary><p>Solid point · completed<br/>Ring · currently learning<br/>Green point · recorded activity<br/>Denser cluster · more recorded practice<br/>Brighter cluster · recent activity or active learning<br/>Dim point · progress unrecorded</p></details><LivingMap id={node?.id??null} visit={id=>route('graph',id)}/></>}
-{index&&view==='graph'&&<aside className="topics"><p className="eyebrow">KNOWLEDGE INDEX / {nodes.length}</p><input aria-label="Search topics" placeholder="Search the universe…" value={search} onChange={e=>setSearch(e.target.value)}/><select aria-label="Category" value={category} onChange={e=>setCategory(e.target.value)}>{['All',...categories].map(c=><option key={c}>{c}</option>)}</select><div className="topiclist">{nodes.filter(n=>(category==='All'||n.category===category)&&n.title.toLowerCase().includes(search.toLowerCase())).map(n=><button className={selected===n.id?'selected':''} key={n.id} onClick={()=>route('graph',n.id)}>{n.title}<span>↗</span></button>)}</div></aside>}
-{panel&&view!=='lab'&&<aside className="settings"><p className="eyebrow">FIELD SETTINGS</p><button className="closeSettings" onClick={()=>setPanel(false)}>Close ×</button><label>Scene preset<select aria-label="Scene preset" defaultValue="Balanced" onChange={e=>{const v=e.target.value;setSettings({...settings,particles:v==='Minimal'?.35:v==='Dense'?.7:.5,particleBrightness:v==='Minimal'?.5:v==='Dense'?.85:.65,filamentOpacity:v==='Minimal'?.09:v==='Dense'?.24:.16,separation:v==='Dense'?1.1:1.25,labels:v==='Minimal'?.4:v==='Dense'?1:.7,intensity:v==='Minimal'?.3:.6})}}>{['Minimal','Balanced','Dense'].map(v=><option key={v}>{v}</option>)}</select></label>{(['particles','particleBrightness','filamentOpacity','separation','labels','intensity'] as const).map(k=><label key={k}>{({particles:'Particle density',particleBrightness:'Particle brightness',filamentOpacity:'Filament opacity',separation:'Node separation',labels:'Label density',intensity:'Animation intensity'})[k]}<output>{settings[k].toFixed(2)}</output><input aria-label={k} type="range" min={k==='separation'?.8:0} max={k==='separation'?1.8:1} step="0.05" value={settings[k]} onChange={e=>setSettings({...settings,[k]:+e.target.value})}/></label>)}<label>Visual quality<select value={quality} onChange={e=>setQuality(e.target.value)}>{['Auto','Low','Medium','High'].map(q=><option key={q}>{q}</option>)}</select></label>{view==='home'&&<><label className="upload">LOAD SOURCE IMAGE<input type="file" accept="image/*" onChange={e=>load(e.target.files?.[0])}/></label><small>Processed locally. Nothing is uploaded.</small>{error&&<p role="alert">{error}</p>}{(['density','brightness','contrast','edge','intensity'] as const).map(key=><label key={key}>{key} <output>{settings[key]}</output><input type="range" min={key==='density'?80:key==='brightness'?-.5:0} max={key==='density'?320:key==='brightness'?.5:2} step={key==='density'?20:.05} value={settings[key]} onChange={e=>setSettings({...settings,[key]:+e.target.value})}/></label>)}<label>Character ramp<select value={settings.ramp} onChange={e=>setSettings({...settings,ramp:e.target.value})}>{[' .:-=+*#%@',' .·:+xX#@',' .01',' .░▒▓█'].map(r=><option key={r} value={r}>{r}</option>)}</select></label>{(['invert','color','parallax'] as const).map(k=><label className="check" key={k}><input type="checkbox" checked={settings[k]} onChange={e=>setSettings({...settings,[k]:e.target.checked})}/>{k}</label>)}<div className="exports">{['txt','png'].map(kind=><button key={kind} onClick={()=>window.dispatchEvent(new CustomEvent('ascii-export',{detail:kind}))}>EXPORT .{kind.toUpperCase()}</button>)}</div><button onClick={()=>setImage(null)}>Restore abstract study</button></>}</aside>}
-<footer><span><i/> {view==='home'?(image?'LOCAL IMAGE':'PROCEDURAL ANATOMY'):view==='lab'?'LABORATORY ARCHIVE':'SPATIAL ATLAS'}</span><span>{view==='lab'?'LAB / 001 · SNOWFLAKE':stats}</span><span>{view==='home'?'POINTER / DISTURB FIELD':view==='lab'?'LOCAL COMPUTATION · CLIENT-SIDE ONLY':'DRAG TO ORBIT · SCROLL TO ZOOM'}</span></footer></main>}
-createRoot(document.getElementById('root')!).render(<App/>);
+import "@fontsource-variable/geist/index.css";
+import "@fontsource-variable/jetbrains-mono/index.css";
+import "./styles/tokens.css";
+import "./style.css";
+
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { nodes } from "./core/data";
+import type { Settings } from "./engines/Ascii";
+import type { OrganismCameraActions } from "./engines/Organism";
+import { SiteHeader, type AppView } from "./components/SiteHeader";
+import { SettingsDrawer } from "./components/SettingsDrawer";
+import { HomePage } from "./features/HomePage";
+import { ExploreView } from "./features/ExploreView";
+import { Dossier } from "./features/Dossier";
+
+const LaboratoryRouter = lazy(() => import("./laboratory/LaboratoryRouter"));
+
+const isLabPath = (p: string) =>
+  p === "/laboratory" ||
+  p.startsWith("/laboratory/") ||
+  p === "/projects" ||
+  p.startsWith("/projects/");
+
+const normalizeLabPath = (p: string) =>
+  p.startsWith("/projects") ? p.replace(/^\/projects/, "/laboratory") : p;
+
+const currentView = (): AppView =>
+  location.pathname === "/"
+    ? "home"
+    : isLabPath(location.pathname)
+      ? "lab"
+      : location.pathname.endsWith("/dossier")
+        ? "dossier"
+        : "graph";
+
+const INITIAL_SETTINGS: Settings = {
+  particles: 0.65,
+  particleBrightness: 0.85,
+  filamentOpacity: 0.22,
+  separation: 1.25,
+  labels: 0.7,
+  density: 280,
+  brightness: 0.04,
+  contrast: 1.05,
+  edge: 0.5,
+  intensity: 0.65,
+  invert: false,
+  color: false,
+  parallax: false,
+  ramp: " .:-=+*#%@",
+};
+
+function App() {
+  const [view, setView] = useState<AppView>(currentView);
+  const [selected, setSelected] = useState<string | null>(
+    location.pathname.startsWith("/knowledge/")
+      ? location.pathname.split("/")[2] || null
+      : null,
+  );
+  const [labPath, setLabPath] = useState<string>(() =>
+    normalizeLabPath(location.pathname),
+  );
+  const [panel, setPanel] = useState(false);
+  const [image, setImage] = useState<HTMLImageElement | null>(null);
+  const [error, setError] = useState("");
+  const [category, setCategory] = useState("All");
+  const [stats, setStats] = useState("");
+  const [settings, setSettings] = useState<Settings>(INITIAL_SETTINGS);
+  const [quality, setQuality] = useState("Auto");
+  const [reducedOverride, setReducedOverride] = useState(false);
+  const [showDiagnostics, setShowDiagnostics] = useState(false);
+  const cameraRef = useRef<OrganismCameraActions | null>(null);
+
+  const node = selected ? nodes.find((n) => n.id === selected) ?? null : null;
+
+  function route(nextView: AppView, id: string | null = null) {
+    setPanel(false);
+    setView(nextView);
+    setSelected(id);
+    const nextUrl = id
+      ? `/knowledge/${id}${nextView === "dossier" ? "/dossier" : ""}`
+      : nextView === "graph"
+        ? "/universe"
+        : "/";
+    if (location.pathname !== nextUrl) {
+      history.pushState({}, "", nextUrl);
+    }
+    if (nextView !== "graph") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }
+
+  function navigateLab(path: string) {
+    const canonical = normalizeLabPath(path);
+    setPanel(false);
+    setView("lab");
+    setSelected(null);
+    setLabPath(canonical);
+    if (location.pathname !== canonical) {
+      history.pushState({}, "", canonical);
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  useEffect(() => {
+    const onPop = () => {
+      setView(currentView());
+      setSelected(
+        location.pathname.startsWith("/knowledge/")
+          ? location.pathname.split("/")[2] || null
+          : null,
+      );
+      setLabPath(normalizeLabPath(location.pathname));
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  function loadImage(file?: File) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setError("Please choose an image file.");
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      setImage(img);
+      setError("");
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => {
+      setError("This image could not be decoded.");
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  }
+
+  const isLightDossier =
+    (view === "dossier" && !!node) ||
+    (view === "lab" && labPath.replace(/\/+$/, "") === "/laboratory/snowflake/dossier");
+
+  return (
+    <div className={`app-shell${view === "graph" ? " is-explore-mode" : ""}`}>
+      <SiteHeader
+        view={view}
+        settingsOpen={panel}
+        onToggleSettings={() => setPanel((v) => !v)}
+        onNavigateHome={() => route("home")}
+        onNavigateExplore={() => route("graph", selected)}
+        onNavigateProjects={() => navigateLab("/laboratory")}
+        lightSurface={isLightDossier}
+      />
+
+      <main className="app-main">
+        {view === "lab" ? (
+          <Suspense
+            fallback={
+              <article className="lab-page">
+                <div className="lab-shell">
+                  <div className="lab-loading" role="status">
+                    Loading Projects…
+                  </div>
+                </div>
+              </article>
+            }
+          >
+            <LaboratoryRouter
+              path={labPath}
+              showDiagnostics={showDiagnostics}
+              navigate={navigateLab}
+              openTopic={(id, v = "dossier") => route(v, id)}
+            />
+          </Suspense>
+        ) : view === "dossier" && node ? (
+          <Dossier
+            key={node.id}
+            topic={node}
+            visit={(id) => route("dossier", id)}
+            back={() => route("graph", node.id)}
+            openLab={navigateLab}
+          />
+        ) : view === "home" ? (
+          <HomePage
+            settings={settings}
+            quality={quality}
+            image={image}
+            reduced={reducedOverride}
+            showDiagnostics={showDiagnostics}
+            stats={stats}
+            onStats={setStats}
+            onExplore={() => route("graph")}
+            onOpenTopic={(id, v = "graph") => route(v, id)}
+            onOpenLab={navigateLab}
+          />
+        ) : (
+          <ExploreView
+            selected={selected}
+            category={category}
+            setCategory={setCategory}
+            quality={quality}
+            settings={settings}
+            reduced={reducedOverride}
+            showDiagnostics={showDiagnostics}
+            stats={stats}
+            onStats={setStats}
+            onSelect={(id) => route("graph", id)}
+            onOpenDossier={(id) => route("dossier", id)}
+            onOpenLab={navigateLab}
+            cameraRef={cameraRef}
+          />
+        )}
+      </main>
+
+      <SettingsDrawer
+        open={panel}
+        view={view}
+        onClose={() => setPanel(false)}
+        settings={settings}
+        setSettings={setSettings}
+        quality={quality}
+        setQuality={setQuality}
+        reducedOverride={reducedOverride}
+        setReducedOverride={setReducedOverride}
+        showDiagnostics={showDiagnostics}
+        setShowDiagnostics={setShowDiagnostics}
+        stats={stats}
+        hasCustomImage={!!image}
+        uploadError={error}
+        onUploadImage={loadImage}
+        onClearImage={() => setImage(null)}
+        onResetCamera={
+          view === "graph" ? () => cameraRef.current?.fitMap() : undefined
+        }
+      />
+    </div>
+  );
+}
+
+createRoot(document.getElementById("root")!).render(<App />);

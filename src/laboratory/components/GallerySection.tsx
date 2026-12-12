@@ -1,12 +1,20 @@
 import { useEffect, useRef, useState } from "react";
+import { IconArrowUpRight, IconClose, IconDownload, IconPlay } from "../../components/Icons";
 import type { GallerySpecimen } from "../projects";
 
 interface Props {
   specimens: readonly GallerySpecimen[];
   includeImportHint?: boolean;
+  onLoadSpecimen?: (specimen: GallerySpecimen) => void;
+  loadingId?: string | null;
 }
 
-export function GallerySection({ specimens, includeImportHint = true }: Props) {
+export function GallerySection({
+  specimens,
+  includeImportHint = true,
+  onLoadSpecimen,
+  loadingId = null,
+}: Props) {
   const [active, setActive] = useState<GallerySpecimen | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -24,13 +32,14 @@ export function GallerySection({ specimens, includeImportHint = true }: Props) {
     <section className="lab-section" id="gallery" aria-labelledby="lab-gallery-heading">
       <div className="lab-section-head">
         <div>
-          <p className="lab-eyebrow">VERIFIED SPECIMEN ARCHIVE</p>
-          <h2 id="lab-gallery-heading">Specimen gallery</h2>
+          <p className="mono-meta lab-eyebrow">VERIFIED SPECIMEN ARCHIVE</p>
+          <h2 id="lab-gallery-heading">Curated specimen gallery</h2>
         </div>
         {includeImportHint && (
           <p className="lab-muted">
-            Download any procedural or growth configuration (.json) and load it via
-            the simulator’s <strong>Import specimen</strong> control.
+            {onLoadSpecimen
+              ? "Load any procedural or crystal growth specimen directly into the simulator above, or download its configuration (.json)."
+              : "Download any procedural or growth configuration (.json) and import it inside the simulator."}
           </p>
         )}
       </div>
@@ -44,28 +53,48 @@ export function GallerySection({ specimens, includeImportHint = true }: Props) {
               onClick={() => setActive(s)}
               aria-label={`Inspect ${s.title} (${s.modeLabel})`}
             >
-              <img src={s.image} alt={`${s.title} — ${s.modeLabel}`} loading="lazy" width={640} height={640} />
+              <img
+                src={s.image}
+                alt={`${s.title} — ${s.modeLabel}`}
+                loading="lazy"
+                width={640}
+                height={640}
+              />
             </button>
             <div className="lab-specimen-meta">
-              <p className="lab-micro">
-                {s.modeLabel.toUpperCase()}
+              <p className="mono-meta lab-micro">
+                {s.mode === "draw" ? "DRAW" : s.mode === "procedural" ? "GENERATE" : "GROW CRYSTAL"}
                 {s.preset ? ` · ${s.preset.toUpperCase()}` : ""}
               </p>
               <h3>{s.title}</h3>
               <p className="lab-specimen-params">{s.parametersSummary}</p>
               <p className="lab-muted">{s.caption}</p>
               <div className="lab-specimen-links">
+                {onLoadSpecimen && s.specimenUrl && (
+                  <button
+                    type="button"
+                    className="lab-spec-load"
+                    disabled={loadingId === s.id}
+                    onClick={() => onLoadSpecimen(s)}
+                  >
+                    <IconPlay size={13} />
+                    <span>{loadingId === s.id ? "Loading…" : "Load in simulator"}</span>
+                  </button>
+                )}
                 <button type="button" onClick={() => setActive(s)}>
-                  Inspect plate ↗
+                  <span>Inspect</span>
+                  <IconArrowUpRight size={13} />
                 </button>
                 {s.specimenUrl && (
                   <a href={s.specimenUrl} download={`${s.id}.json`}>
-                    Specimen .json ↓
+                    <IconDownload size={13} />
+                    <span>.json</span>
                   </a>
                 )}
                 {s.svgUrl && (
                   <a href={s.svgUrl} download={`${s.id}.svg`}>
-                    Vector .svg ↓
+                    <IconDownload size={13} />
+                    <span>.svg</span>
                   </a>
                 )}
               </div>
@@ -87,13 +116,18 @@ export function GallerySection({ specimens, includeImportHint = true }: Props) {
           <div className="lab-dialog-body">
             <div className="lab-dialog-head">
               <div>
-                <p className="lab-micro">
+                <p className="mono-meta lab-micro">
                   {active.modeLabel.toUpperCase()} · THEME {active.theme.toUpperCase()}
                 </p>
                 <h3 id="lab-dialog-title">{active.title}</h3>
               </div>
-              <button type="button" onClick={() => setActive(null)} aria-label="Close inspection">
-                Close ×
+              <button
+                type="button"
+                className="ui-icon-btn"
+                onClick={() => setActive(null)}
+                aria-label="Close inspection"
+              >
+                <IconClose size={16} />
               </button>
             </div>
             <div className="lab-dialog-grid">
@@ -145,14 +179,27 @@ export function GallerySection({ specimens, includeImportHint = true }: Props) {
               </dl>
             </div>
             <div className="lab-dialog-actions">
+              {onLoadSpecimen && active.specimenUrl && (
+                <button
+                  type="button"
+                  className="ui-btn-primary"
+                  onClick={() => {
+                    onLoadSpecimen(active);
+                    setActive(null);
+                  }}
+                >
+                  <IconPlay size={14} />
+                  <span>Load in simulator</span>
+                </button>
+              )}
               {active.specimenUrl && (
-                <a className="lab-btn" href={active.specimenUrl} download={`${active.id}.json`}>
-                  Download specimen .json ↓
+                <a className="ui-btn-secondary" href={active.specimenUrl} download={`${active.id}.json`}>
+                  Download .json
                 </a>
               )}
               {active.svgUrl && (
-                <a className="lab-btn" href={active.svgUrl} download={`${active.id}.svg`}>
-                  Download vector .svg ↓
+                <a className="ui-btn-secondary" href={active.svgUrl} download={`${active.id}.svg`}>
+                  Download .svg
                 </a>
               )}
             </div>

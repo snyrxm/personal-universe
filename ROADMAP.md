@@ -69,8 +69,9 @@ The approved organism now supports a five-domain curriculum, linked educational 
 - [x] Port growth simulation to a Web Worker with typed arrays, bounded work per frame, seeded reproducibility, and model parity checks.
 - [x] Add drawing mode and PNG/SVG export after simulator interaction and export behavior are established.
 - [x] Expose downloads only for real, verified files (`mirror_drawing.svg`, validated specimen `.json` configs, and source `.zip`); state clearly that packaged desktop binaries are unavailable.
+- [x] Complete Phase 4.5A full visual redesign & UX overhaul (`feature/visual-redesign`: neutral `#000`/`#FFF` design system, `Geist`/`JetBrains Mono` typography, scrollable editorial homepage, `manas` nav & mobile menu, multi-domain 3D constellation network, coordinate minimap, light editorial dossiers, and Snowflake Generator studio overhaul).
 
-**Exit (on `feature/laboratory` preview, pending release approval):** Snowflake browser demo and Laboratory archive run without freezing the site; limitations and supported functionality are explicit. Production release (`v0.4.0`) remains pending user approval.
+**Exit (on `feature/visual-redesign` preview, pending release approval & Codex graph engineering):** Visual overhaul and Snowflake studio run smoothly without freezing the site; full persistent 260-node graph architecture and Personal Studio remain scheduled for Codex (`Phase 4.5B` / `Phase 5`). Production release (`v0.4.0`) remains pending user approval.
 
 ## Phase 5 — Personal content and audio
 
