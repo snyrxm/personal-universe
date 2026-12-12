@@ -1,30 +1,5 @@
 {
   "progress": [],
-  "activity": [
-    {
-      "id": "owner-e2bd1917-4e9b-4d45-a532-4bcc500366cd",
-      "kind": "study",
-      "at": "2026-12-12T12:00:00+05:30",
-      "title": "Owner editing test",
-      "topics": [
-        "dynamic-programming"
-      ],
-      "hours": 0.5,
-      "platform": "Personal",
-      "source": "Personal record"
-    },
-    {
-      "id": "owner-5e6d6891-c5a3-4ac5-ae49-29f9264eca72",
-      "kind": "study",
-      "at": "2026-12-12T12:00:00+05:30",
-      "title": "Owner editing test",
-      "topics": [
-        "dynamic-programming"
-      ],
-      "hours": 0.5,
-      "platform": "Personal",
-      "source": "Personal record"
-    }
-  ],
+  "activity": [],
   "entries": []
 }

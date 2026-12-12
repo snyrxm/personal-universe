@@ -2021,3 +2021,5 @@
 .owner-activity-form textarea { min-height: 90px; resize: vertical; }
 .owner-activity-form button { justify-self: start; }
 .owner-activity [role="status"] { line-height: 1.5; overflow-wrap: anywhere; }
+.owner-record-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 14px; }
+.day-events p { display: grid; gap: 6px; margin-block: 16px; }

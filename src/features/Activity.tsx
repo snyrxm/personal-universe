@@ -29,13 +29,13 @@ export function Activity({ id }: { id: string }) {
   const [period, setPeriod] = useState("Day");
   const [heatKind, setHeatKind] = useState("all");
 
-  if (!records.length) return <OwnerActivity />;
+  if (!records.length) return <OwnerActivity topic={id} records={records} />;
 
   const filtered = records.filter((e) => source === "All" || e.platform === source);
   const options = metricDefinitions.filter(([, value]) => filtered.some((e) => value(e) > 0));
   const [metric, value] =
     options.find(([name]) => name === chosen) ?? options[0] ?? metricDefinitions.at(-1)!;
-  const end = Date.parse(utc(Date.now()));
+  const end = filtered.length && filtered.every(e=>e.platform==='Personal') ? Math.max(...filtered.map(e=>Date.parse(e.at.slice(0,10)))) : Date.parse(utc(Date.now()));
   const start =
     range === "All"
       ? Math.min(end, ...filtered.map((e) => Date.parse(e.at.slice(0, 10))))
@@ -126,7 +126,7 @@ export function Activity({ id }: { id: string }) {
       <div className="activity-head">
         <div>
           <p className="mono-meta section-label">TIMELINE &amp; CALENDAR · UTC</p>
-          <OwnerActivity />
+          <OwnerActivity topic={id} records={records} />
           <h2 id="activity-over-time">Activity over time</h2>
         </div>
       </div>
