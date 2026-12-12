@@ -1,0 +1,28 @@
+name = "personal-universe-studio"
+compatibility_date = "2026-12-12"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "personal-studio-local"
+database_id = "local-only-replace-for-remote"
+migrations_dir = "migrations"
+
+[env.preview]
+name = "personal-universe-studio-preview"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "personal-studio-preview"
+database_id = "preview-not-provisioned"
+migrations_dir = "migrations"
+
+[vars]
+STUDIO_OWNER_ID = ""
+STUDIO_BASE_URL = ""
+GITHUB_CLIENT_ID = ""
+
+[env.preview.vars]
+STUDIO_OWNER_ID = ""
+STUDIO_BASE_URL = ""
+GITHUB_CLIENT_ID = ""

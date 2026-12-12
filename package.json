@@ -7,7 +7,8 @@
     "dev": "vite --host 127.0.0.1",
     "build": "python3 scripts/content.py && tsc --noEmit && vite build",
     "validate": "python3 scripts/content.py",
-    "sync": "python3 scripts/sync.py"
+    "sync": "python3 scripts/sync.py",
+    "test:studio": "node --experimental-strip-types --test functions/studio/*.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
