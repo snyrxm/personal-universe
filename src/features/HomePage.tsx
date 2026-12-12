@@ -81,7 +81,7 @@ export function HomePage({
   return (
     <div className="home-root">
       {/* 1. Opening Hero on Pure Black */}
-      <section className="hero-section" aria-label="Introduction">
+      <section className="hero-section" aria-label="Introduction" data-hero-pointer>
         <div className="hero-stage" aria-hidden="true">
           {!image && (
             <Organism
