@@ -275,20 +275,24 @@ export function Organism(props: SceneProps) {
 
     const pointer = new T.Vector2(-5, -5);
     const pointerPx = { x: -9999, y: -9999 };
+    let pointerInside = false;
     let pointerDownPos = { x: 0, y: 0 };
 
     const onPointerMove = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
+      if (!latest.current.home) return;
+      const r = renderer.domElement.getBoundingClientRect();
       pointerPx.x = e.clientX - r.left;
       pointerPx.y = e.clientY - r.top;
+      pointerInside = pointerPx.x >= 0 && pointerPx.y >= 0 && pointerPx.x <= r.width && pointerPx.y <= r.height;
       pointer.set(
-        (pointerPx.x / Math.max(1, r.width)) * 2 - 1,
-        1 - (pointerPx.y / Math.max(1, r.height)) * 2,
+        pointerInside ? (pointerPx.x / Math.max(1, r.width)) * 2 - 1 : -5,
+        pointerInside ? 1 - (pointerPx.y / Math.max(1, r.height)) * 2 : -5,
       );
     };
 
     const onPointerLeave = () => {
       pointer.set(-5, -5);
+      pointerInside = false;
       pointerPx.x = -9999;
       pointerPx.y = -9999;
       if (hoveredId !== null) {
@@ -310,8 +314,12 @@ export function Organism(props: SceneProps) {
       }
     };
 
-    el.addEventListener("pointermove", onPointerMove);
-    el.addEventListener("pointerleave", onPointerLeave);
+    const hero = el.closest<HTMLElement>("[data-hero-pointer]");
+    const pointerTarget = hero ?? el;
+    pointerTarget.addEventListener("pointermove", onPointerMove);
+    pointerTarget.addEventListener("pointerleave", onPointerLeave);
+    window.addEventListener("blur", onPointerLeave);
+    document.addEventListener("visibilitychange", onPointerLeave);
     renderer.domElement.addEventListener("pointerdown", onCanvasDown);
     renderer.domElement.addEventListener("pointerup", onCanvasUp);
 
@@ -779,7 +787,7 @@ export function Organism(props: SceneProps) {
       uni.contrast.value = p.settings.contrast;
       uni.invert.value = +p.settings.invert;
       uni.parallax.value = +p.settings.parallax;
-      uni.cursor.value.lerp(pointer, 0.16);
+      uni.cursor.value.lerp(pointerInside ? pointer : new T.Vector2(-5, -5), pointerInside ? 0.2 : 0.055);
 
       if (!userCamera && !dragging) {
         camera.position.lerpVectors(begin.eye, end.eye, ease);
@@ -939,8 +947,10 @@ export function Organism(props: SceneProps) {
       visibility.disconnect();
       ro.disconnect();
       window.removeEventListener("ascii-export", exportPlate);
-      el.removeEventListener("pointermove", onPointerMove);
-      el.removeEventListener("pointerleave", onPointerLeave);
+      pointerTarget.removeEventListener("pointermove", onPointerMove);
+      pointerTarget.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("blur", onPointerLeave);
+      document.removeEventListener("visibilitychange", onPointerLeave);
       renderer.domElement.removeEventListener("pointerdown", onCanvasDown);
       renderer.domElement.removeEventListener("pointerup", onCanvasUp);
       if (props.controlsRef) props.controlsRef.current = null;
