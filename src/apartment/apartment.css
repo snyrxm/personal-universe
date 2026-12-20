@@ -78,6 +78,10 @@
   pointer-events: auto;
   cursor: alias;
 }
+.surround,
+.room-photo {
+  filter: saturate(72%);
+}
 .surround {
   background: url(/scenes/apartment.png) center/cover;
   clip-path: var(--margin);
@@ -155,13 +159,13 @@
   inset: 7% 7% 5.5%;
 }
 .phosphor h1 {
-  color: var(--amber);
+  color: #fac47a;
   width: 64%;
   right: 2%;
   bottom: 17%;
   margin: 0;
   position: absolute;
-  filter: drop-shadow(0 0 8px #ff960076) drop-shadow(0 2px 0 #d98a28);
+  filter: drop-shadow(0 0 8px #ffab5045) drop-shadow(0 2px 0 #b97e40);
 }
 .phosphor h1 svg {
   display: block;
