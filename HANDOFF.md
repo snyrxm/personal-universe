@@ -17,6 +17,12 @@ The first / visit per tab runs the CRT startup, then types the bio above Manas. 
 
 Passed `pnpm run validate`, `python3 scripts/test_records.py` (3), `node node_modules/typescript/bin/tsc --noEmit`, `pnpm run build` and `node review/apartment.cjs` with Chrome against `pnpm run dev --port 5186`. Verified desktop and emulated mobile startup, reload, switch operation, window preservation and return navigation. Review the entrance in a fresh tab on the feature preview.
 
+## Desktop windows and meadow
+
+Changed src/apartment/{Apartment.tsx,Desktop.tsx,Windows.tsx,Music.tsx,Meadow.tsx,morph.ts,apartment.css}, review/apartment.cjs, README.md and HANDOFF.md. Work lists project folders from the registry. Journal links to the technical article. Contact opens a local email draft. CV awaits a file. One Apple Music frame moves between window styles. Touch Grass holds each image for 8.5 seconds then morphs over 3.6 seconds. CSS handles fallback blending and reduced motion uses manual selection.
+
+Passed `pnpm run validate`, `python3 scripts/test_records.py` (3), `node node_modules/typescript/bin/tsc --noEmit`, `pnpm run build` and Chrome `node review/apartment.cjs` against `pnpm run dev --port 5186`. Local checks with `node release/auto.cjs`, `node release/mail-test.cjs` and `node release/windowmusic.cjs` covered one full cycle in two viewport sizes, mailto encoding and playback through scene changes. Temporary checks use local Chrome. Physical phone testing and delivery through an email client remain manual. Next step is preview review.
+
 ## Local checks passed
 
 - Wide view passed `pnpm run validate`, `python3 scripts/test_records.py` (3), `node node_modules/typescript/bin/tsc --noEmit`, `pnpm run build` and `node review/apartment.cjs` against `pnpm run dev --port 5186`. Chrome confirmed unchanged monitor bounds after clicking the glass, returning from Touch Grass and accessing Projects. Inspected 1280×720, 390×844 and 844×390 captures. Physical mobile devices remain untested.

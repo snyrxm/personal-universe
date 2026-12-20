@@ -41,7 +41,6 @@
 .field {
   background: center/cover;
   opacity: 0;
-  transition: opacity 600ms ease;
 }
 .field.current {
   opacity: 1;
@@ -170,9 +169,10 @@
   width: 100%;
 }
 .shortcuts {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6em;
+  display: grid;
+  grid-template-columns: repeat(2, 4em);
+  gap: 0.8em 0.25em;
+  font-size: min(1em, 25px);
   position: absolute;
   top: 3%;
   left: 1%;
@@ -180,11 +180,11 @@
 }
 .shortcuts > * {
   display: grid;
-  gap: 0.28em;
+  gap: 0.2em;
   justify-items: center;
 }
 .shortcuts svg {
-  width: 2.2em;
+  width: 1.95em;
   filter: drop-shadow(0 0 4px #ffac4255);
 }
 .shortcuts span {
@@ -206,7 +206,7 @@
   display: flex;
   gap: 0.3em;
   align-items: center;
-  font-size: 0.9em;
+  font-size: min(0.9em, 27px);
 }
 .utility button {
   display: flex;
@@ -228,11 +228,12 @@
 }
 .files {
   position: absolute;
-  inset: 0 0 10% 21%;
-  background: linear-gradient(105deg, #101315 80%, #14181bf2);
+  inset: 0 0 10% 32%;
+  font-size: min(1em, 23px);
+  background: #101315;
   border: 1px solid var(--rim);
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   transition: left 0.2s ease-out;
   animation: boot 0.16s ease-out;
   z-index: 1;
@@ -602,4 +603,167 @@
     left: 100%;
     opacity: 1;
   }
+}
+
+.shortcuts > button:disabled {
+  opacity: 0.68;
+}
+.utility span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.utility time {
+  flex: none;
+}
+.folder-list,
+.page-copy,
+.letter {
+  overflow: auto;
+  padding: 0.85em;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rim) transparent;
+}
+.folder-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 0.8em;
+}
+.profiles {
+  grid-template-columns: 1fr 1fr;
+}
+.folder-list > * {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.45em;
+  padding: 0.5em;
+  text-align: center;
+}
+.folder-list svg {
+  width: 2.8em;
+}
+.folder-list button:hover,
+.letter button:hover,
+.path button:hover {
+  background: var(--amber);
+  color: var(--night);
+  text-shadow: none;
+}
+.page-copy h2 {
+  margin: 0;
+  font-size: 1.4em;
+}
+.page-copy {
+  line-height: 1.22;
+}
+.page-copy a,
+.path button {
+  text-decoration: underline;
+}
+.entry {
+  display: grid;
+  gap: 0.35em;
+  border-bottom: 1px solid var(--rim);
+  padding-bottom: 0.65em;
+}
+.entry span {
+  opacity: 0.78;
+}
+.letter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 0.46em 0.8em;
+}
+.letter label {
+  display: contents;
+}
+.letter input,
+.letter textarea {
+  background: #241f18;
+  border: 1px solid #634825;
+  padding: 0.2em 0.45em;
+  min-width: 0;
+  resize: none;
+}
+.letter > a {
+  overflow-wrap: anywhere;
+}
+.letter button {
+  grid-column: 2;
+  justify-self: start;
+  border: 1px solid;
+  padding: 0.25em 0.5em;
+}
+.desktop-player {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+  transform: var(--projection);
+  z-index: 3;
+  pointer-events: none;
+}
+.desktop-player .player {
+  inset: 169px auto auto 705px;
+  width: 430px;
+  height: 446px;
+  max-height: none;
+  background: #101315;
+  font-size: min(calc(19px * var(--screen-unit)), 23px);
+  pointer-events: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rim) transparent;
+}
+.desktop-player header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.desktop-player .player.maximized {
+  left: 480px;
+  width: 675px;
+}
+.desktop-player .queue button {
+  border-bottom: 1px solid #61482766;
+}
+.desktop-player .deck p {
+  font-size: 0.9em;
+}
+@media (max-width: 740px), (max-height: 520px) {
+  .files {
+    left: 0;
+    font-size: 27px;
+  }
+  .folder-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .desktop-player .player {
+    left: 500px;
+    width: 635px;
+    height: 410px;
+    font-size: 29px;
+  }
+  .desktop-player .queue button {
+    min-height: 65px;
+  }
+  .phosphor:has(.utility button:last-of-type[aria-pressed="true"]) .shortcuts {
+    visibility: hidden;
+  }
+}
+.morph {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.landscape:has(.morph:not([hidden])) .field img {
+  visibility: hidden;
+}
+.pollen {
+  z-index: 3;
 }

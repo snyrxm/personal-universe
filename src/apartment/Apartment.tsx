@@ -4,13 +4,12 @@ import { Desktop } from "./Desktop";
 import { Music, tracks } from "./Music";
 import { BootLog, useMonitor } from "./Startup";
 import "./apartment.css";
-
-const fields = ["computers", "ruins", "garden"];
+import { Meadow } from "./Meadow";
 
 export function Apartment({ showProjects }: { showProjects: boolean }) {
   const { stage, view, moving, go } = useCamera();
   const { power, photo, ready, togglePower } = useMonitor(showProjects);
-  const [field, setField] = useState(0);
+  const [advance, setAdvance] = useState(0);
   const [queue, setQueue] = useState(false);
   const [track, select] = useState(-1);
   const back = useRef<HTMLButtonElement>(null);
@@ -55,15 +54,7 @@ export function Apartment({ showProjects }: { showProjects: boolean }) {
       aria-busy={moving || power === "boot"}
     >
       <div className="landscape" aria-hidden="true">
-        {fields.map((name, index) => (
-          <div
-            key={name}
-            className={index === field ? "field current" : "field"}
-            style={{ backgroundImage: `url(/scenes/${name}.jpg)` }}
-          >
-            <img src={`/scenes/${name}.jpg`} alt="" draggable={false} />
-          </div>
-        ))}
+        <Meadow active={outside && !moving} advance={advance} />
         {outside && (
           <div className="pollen">
             {Array.from({ length: 44 }, (_, i) => (
@@ -101,6 +92,7 @@ export function Apartment({ showProjects }: { showProjects: boolean }) {
             active={!outside && !moving}
             initialOpen={showProjects}
             music={music}
+            musicOpen={queue && !outside}
             playing={tracks[track]?.[0] ?? ""}
           />
           <button
@@ -126,7 +118,7 @@ export function Apartment({ showProjects }: { showProjects: boolean }) {
           </button>
           <button
             className="key"
-            onClick={() => setField((field + 1) % fields.length)}
+            onClick={() => setAdvance((value) => value + 1)}
           >
             Next view →
           </button>
@@ -135,7 +127,15 @@ export function Apartment({ showProjects }: { showProjects: boolean }) {
           </button>
         </nav>
       )}
-      <Music selected={track} select={select} open={queue} close={dismiss} />
+      <div className={outside ? "outdoor-player" : "desktop-player"}>
+        <Music
+          selected={track}
+          select={select}
+          open={queue}
+          close={dismiss}
+          desktop={!outside}
+        />
+      </div>
     </main>
   );
 }

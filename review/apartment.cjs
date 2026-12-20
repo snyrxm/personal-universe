@@ -30,7 +30,7 @@ const base = process.env.REVIEW_BASE || "http://127.0.0.1:5186";
         page.locator(`[data-view="${view}"][aria-busy=false]`).waitFor();
       await page.goto(base, { waitUntil: "domcontentloaded" });
       await page.locator(".boot-log").waitFor();
-      assert(await button("Projects").isHidden());
+      assert(await button("Work").isHidden());
       await scene("desktop");
       assert.equal(
         await page.locator(".desktop-bio").textContent(),
@@ -55,16 +55,15 @@ const base = process.env.REVIEW_BASE || "http://127.0.0.1:5186";
       if (!mobile) {
         await page.keyboard.press("Tab");
         assert(
-          await button("Projects").evaluate(
-            (e) => e === document.activeElement,
-          ),
+          await button("Work").evaluate((e) => e === document.activeElement),
         );
       }
       await glass.click();
       await scene("desktop");
       assert.deepEqual(await glass.boundingBox(), room);
-      if (!mobile) await button("Projects").press("Enter");
-      else await activate("Projects");
+      if (!mobile) await button("Work").press("Enter");
+      else await activate("Work");
+      await activate("Snowflake Simulator");
       const window = page.locator(".files");
       await window.waitFor();
       assert.equal(await window.locator("img").count(), 7);
@@ -84,10 +83,45 @@ const base = process.env.REVIEW_BASE || "http://127.0.0.1:5186";
       assert(await window.evaluate((e) => e.classList.contains("expanded")));
       await activate("Restore");
       assert(!(await window.evaluate((e) => e.classList.contains("expanded"))));
-      await activate("Close projects");
+      await activate("Close Work");
       assert.equal(await window.count(), 0);
-      await activate("Projects");
+      assert(await button("CV").isDisabled());
+      for (const name of ["About me", "Profiles", "Journal", "Contact"]) {
+        await activate(name);
+        if (name === "Profiles") {
+          const urls = await page
+            .locator(".profiles a[target=_blank]")
+            .evaluateAll((links) => links.map((a) => a.href));
+          assert.deepEqual(urls, [
+            "https://www.linkedin.com/in/manas-shrivastava-411863331/",
+            "https://codeforces.com/profile/snyrxm",
+            "https://leetcode.com/u/snyrxm/",
+            "https://linktr.ee/Manas.Shrivastava",
+          ]);
+        }
+        if (name === "Contact") {
+          assert.equal(
+            await page.locator(".letter a").getAttribute("href"),
+            "mailto:manasshrivastava06@gmail.com",
+          );
+          assert(await page.getByLabel("Subject").isVisible());
+          assert.equal(
+            await page.locator("form").evaluate((f) => f.checkValidity()),
+            false,
+          );
+        }
+        await activate("Close " + name);
+      }
+      await activate("Work");
+      await activate("Snowflake Simulator");
       await activate("Music");
+      const musicBox = await page.locator(".player").boundingBox();
+      assert(
+        musicBox.x >= room.x &&
+          musicBox.y >= room.y &&
+          musicBox.x + musicBox.width <= room.x + room.width &&
+          musicBox.y + musicBox.height <= room.y + room.height,
+      );
       assert.equal(await page.locator(".queue > button").count(), 7);
       assert.equal(await page.locator("iframe").count(), 0);
       await activate("Close playlist");
@@ -112,11 +146,13 @@ const base = process.env.REVIEW_BASE || "http://127.0.0.1:5186";
       assert.equal(await (await frame.elementHandle()).contentFrame(), audio);
       await activate("Minimize player");
       await activate("Next view →");
+      await page.locator(".current img[src$='ruins.jpg']").waitFor();
       assert.equal(
         await page.locator(".current img").getAttribute("src"),
         "/scenes/ruins.jpg",
       );
       await activate("Next view →");
+      await page.locator(".current img[src$='garden.jpg']").waitFor();
       assert.equal(
         await page.locator(".current img").getAttribute("src"),
         "/scenes/garden.jpg",

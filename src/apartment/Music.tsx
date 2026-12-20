@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Apple Music song embeds. Load only the selected song.
 export const tracks = [
@@ -23,28 +23,34 @@ type Props = {
   selected: number;
   select: (index: number) => void;
   open: boolean;
+  desktop: boolean;
   close: () => void;
 };
 
-export function Music({ selected, select, open, close }: Props) {
+export function Music({ selected, select, open, close, desktop }: Props) {
+  const [expanded, setExpanded] = useState(false);
+  const panel = useRef<HTMLElement>(null);
   const first = useRef<HTMLButtonElement>(null);
   const track = tracks[selected];
   const hide = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (open) (track ? hide : first).current?.focus();
+    if (!open) return;
+    panel.current?.scrollTo(0, 0);
+    (track ? hide : first).current?.focus({ preventScroll: true });
   }, [open, track]);
 
   // Keep the same audio frame mounted when minimized or changing scenes.
   return (
     <aside
+      ref={panel}
       aria-label="Music"
-      className="player"
+      className={desktop && expanded ? "player maximized" : "player"}
       hidden={!open}
       onKeyDown={(e) => {
         if (e.key === "Escape") close();
       }}
     >
-      <header>
+      <header onDoubleClick={() => desktop && setExpanded(!expanded)}>
         {track ? (
           <a
             href={"https://music.apple.com/us/album/" + track[2]}
@@ -53,8 +59,19 @@ export function Music({ selected, select, open, close }: Props) {
           >
             {track[0]} ↗
           </a>
+        ) : desktop ? (
+          "Music"
         ) : (
           "Apple Music previews"
+        )}
+        {desktop && (
+          <button
+            aria-label={expanded ? "Restore Music" : "Expand Music"}
+            onDoubleClick={(e) => e.stopPropagation()}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded ? "❐" : "□"}
+          </button>
         )}
         {track && (
           <button onClick={() => select(-1)} aria-label="Stop music">
@@ -69,6 +86,9 @@ export function Music({ selected, select, open, close }: Props) {
           {track ? "Minimize" : "×"}
         </button>
       </header>
+      {desktop && !track && (
+        <div className="path">Desktop / Music / Apple Music previews</div>
+      )}
       {track && (
         <div className="deck">
           <p>Press Play, then minimize to keep listening.</p>
