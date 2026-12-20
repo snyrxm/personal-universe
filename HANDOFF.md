@@ -1,6 +1,6 @@
-# Apartment portfolio preview
+# Apartment portfolio production
 
-Branch `feature/apartment` based on `origin/dev` at `19adf1b`. Pending owner approval. No production promotion authorized. See README and docs/apartment.md for current routes, sources and controls. Older graph and owner editing work remains in Git.
+Branch `feature/apartment` based on `origin/dev` at `19adf1b`. Owner approved production promotion. See README and docs/apartment.md for current routes, sources and controls. Older graph and owner editing work remains in Git.
 
 ## Changes
 
@@ -34,3 +34,9 @@ Passed `pnpm run validate`, `python3 scripts/test_records.py` (3), `node node_mo
 - Rechecked the player with `pnpm run dev --port 5186` and `node review/apartment.cjs` in Chrome. Both viewport runs passed including minimize, frame identity across travel and stop. Manually checked the provider timers in browser captures for all seven Apple Music previews. Aranjuez advanced from 0:05 to 0:12 while minimized through Touch Grass and back. Signed-out playback is preview length. Full subscriber playback was not tested. Physical touch hardware, Safari and Firefox remain untested.
 
 Next step is owner review of the wide desktop on the feature preview before any integration.
+
+## Snowflake and desktop palette release
+
+Owner approved production publication of 6c40854 and bfe8cf3. Updated src/styles/tokens.css, src/apartment/{Windows.tsx,apartment.css} and src/laboratory/{ProjectPage.tsx,dossier.css,laboratory.css,snowflake/simulator.css}. Crystal rendering and export logic remain unchanged.
+
+Passed `pnpm run validate`, `python3 scripts/test_records.py` (3), `node node_modules/typescript/bin/tsc --noEmit`, `pnpm run build`, `node review/apartment.cjs` and `node review/snowflake/integrated.cjs` (6 exports). Local Playwright checks via temporary `node release/home-look.cjs` and `node release/look.cjs` covered the desktop, studio and guide. No overflow observed at 390 or 1280px. The initial Cloudflare check identified dev. Verify the production stylesheet and routes after promotion.
