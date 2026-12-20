@@ -1,0 +1,120 @@
+.dossier-page {
+  min-height: calc(100svh - var(--header-h));
+}
+
+.dossier-container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 56px) var(--gutter) 96px;
+}
+
+.dossier-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--ink-light-muted);
+  margin-bottom: 28px;
+}
+
+.dossier-crumb button {
+  color: var(--ink-light-muted);
+  font-weight: 500;
+  min-height: 32px;
+}
+
+.dossier-crumb button:hover {
+  color: var(--ink-light);
+}
+
+.dossier-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-light) !important;
+}
+
+.dossier-hero {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.dossier-hero h1 {
+  font-size: clamp(2.125rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  margin: 0 0 12px;
+}
+
+.dossier-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--ink-light-muted);
+  max-width: 64ch;
+  margin: 0 0 18px;
+}
+
+.dossier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dossier-section {
+  padding: 32px 0 4px;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 32px;
+}
+
+.section-label {
+  color: var(--ink-light-muted);
+  margin: 0 0 8px;
+}
+
+.dossier-section h2 {
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px;
+}
+
+.dossier-section p,
+.dossier-section li {
+  line-height: 1.7;
+  max-width: 70ch;
+}
+
+.dossier-list {
+  margin: 12px 0;
+  padding-left: 22px;
+}
+
+.dossier-list li {
+  margin-bottom: 8px;
+}
+
+.dossier-equation,
+.dossier-code {
+  background: var(--bg-light-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.dossier-callout {
+  background: var(--bg-light-subtle);
+  border-left: 3px solid var(--ink-light);
+  padding: 14px 18px;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin-top: 16px;
+}

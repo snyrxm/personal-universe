@@ -49,45 +49,10 @@ export const IconArrowUpRight = (p: IconProps) => (
   </Svg>
 );
 
-export const IconArrowDown = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="M12 5v14" />
-    <path d="m6 13 6 6 6-6" />
-  </Svg>
-);
-
-export const IconChevronDown = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="m6 9 6 6 6-6" />
-  </Svg>
-);
-
-export const IconMenu = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="M4 7h16" />
-    <path d="M4 12h16" />
-    <path d="M4 17h16" />
-  </Svg>
-);
-
 export const IconClose = (p: IconProps) => (
   <Svg {...p}>
     <path d="M18 6 6 18" />
     <path d="m6 6 12 12" />
-  </Svg>
-);
-
-export const IconSettings = (p: IconProps) => (
-  <Svg {...p}>
-    <circle cx="12" cy="12" r="3" />
-    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
-  </Svg>
-);
-
-export const IconSearch = (p: IconProps) => (
-  <Svg {...p}>
-    <circle cx="11" cy="11" r="7" />
-    <path d="m20 20-3.5-3.5" />
   </Svg>
 );
 
@@ -192,12 +157,6 @@ export const IconPan = (p: IconProps) => (
   </Svg>
 );
 
-export const IconSliders = (p: IconProps) => (
-  <Svg {...p}>
-    <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />
-  </Svg>
-);
-
 export const IconDownload = (p: IconProps) => (
   <Svg {...p}>
     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -219,34 +178,5 @@ export const IconHelp = (p: IconProps) => (
     <circle cx="12" cy="12" r="9" />
     <path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.2-2.4 3.7" />
     <circle cx="12" cy="17.5" r=".5" fill="currentColor" />
-  </Svg>
-);
-
-export const IconLegend = (p: IconProps) => (
-  <Svg {...p}>
-    <circle cx="5" cy="7" r="2" />
-    <path d="M11 7h9" />
-    <circle cx="5" cy="12" r="2" />
-    <path d="M11 12h9" />
-    <circle cx="5" cy="17" r="2" />
-    <path d="M11 17h9" />
-  </Svg>
-);
-
-export const IconNetwork = (p: IconProps) => (
-  <Svg {...p}>
-    <circle cx="6" cy="12" r="2.5" />
-    <circle cx="17" cy="6" r="2.5" />
-    <circle cx="17" cy="18" r="2.5" />
-    <path d="m8.2 10.7 6.5-3.4M8.2 13.3l6.5 3.4" />
-  </Svg>
-);
-
-export const IconBookmark = (p: IconProps & { filled?: boolean }) => (
-  <Svg {...p}>
-    <path
-      d="m6 3 12 0a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"
-      fill={p.filled ? "currentColor" : "none"}
-    />
   </Svg>
 );

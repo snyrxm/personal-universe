@@ -1,11 +1,5 @@
-import { Suspense, useState } from "react";
-import { byId } from "../core/data";
-import { domainStyleFor } from "../core/domains";
-import {
-  IconArrowLeft,
-  IconArrowRight,
-  IconArrowUpRight,
-} from "../components/Icons";
+import { Suspense, useEffect, useState } from "react";
+import { IconArrowLeft } from "../components/Icons";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { GallerySection } from "./components/GallerySection";
 import { SourceDistribution } from "./components/SourceDistribution";
@@ -18,18 +12,22 @@ interface Props {
   project: LabProject;
   showDiagnostics?: boolean;
   navigate: (path: string) => void;
-  openTopic: (id: string, view?: "graph" | "dossier") => void;
 }
 
 export function ProjectPage({
   project,
   showDiagnostics = false,
   navigate,
-  openTopic,
 }: Props) {
   const [specimenRequest, setSpecimenRequest] = useState<SpecimenRequest | null>(null);
   const [loadingSpecimenId, setLoadingSpecimenId] = useState<string | null>(null);
   const [loadError, setLoadError] = useState("");
+
+  const selected = new URLSearchParams(location.search).get("specimen");
+  const preview = project.specimens.find(item => item.id === selected);
+  useEffect(() => {
+    if (preview?.specimenUrl) void handleLoadSpecimen(preview);
+  }, [preview]);
 
   async function handleLoadSpecimen(item: GallerySpecimen) {
     if (!item.specimenUrl) return;
@@ -96,14 +94,6 @@ export function ProjectPage({
             <a className="ui-btn-ghost" href="#source">
               <span>Source</span>
             </a>
-            <button
-              type="button"
-              className="ui-btn-ghost"
-              onClick={() => openTopic("snowflake-generator", "graph")}
-            >
-              <span>Explore map</span>
-              <IconArrowRight size={14} />
-            </button>
           </div>
         </div>
 
@@ -118,7 +108,7 @@ export function ProjectPage({
               }
             >
               <SnowflakeSimulator
-                initialMode="procedural"
+                initialMode={preview?.mode === "draw" ? "draw" : "procedural"}
                 className="lab-sim-host"
                 showDiagnostics={showDiagnostics}
                 specimenRequest={specimenRequest}
@@ -144,36 +134,6 @@ export function ProjectPage({
           distribution={project.distribution}
           sourceCommit={project.sourceCommit}
         />
-
-        <section className="lab-section" aria-labelledby="lab-atlas-links">
-          <p className="mono-meta lab-eyebrow">KNOWLEDGE CONNECTIONS</p>
-          <h2 id="lab-atlas-links">Underlying mathematics &amp; computing</h2>
-          <p className="lab-muted">
-            Topics in the Knowledge Map connected directly to Snowflake Generator.
-          </p>
-          <div className="lab-tags">
-            {project.relatedTopicIds.map((topicId) => {
-              const topic = byId.get(topicId);
-              if (!topic) return null;
-              const ds = domainStyleFor(topic.category);
-              return (
-                <button
-                  type="button"
-                  key={topic.id}
-                  onClick={() => openTopic(topic.id, "dossier")}
-                >
-                  <span
-                    className="domain-marker"
-                    data-shape={ds.shape}
-                    style={{ "--domain-color": ds.color } as React.CSSProperties}
-                  />
-                  <span>{topic.title}</span>
-                  <IconArrowUpRight size={13} />
-                </button>
-              );
-            })}
-          </div>
-        </section>
       </div>
     </article>
   );

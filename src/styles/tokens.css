@@ -23,28 +23,12 @@
   --ink-light: #111111;
   --ink-light-muted: #5b5b5b;
 
-  /* Domain accents */
-  --domain-cs: #78b8f5;
-  --domain-math: #ddb870;
-  --domain-prog: #ed907c;
-  --domain-cp: #76cda4;
-  --domain-proj: #bc91ec;
-
-  --spectral: linear-gradient(
-    92deg,
-    #ed907c 0%,
-    #ddb870 28%,
-    #76cda4 56%,
-    #78b8f5 80%,
-    #bc91ec 100%
-  );
-
   --danger: #e57373;
   --focus-dark: #ffffff;
   --focus-light: #111111;
 
   /* Scale & layout */
-  --header-h: 64px;
+  --header-h: 0px;
   --gutter: clamp(16px, 4vw, 60px);
   --container-max: 1360px;
   --container-wide: 1480px;
@@ -240,35 +224,6 @@ a {
 .surface-light .ui-btn-ghost:hover:not(:disabled) {
   color: var(--ink-light);
   background: rgba(17, 17, 17, 0.05);
-}
-
-/* Domain shape markers */
-.domain-marker {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  flex-shrink: 0;
-  background: var(--domain-color, var(--ink-dark));
-  border-radius: 999px;
-}
-
-.domain-marker[data-shape="diamond"] {
-  border-radius: 1px;
-  transform: rotate(45deg) scale(0.84);
-}
-
-.domain-marker[data-shape="square"] {
-  border-radius: 1.5px;
-}
-
-.domain-marker[data-shape="ring"] {
-  background: transparent;
-  border: 2px solid var(--domain-color, var(--ink-dark));
-}
-
-.domain-marker[data-shape="hex"] {
-  border-radius: 2px;
-  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
 }
 
 .mono-meta {

@@ -1,0 +1,112 @@
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const base = process.env.REVIEW_BASE || "http://127.0.0.1:5186";
+
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME || undefined,
+  });
+  const problems = [];
+  try {
+    for (const mobile of [false, true]) {
+      const page = await browser.newPage({
+        viewport: mobile
+          ? { width: 390, height: 844 }
+          : { width: 1280, height: 720 },
+        isMobile: mobile,
+        hasTouch: mobile,
+        reducedMotion: mobile ? "reduce" : "no-preference",
+      });
+      page.setDefaultTimeout(6500);
+      page.on("pageerror", (error) => problems.push(error.message));
+      page.on("response", (response) => {
+        if (response.status() >= 400 && response.url().startsWith(base))
+          problems.push(response.url());
+      });
+      const button = (name) => page.getByRole("button", { name, exact: true });
+      const activate = (name) =>
+        mobile ? button(name).tap() : button(name).click();
+      const scene = (view) =>
+        page.locator(`[data-view="${view}"][aria-busy=false]`).waitFor();
+      await page.goto(base);
+      await scene("room");
+      assert.equal(page.frames().length, 1);
+      if (mobile) {
+        await activate("Approach computer");
+        assert.equal(
+          await page.locator("main").getAttribute("data-view"),
+          "desktop",
+        );
+      } else {
+        await page.keyboard.press("Tab");
+        assert(
+          await button("Approach computer").evaluate(
+            (e) => e === document.activeElement,
+          ),
+        );
+        await page.keyboard.press("Enter");
+      }
+      await scene("desktop");
+      await page.locator(".glass").click({ position: { x: 180, y: 85 } });
+      await scene("desktop");
+      if (!mobile) await button("Projects").press("Enter");
+      else await activate("Projects");
+      const window = page.locator(".files");
+      await window.waitFor();
+      assert.equal(await window.locator("img").count(), 7);
+      await activate("Expand");
+      assert(await window.evaluate((e) => e.classList.contains("expanded")));
+      await activate("Restore");
+      assert(!(await window.evaluate((e) => e.classList.contains("expanded"))));
+      await activate("Close projects");
+      assert.equal(await window.count(), 0);
+      await activate("Projects");
+      await activate("Music");
+      assert.equal(await page.locator(".queue > button").count(), 7);
+      await activate("Close playlist");
+      await scene("desktop");
+      if (mobile) await activate("Touch Grass");
+      else await page.mouse.click(25, 120);
+      await scene("outside");
+      await activate("Next view →");
+      assert.equal(
+        await page.locator(".current img").getAttribute("src"),
+        "/scenes/ruins.jpg",
+      );
+      await activate("Next view →");
+      assert.equal(
+        await page.locator(".current img").getAttribute("src"),
+        "/scenes/garden.jpg",
+      );
+      await activate("Back to desktop");
+      await scene("desktop");
+      await window.waitFor();
+      await page.getByRole("link", { name: "Classic Snowflake" }).click();
+      await page
+        .getByRole("button", { name: "Export SVG", exact: true })
+        .waitFor();
+      assert(
+        page
+          .url()
+          .endsWith("/laboratory/snowflake?specimen=procedural-classic"),
+      );
+      await activate("How it works");
+      await page.locator(".dossier-page").waitFor();
+      await activate("Projects");
+      await scene("desktop");
+      await window.waitFor();
+      await page.close();
+      console.log(
+        mobile
+          ? "Touch and reduced motion passed"
+          : "Pointer and keyboard passed",
+      );
+    }
+    assert.deepEqual(problems, []);
+  } finally {
+    await browser.close();
+  }
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

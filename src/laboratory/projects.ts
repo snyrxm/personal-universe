@@ -51,7 +51,6 @@ export interface LabProject {
   };
   specimens: readonly GallerySpecimen[];
   distribution: SourceDistributionInfo;
-  relatedTopicIds: readonly string[];
 }
 
 const SNOWFLAKE_COMMIT = "a7ef9f89e1ba8f3e53ad9fcb675472b8fd21230c";
@@ -263,26 +262,8 @@ export const projects: readonly LabProject[] = [
         "python -m pytest",
       ],
     },
-    relatedTopicIds: [
-      "snowflake-generator",
-      "computational-geometry",
-      "linear-algebra",
-      "mathematical-modeling",
-      "recursion",
-      "cellular-automata",
-      "numerical-methods",
-      "rotational-symmetry",
-      "generative-art",
-      "random-seeds",
-      "hexagonal-lattices",
-      "mirror-drawing",
-      "crystal-growth",
-    ],
   },
 ];
 
 export const projectById = (id: string): LabProject | undefined =>
   projects.find((p) => p.id === id);
-
-export const projectByTopicId = (topicId: string): LabProject | undefined =>
-  projects.find((p) => p.relatedTopicIds.includes(topicId));

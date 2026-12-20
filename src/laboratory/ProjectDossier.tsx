@@ -1,5 +1,3 @@
-import { byId } from "../core/data";
-import { domainStyleFor } from "../core/domains";
 import {
   IconArrowLeft,
   IconArrowRight,
@@ -12,10 +10,9 @@ import type { LabProject } from "./projects";
 interface Props {
   project: LabProject;
   navigate: (path: string) => void;
-  openTopic: (id: string, view?: "graph" | "dossier") => void;
 }
 
-export function ProjectDossier({ project, navigate, openTopic }: Props) {
+export function ProjectDossier({ project, navigate }: Props) {
   return (
     <article className="dossier-page surface-light lab-scientific-dossier">
       <div className="dossier-container">
@@ -267,33 +264,6 @@ Pillow PNG + SVG exporter        ──▶    Canvas 2048px PNG + SVG + validate
 
         <GallerySection specimens={project.specimens} includeImportHint={false} />
         <SourceDistribution distribution={project.distribution} sourceCommit={project.sourceCommit} />
-
-        <section className="dossier-section" aria-labelledby="dossier-atlas-links">
-          <p className="mono-meta section-label">KNOWLEDGE MAP</p>
-          <h2 id="dossier-atlas-links">Related topics</h2>
-          <div className="lab-tags">
-            {project.relatedTopicIds.map((topicId) => {
-              const topic = byId.get(topicId);
-              if (!topic) return null;
-              const ds = domainStyleFor(topic.category);
-              return (
-                <button
-                  type="button"
-                  key={topic.id}
-                  onClick={() => openTopic(topic.id, "dossier")}
-                >
-                  <span
-                    className="domain-marker"
-                    data-shape={ds.shape}
-                    style={{ "--domain-color": ds.color } as React.CSSProperties}
-                  />
-                  <span>{topic.title}</span>
-                  <IconArrowUpRight size={13} />
-                </button>
-              );
-            })}
-          </div>
-        </section>
       </div>
     </article>
   );

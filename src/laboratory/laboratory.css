@@ -28,173 +28,11 @@
   line-height: 1.65;
 }
 
-.projects-hero {
-  padding-bottom: 36px;
-  border-bottom: 1px solid var(--border-dark);
-  margin-bottom: 40px;
-}
-
-.projects-hero h1 {
-  font-size: clamp(2.5rem, 5vw, 4.25rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
-  margin: 0 0 16px;
-}
-
-.lab-lead {
-  font-size: clamp(1rem, 1.3vw, 1.1875rem);
-  color: var(--ink-dark-muted);
-  max-width: 60ch;
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* Artwork-led editorial project spread */
-.project-showcase {
-  display: grid;
-  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
-  gap: clamp(28px, 4vw, 56px);
-  padding: 0;
-  border: 0;
-  align-items: center;
-}
-
-.project-showcase-copy,
-.project-showcase-media {
-  min-width: 0;
-}
-
-.project-code {
-  color: var(--ink-dark-muted);
-  margin: 0 0 10px;
-}
-
-.project-showcase-copy h2 {
-  font-size: clamp(2.5rem, 4.8vw, 5.5rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  margin: 0 0 16px;
-}
-
-.project-summary {
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--ink-dark-muted);
-  margin: 0 0 24px;
-  max-width: 56ch;
-}
-
-.project-specs-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 16px;
-  padding: 18px 0;
-  border-top: 1px solid var(--border-dark);
-  border-bottom: 1px solid var(--border-dark);
-  margin-bottom: 24px;
-}
-
-.project-specs-list span {
-  color: var(--ink-dark-muted);
-}
-
-.project-specs-list p {
-  margin: 4px 0 0;
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
 .lab-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
-}
-
-.project-topics-wrap {
-  margin-top: 28px;
-}
-
-.project-topics-label {
-  color: var(--ink-dark-muted);
-  margin: 0 0 10px;
-}
-
-.project-plate-figure {
-  margin: 0;
-  background: #000000;
-  color: var(--ink-dark);
-  border-radius: 0;
-  overflow: hidden;
-  border: 1px solid var(--border-dark);
-}
-
-.project-plate-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-}
-
-.project-plate-figure figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 14px 18px;
-  border-top: 1px solid var(--border-dark);
-  background: #0a0a0a;
-}
-
-.project-plate-figure figcaption strong {
-  font-size: 0.9375rem;
-}
-
-.project-plate-figure figcaption span {
-  font-size: 0.8125rem;
-  color: var(--ink-dark-muted);
-}
-
-.project-plate-thumbs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.plate-thumb-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--border-dark);
-  background: #0b0c10;
-  color: var(--ink-dark-muted);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  min-height: 48px;
-}
-
-.plate-thumb-btn:hover {
-  border-color: var(--ink-dark);
-  color: var(--ink-dark);
-}
-
-.plate-thumb-btn.is-active {
-  background: var(--ink-dark);
-  color: var(--bg-dark);
-  border-color: var(--ink-dark);
-}
-
-.plate-thumb-btn img {
-  width: 34px;
-  height: 34px;
-  border-radius: 4px;
-  object-fit: cover;
-  background: #000000;
 }
 
 /* Workspace Top Bar (/laboratory/snowflake) */
@@ -473,42 +311,6 @@
   color: var(--ink-light);
 }
 
-/* Related tags */
-.lab-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.lab-tags button {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 12px;
-  min-height: 36px;
-  border-radius: 4px;
-  border: 1px solid var(--border-dark);
-  background: var(--surface-dark);
-  color: var(--ink-dark);
-  font-size: 0.875rem;
-}
-
-.lab-tags button:hover {
-  border-color: var(--ink-dark);
-}
-
-.surface-light .lab-tags button {
-  background: var(--bg-light-subtle);
-  border-color: var(--border-light);
-  color: var(--ink-light);
-}
-
-.surface-light .lab-tags button:hover {
-  border-color: var(--ink-light);
-  background: #ffffff;
-}
-
 /* Tables in dossier */
 .lab-table-wrap {
   overflow-x: auto;
@@ -617,7 +419,6 @@
 }
 
 @media (max-width: 900px) {
-  .project-showcase,
   .lab-dist-grid,
   .lab-dialog-grid {
     grid-template-columns: minmax(0, 1fr);
