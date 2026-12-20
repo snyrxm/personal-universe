@@ -63,11 +63,28 @@ const base = process.env.REVIEW_BASE || "http://127.0.0.1:5186";
       await activate("Projects");
       await activate("Music");
       assert.equal(await page.locator(".queue > button").count(), 7);
+      assert.equal(await page.locator("iframe").count(), 0);
       await activate("Close playlist");
+      await activate("Music");
+      await activate("Aranjuez Robert Michaels");
+      const player = page.locator(".player");
+      const frame = player.locator("iframe");
+      assert.equal(
+        await frame.getAttribute("src"),
+        "https://embed.music.apple.com/us/album/aranjuez/762069138?i=762069150",
+      );
+      const audio = await (await frame.elementHandle()).contentFrame();
+      assert(audio);
+      await activate("Minimize player");
+      assert(await player.isHidden());
       await scene("desktop");
       if (mobile) await activate("Touch Grass");
       else await page.mouse.click(25, 120);
       await scene("outside");
+      assert(await player.isHidden());
+      await activate("Music");
+      assert.equal(await (await frame.elementHandle()).contentFrame(), audio);
+      await activate("Minimize player");
       await activate("Next view →");
       assert.equal(
         await page.locator(".current img").getAttribute("src"),
@@ -80,6 +97,12 @@ const base = process.env.REVIEW_BASE || "http://127.0.0.1:5186";
       );
       await activate("Back to desktop");
       await scene("desktop");
+      assert(await player.isHidden());
+      await activate("Music");
+      assert.equal(await (await frame.elementHandle()).contentFrame(), audio);
+      await activate("Stop music");
+      assert.equal(await page.locator("iframe").count(), 0);
+      await activate("Close playlist");
       await window.waitFor();
       await page.getByRole("link", { name: "Classic Snowflake" }).click();
       await page

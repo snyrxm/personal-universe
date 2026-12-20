@@ -1,17 +1,21 @@
 import { useEffect, useRef } from "react";
 
-// Artist uploads and distributor-supplied recordings. Never proxy media.
+// Apple Music song embeds. Load only the selected song.
 export const tracks = [
-  ["Desert Flower", "Guitarra Azul", "KojTdZPtq-o"],
+  ["Desert Flower", "Guitarra Azul", "desert-flower/533605721?i=533605756"],
   ["Rain", "Jesse Cook", "rain/1815285414?i=1815285448"],
-  ["Aranjuez", "Robert Michaels", "YYVvEM2XFeU"],
-  ["Playa Del Sol", "Robert Michaels", "tbaPoOgpauY"],
+  ["Aranjuez", "Robert Michaels", "aranjuez/762069138?i=762069150"],
+  ["Playa Del Sol", "Robert Michaels", "playa-del-sol/762069138?i=762069146"],
   [
     "Barcelona Nights",
     "Ottmar Liebert",
     "barcelona-nights/712872790?i=712872796",
   ],
-  ["Bajo las Estrellas", "Guitarra Azul", "v4Heu4XMN-g"],
+  [
+    "Bajo las Estrellas",
+    "Guitarra Azul",
+    "bajo-las-estrellas/293470047?i=293470263",
+  ],
   ["After the Rain", "Ottmar Liebert", "after-the-rain/712769932?i=712770121"],
 ];
 
@@ -25,77 +29,70 @@ type Props = {
 export function Music({ selected, select, open, close }: Props) {
   const first = useRef<HTMLButtonElement>(null);
   const track = tracks[selected];
-  const source = track?.[2];
-  const apple = source?.includes("/");
-  const link = apple
-    ? "https://music.apple.com/us/album/" + source
-    : "https://www.youtube.com/watch?v=" + source;
+  const hide = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (open) first.current?.focus();
-  }, [open]);
+    if (open) (track ? hide : first).current?.focus();
+  }, [open, track]);
 
-  // A single mounted, visible frame keeps playback and provider controls
-  // intact during camera travel. Dismissing the queue doesn't stop it.
+  // Keep the same audio frame mounted when minimized or changing scenes.
   return (
     <aside
       aria-label="Music"
       className="player"
-      hidden={!open && !track}
+      hidden={!open}
       onKeyDown={(e) => {
         if (e.key === "Escape") close();
       }}
     >
-      {open && (
-        <div className="queue">
-          <header>
-            Music{" "}
-            <button onClick={close} aria-label="Close playlist">
-              ×
-            </button>
-          </header>
-          {tracks.map(([name, artist, id], i) => (
-            <button
-              key={id}
-              ref={i === 0 ? first : undefined}
-              aria-pressed={selected === i}
-              onClick={() => {
-                select(i);
-                close();
-              }}
-            >
-              {name}
-              <small>
-                {artist}
-                {id.includes("/") ? " · Preview" : ""}
-              </small>
-            </button>
-          ))}
-        </div>
-      )}
+      <header>
+        {track ? (
+          <a
+            href={"https://music.apple.com/us/album/" + track[2]}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {track[0]} ↗
+          </a>
+        ) : (
+          "Apple Music previews"
+        )}
+        {track && (
+          <button onClick={() => select(-1)} aria-label="Stop music">
+            Stop
+          </button>
+        )}
+        <button
+          ref={hide}
+          onClick={close}
+          aria-label={track ? "Minimize player" : "Close playlist"}
+        >
+          {track ? "Minimize" : "×"}
+        </button>
+      </header>
       {track && (
         <div className="deck">
-          <header>
-            <a href={link} target="_blank" rel="noopener noreferrer">
-              {track[0]} ↗
-            </a>
-            <button onClick={() => select(-1)} aria-label="Stop music">
-              ×
-            </button>
-          </header>
-          {apple && <p>Press Play for the Apple Music preview.</p>}
+          <p>Press Play, then minimize to keep listening.</p>
           <iframe
-            className={apple ? "apple" : ""}
             title={track[0] + " by " + track[1]}
-            allow="autoplay; encrypted-media; fullscreen"
+            allow="autoplay; encrypted-media"
             referrerPolicy="strict-origin-when-cross-origin"
-            src={
-              apple
-                ? "https://embed.music.apple.com/us/album/" + source
-                : `https://www.youtube-nocookie.com/embed/${track[2]}?autoplay=1&playsinline=1&rel=0`
-            }
+            src={"https://embed.music.apple.com/us/album/" + track[2]}
           />
         </div>
       )}
+      <div className="queue">
+        {tracks.map(([name, artist, id], i) => (
+          <button
+            key={id}
+            ref={i === 0 ? first : undefined}
+            aria-pressed={selected === i}
+            onClick={() => select(i)}
+          >
+            {name}
+            <small>{artist}</small>
+          </button>
+        ))}
+      </div>
     </aside>
   );
 }

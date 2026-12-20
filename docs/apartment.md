@@ -8,11 +8,14 @@ The three outdoor JPEGs in `public/scenes` are the supplied files in order (comp
 
 ## Player
 
-One iframe remains visible across the room, desktop and landscape while a track is selected. Opening the playlist alone makes no media request. Stop removes the iframe. The simulator is a separate document. Provider restrictions, cookies and regional availability can affect playback. The title links to the original provider. No audio is bundled.
+Choose a song in Music, press Play in the Apple Music embed, then select Minimize. Reopen Music on the desktop or in Touch Grass to pause, stop or switch songs. The same audio frame stays mounted while hidden and during scene changes. Stop removes it. Opening the list alone makes no media request. The simulator is a separate document.
 
-- [Desert Flower](https://www.youtube.com/watch?v=KojTdZPtq-o) and [Bajo las Estrellas](https://www.youtube.com/watch?v=v4Heu4XMN-g) by Guitarra Azul
-- [Aranjuez](https://www.youtube.com/watch?v=YYVvEM2XFeU) and [Playa Del Sol](https://www.youtube.com/watch?v=tbaPoOgpauY) by Robert Michaels
-- [Rain](https://music.apple.com/us/album/rain/1815285414?i=1815285448) by Jesse Cook, [Barcelona Nights](https://music.apple.com/us/album/barcelona-nights/712872790?i=712872796) and [After the Rain](https://music.apple.com/us/album/after-the-rain/712769932?i=712770121) by Ottmar Liebert use Apple Music previews. Press Play inside the provider after selecting a preview.
+All seven songs use [Apple Music's player](https://artists.apple.com/support/1117-apple-music-marketing-tools). Signed-out visitors get previews. Full playback depends on Apple Music access, browser and region. No audio is bundled. The four former YouTube embeds were replaced because [YouTube prohibits hidden playback](https://developers.google.com/youtube/terms/developer-policies).
+
+- [Desert Flower](https://music.apple.com/us/album/desert-flower/533605721?i=533605756) and [Bajo las Estrellas](https://music.apple.com/us/album/bajo-las-estrellas/293470047?i=293470263) by Guitarra Azul
+- [Aranjuez](https://music.apple.com/us/album/aranjuez/762069138?i=762069150) and [Playa Del Sol](https://music.apple.com/us/album/playa-del-sol/762069138?i=762069146) by Robert Michaels
+- [Rain](https://music.apple.com/us/album/rain/1815285414?i=1815285448) by Jesse Cook
+- [Barcelona Nights](https://music.apple.com/us/album/barcelona-nights/712872790?i=712872796) and [After the Rain](https://music.apple.com/us/album/after-the-rain/712769932?i=712770121) by Ottmar Liebert
 
 ## Interior asset
 
