@@ -74,7 +74,7 @@
 
 .workspace-sub {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 1.2rem;
   color: var(--ink-dark-muted);
 }
 
@@ -94,7 +94,7 @@
 .lab-fallback {
   padding: 56px 24px;
   border: 1px solid var(--border-dark);
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--bg-dark-subtle);
 }
 
@@ -144,7 +144,7 @@
 
 .lab-section-head .lab-muted {
   max-width: 48ch;
-  font-size: 0.9375rem;
+  font-size: 1.2rem;
 }
 
 .lab-gallery-grid {
@@ -242,8 +242,8 @@
   min-height: 34px;
   padding: 6px 10px;
   border: 1px solid var(--border-dark);
-  border-radius: 4px;
-  font-size: 0.8125rem;
+  border-radius: 0;
+  font-size: 1.0625rem;
   font-weight: 500;
   text-decoration: none;
 }
@@ -251,7 +251,7 @@
 .surface-light .lab-specimen-links button,
 .surface-light .lab-specimen-links a {
   border-color: var(--border-light-strong);
-  background: #ffffff;
+  background: var(--bg-light);
   color: var(--ink-light);
 }
 
@@ -268,7 +268,7 @@
 
 .surface-light .lab-specimen-links .lab-spec-load {
   background: var(--ink-light);
-  color: #ffffff;
+  color: var(--bg-light);
   border-color: var(--ink-light);
 }
 
@@ -295,10 +295,10 @@
 .lab-code {
   background: var(--surface-dark);
   border: 1px solid var(--border-dark);
-  border-radius: 6px;
+  border-radius: 0;
   padding: 14px 16px;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
   max-width: 100%;
   overflow-x: auto;
@@ -319,7 +319,7 @@
 .lab-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: 1.2rem;
 }
 
 .lab-table th,
@@ -344,7 +344,7 @@
   max-height: calc(100svh - 32px);
   padding: 0;
   border: 1px solid var(--border-dark-strong);
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--bg-dark-subtle);
   color: var(--ink-dark);
 }
@@ -384,7 +384,7 @@
 .lab-dialog-grid img {
   width: 100%;
   height: auto;
-  border-radius: 6px;
+  border-radius: 0;
   background: #000000;
   border: 1px solid var(--border-dark);
 }
@@ -423,4 +423,70 @@
   .lab-dialog-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Apartment desktop palette shared by the studio and its reference pages. */
+.project-workspace-page,
+.lab-scientific-dossier {
+  --font-sans: "VT323", monospace;
+  --ink-dark: #ffb545;
+  --ink-dark-muted: #deaf71;
+  --bg-dark: #0d1012;
+  --bg-dark-subtle: #151411;
+  --surface-dark: #241c12;
+  --surface-dark-hover: #382811;
+  --border-dark: #79552a;
+  --border-dark-strong: var(--ink-dark);
+  --bg-light: var(--bg-dark);
+  --bg-light-subtle: var(--bg-dark-subtle);
+  --ink-light: var(--ink-dark);
+  --ink-light-muted: var(--ink-dark-muted);
+  --border-light: var(--border-dark);
+  --border-light-strong: var(--ink-dark);
+  --focus-light: #ffda94;
+  color-scheme: dark;
+  min-height: 100svh;
+  font: 20px/1.2 var(--font-sans);
+  background-image: repeating-linear-gradient(transparent 0 3px, #0002 3px 4px);
+}
+
+:is(.project-workspace-page, .lab-scientific-dossier) :is(h1, h2, h3) {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 12px #ffb54544;
+}
+
+:is(.project-workspace-page, .lab-scientific-dossier) [class*="ui-btn-"] {
+  font: 20px/1 var(--font-sans);
+  border-radius: 0;
+  border: 1px solid var(--ink-dark);
+}
+
+:is(.project-workspace-page, .lab-scientific-dossier) [class*="ui-btn-"]:hover:not(:disabled) {
+  background: #ffda94;
+  color: var(--bg-dark);
+}
+
+.project-workspace-page .lab-crumb,
+.lab-scientific-dossier .dossier-crumb {
+  --ink-light: var(--bg-dark);
+  --ink-light-muted: var(--bg-dark);
+  background: var(--ink-dark);
+  color: var(--bg-dark);
+  padding: 3px 12px;
+  margin-bottom: 18px;
+  font-size: 20px;
+}
+
+.lab-crumb button {
+  color: inherit;
+}
+
+:is(.lab-crumb, .dossier-crumb) button:hover {
+  text-decoration: underline;
+}
+
+:is(.lab-crumb, .dossier-crumb) button:focus-visible {
+  outline-color: var(--bg-dark);
+  outline-offset: 0;
 }

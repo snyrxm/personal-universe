@@ -1,20 +1,20 @@
 .snowflake-simulator {
-  --sf-bg: #000000;
-  --sf-surface: #101010;
-  --sf-raised: #181818;
-  --sf-rule: #2c2c2c;
-  --sf-rule-strong: #464646;
-  --sf-ink: #f5f5f5;
-  --sf-muted: #a6a6a6;
+  --sf-bg: var(--bg-dark);
+  --sf-surface: var(--bg-dark-subtle);
+  --sf-raised: var(--surface-dark);
+  --sf-rule: var(--border-dark);
+  --sf-rule-strong: var(--border-dark-strong);
+  --sf-ink: var(--ink-dark);
+  --sf-muted: var(--ink-dark-muted);
   color: var(--sf-ink);
   background: var(--sf-bg);
-  font-family: var(--font-sans, "Geist Variable", sans-serif);
-  font-size: 14px;
+  font-family: var(--font-sans);
+  font-size: 18px;
   line-height: 1.45;
   max-width: 100%;
   min-width: 0;
   border: 1px solid var(--sf-rule);
-  border-radius: 8px;
+  border-radius: 0;
   overflow: hidden;
   color-scheme: dark;
 }
@@ -39,7 +39,7 @@
 }
 
 .snowflake-simulator :focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid #ffda94;
   outline-offset: 2px;
 }
 
@@ -56,18 +56,19 @@
 }
 
 .snowflake-simulator .sf-modes {
+  flex-wrap: wrap;
   display: inline-flex;
   gap: 4px;
-  background: #080808;
+  background: var(--sf-bg);
   padding: 4px;
   border: 1px solid var(--sf-rule);
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 .snowflake-simulator .sf-mode-btn {
-  padding: 8px 14px;
-  border-radius: 4px;
-  font-size: 0.875rem;
+  padding: 6px 10px;
+  border-radius: 0;
+  font-size: 18px;
   font-weight: 500;
   color: var(--sf-muted);
   background: transparent;
@@ -99,10 +100,10 @@
   min-height: 36px;
   padding: 6px 12px;
   border: 1px solid var(--sf-rule);
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--sf-raised);
   color: var(--sf-muted);
-  font-size: 0.8125rem;
+  font-size: 18px;
   font-weight: 500;
   cursor: pointer;
 }
@@ -161,12 +162,12 @@
 
 .snowflake-simulator .sf-status-pill {
   padding: 5px 10px;
-  border-radius: 4px;
+  border-radius: 0;
   background: rgba(10, 10, 10, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: var(--sf-ink);
   font-family: var(--font-mono, monospace);
-  font-size: 11px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -180,7 +181,7 @@
   justify-content: flex-start;
   gap: 6px;
   flex-wrap: wrap;
-  padding: 8px 14px;
+  padding: 6px 10px;
   background: var(--sf-surface);
   border-top: 1px solid var(--sf-rule);
 }
@@ -191,9 +192,9 @@
   gap: 5px;
   min-height: 32px;
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: 0;
   color: var(--sf-muted);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 500;
 }
 
@@ -209,13 +210,13 @@
   padding: 4px 8px;
   border-left: 1px solid var(--sf-rule);
   margin-left: 2px;
-  font-size: 12px;
+  font-size: 16px;
   color: var(--sf-muted);
   cursor: pointer;
 }
 
 .snowflake-simulator .sf-touch-pill input {
-  accent-color: #f5f5f5;
+  accent-color: var(--sf-ink);
 }
 
 /* Studio Controls Dock */
@@ -238,7 +239,7 @@
 .snowflake-simulator .sf-section-label {
   margin: 0;
   font-family: var(--font-mono, monospace);
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--sf-muted);
@@ -251,17 +252,17 @@
   gap: 8px;
   flex: 1;
   min-height: 40px;
-  padding: 8px 14px;
-  border-radius: 4px;
+  padding: 6px 10px;
+  border-radius: 0;
   background: var(--sf-ink);
   color: #000000;
   border: 1px solid var(--sf-ink);
-  font-size: 0.875rem;
+  font-size: 18px;
   font-weight: 500;
 }
 
 .snowflake-simulator .sf-btn-primary:hover:not(:disabled) {
-  background: #ffffff;
+  background: #ffda94;
 }
 
 .snowflake-simulator .sf-btn-secondary {
@@ -271,17 +272,17 @@
   gap: 6px;
   min-height: 40px;
   padding: 8px 12px;
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--sf-raised);
   color: var(--sf-ink);
   border: 1px solid var(--sf-rule-strong);
-  font-size: 0.8125rem;
+  font-size: 18px;
   font-weight: 500;
 }
 
 .snowflake-simulator .sf-btn-secondary:hover:not(:disabled) {
   border-color: var(--sf-ink);
-  background: #242424;
+  background: var(--sf-rule);
 }
 
 .snowflake-simulator .sf-playback-row,
@@ -295,9 +296,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
-  background: #080808;
+  background: var(--sf-bg);
   border: 1px solid var(--sf-rule);
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 .snowflake-simulator .sf-segmented button {
@@ -307,8 +308,8 @@
   gap: 5px;
   min-height: 36px;
   padding: 6px 8px;
-  border-radius: 4px;
-  font-size: 0.8125rem;
+  border-radius: 0;
+  font-size: 18px;
   font-weight: 500;
   color: var(--sf-muted);
 }
@@ -333,19 +334,19 @@
 }
 
 .snowflake-simulator .sf-seed-input-wrap span {
-  font-size: 12px;
+  font-size: 16px;
   color: var(--sf-muted);
 }
 
 .snowflake-simulator input[type="number"],
 .snowflake-simulator input[inputmode="numeric"],
 .snowflake-simulator select {
-  background: #080808;
+  background: var(--sf-bg);
   border: 1px solid var(--sf-rule);
-  border-radius: 4px;
+  border-radius: 0;
   padding: 7px 10px;
   font-family: var(--font-mono, monospace);
-  font-size: 13px;
+  font-size: 18px;
   color: var(--sf-ink);
   width: 100%;
   min-height: 40px;
@@ -364,10 +365,10 @@
   gap: 8px;
   padding: 4px 8px;
   border: 1px solid var(--sf-rule);
-  border-radius: 4px;
-  background: #080808;
+  border-radius: 0;
+  background: var(--sf-bg);
   color: var(--sf-muted);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 500;
   text-align: left;
   min-height: 36px;
@@ -390,9 +391,9 @@
   width: 26px;
   height: 26px;
   flex-shrink: 0;
-  border-radius: 3px;
+  border-radius: 0;
   object-fit: cover;
-  color: #78b8f5;
+  color: var(--sf-ink);
 }
 
 .snowflake-simulator .sf-preset-pills,
@@ -410,10 +411,10 @@
   padding: 5px 9px;
   min-height: 32px;
   border: 1px solid var(--sf-rule);
-  border-radius: 4px;
-  background: #080808;
+  border-radius: 0;
+  background: var(--sf-bg);
   color: var(--sf-muted);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 500;
 }
 
@@ -443,7 +444,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 18px;
   color: var(--sf-ink);
 }
 
@@ -455,7 +456,7 @@
 
 .snowflake-simulator .sf-param input[type="range"] {
   width: 100%;
-  accent-color: #f5f5f5;
+  accent-color: var(--sf-ink);
   cursor: pointer;
 }
 
@@ -464,7 +465,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 18px;
   color: var(--sf-ink);
   min-height: 32px;
   cursor: pointer;
@@ -472,7 +473,7 @@
 
 .snowflake-simulator .sf-checks input,
 .snowflake-simulator .sf-check-inline input {
-  accent-color: #f5f5f5;
+  accent-color: var(--sf-ink);
 }
 
 /* Advanced Disclosure */
@@ -483,7 +484,7 @@
 
 .snowflake-simulator .sf-advanced summary {
   cursor: pointer;
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 500;
   color: var(--sf-muted);
   padding: 4px 0;
@@ -502,7 +503,7 @@
 
 .snowflake-simulator .sf-note {
   margin: 0;
-  font-size: 12px;
+  font-size: 16px;
   color: var(--sf-muted);
   line-height: 1.5;
 }
@@ -533,14 +534,14 @@
   padding: 10px 16px;
   border-top: 1px solid var(--sf-rule);
   background: var(--sf-surface);
-  font-size: 13px;
+  font-size: 18px;
   color: var(--sf-ink);
 }
 
 .snowflake-simulator .sf-help-panel {
   padding: 16px 20px;
   border-top: 1px solid var(--sf-rule);
-  background: #080808;
+  background: var(--sf-bg);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
@@ -548,7 +549,7 @@
 
 .snowflake-simulator .sf-help-panel p {
   margin: 0;
-  font-size: 13px;
+  font-size: 18px;
   color: var(--sf-muted);
   line-height: 1.6;
 }

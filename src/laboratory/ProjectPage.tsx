@@ -64,16 +64,16 @@ export function ProjectPage({
   return (
     <article className="lab-page project-workspace-page">
       <div className="lab-shell lab-shell-wide">
+        <nav className="lab-crumb" aria-label="Breadcrumb">
+          <button type="button" onClick={() => navigate("/laboratory")}>
+            <IconArrowLeft size={14} />
+            <span>Projects</span>
+          </button>
+          <span aria-hidden="true">/</span>
+          <span>Snowflake Generator</span>
+        </nav>
         <div className="workspace-topbar">
           <div>
-            <nav className="lab-crumb" aria-label="Breadcrumb">
-              <button type="button" onClick={() => navigate("/laboratory")}>
-                <IconArrowLeft size={14} />
-                <span>Projects</span>
-              </button>
-              <span aria-hidden="true">/</span>
-              <span>Snowflake Generator</span>
-            </nav>
             <h1 className="workspace-title">Snowflake Generator</h1>
             <p className="workspace-sub">
               Interactive mirror symmetry, seeded branching, and cellular crystal growth.
