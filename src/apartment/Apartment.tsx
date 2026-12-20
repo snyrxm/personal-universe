@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { useCamera } from "./camera";
 import { Desktop } from "./Desktop";
 import { Music, tracks } from "./Music";
+import { BootLog, useMonitor } from "./Startup";
 import "./apartment.css";
 
 const fields = ["computers", "ruins", "garden"];
 
 export function Apartment({ showProjects }: { showProjects: boolean }) {
   const { stage, view, moving, go } = useCamera();
+  const { power, photo, ready, togglePower } = useMonitor(showProjects);
   const [field, setField] = useState(0);
   const [queue, setQueue] = useState(false);
   const [track, select] = useState(-1);
@@ -32,17 +34,26 @@ export function Apartment({ showProjects }: { showProjects: boolean }) {
     if (moving || previousView.current === view) return;
     previousView.current = view;
     if (outside) back.current?.focus({ preventScroll: true });
-    else {
+    else if (power === "off") {
+      stage.current
+        ?.querySelector<HTMLElement>(".monitor-power")
+        ?.focus({ preventScroll: true });
+    } else {
       const plane = stage.current;
       const target =
         plane?.querySelector<HTMLElement>(".files header button") ??
         plane?.querySelector<HTMLElement>(".shortcuts button");
       target?.focus({ preventScroll: true });
     }
-  }, [view, moving]);
+  }, [view, moving, power, stage]);
 
   return (
-    <main className="apartment" ref={stage} data-view={view} aria-busy={moving}>
+    <main
+      className="apartment"
+      ref={stage}
+      data-view={view}
+      aria-busy={moving || power === "boot"}
+    >
       <div className="landscape" aria-hidden="true">
         {fields.map((name, index) => (
           <div
@@ -73,8 +84,9 @@ export function Apartment({ showProjects }: { showProjects: boolean }) {
       </div>
       <div className="interior" inert={moving || outside}>
         <div className="surround" />
-        <div className="plane">
+        <div className="plane" data-power={power}>
           <img
+            ref={photo}
             className="room-photo"
             width="1672"
             height="941"
@@ -84,11 +96,22 @@ export function Apartment({ showProjects }: { showProjects: boolean }) {
             draggable={false}
           />
           <div className="reveal" />
+          {power === "boot" && ready && <BootLog />}
           <Desktop
             active={!outside && !moving}
             initialOpen={showProjects}
             music={music}
             playing={tracks[track]?.[0] ?? ""}
+          />
+          <button
+            className="monitor-power"
+            aria-label="Monitor power"
+            aria-pressed={power !== "off"}
+            title={power === "off" ? "Turn screen on" : "Turn screen off"}
+            onClick={() => {
+              setQueue(false);
+              togglePower();
+            }}
           />
         </div>
         <div className="leave" aria-hidden="true" onClick={travel} />

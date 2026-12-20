@@ -11,6 +11,12 @@ Branch `feature/apartment` based on `origin/dev` at `19adf1b`. Pending owner app
 
 - Kept the desktop interactive at the original wide room framing and removed the zoom button and click-to-enlarge overlay. Updated src/apartment/Apartment.tsx, src/apartment/camera.ts, src/apartment/apartment.css, review/apartment.cjs, docs/apartment.md, README.md and HANDOFF.md.
 
+## Monitor entrance
+
+The first / visit per tab runs the CRT startup, then types the bio above Manas. Later switch presses blank and restore the display. Storage restrictions can cause a fresh boot on reload. Reduced motion shows a brief static log. Changes cover src/apartment/Startup.tsx, Apartment.tsx, Desktop.tsx, apartment.css, review/apartment.cjs and HANDOFF.md.
+
+Passed `pnpm run validate`, `python3 scripts/test_records.py` (3), `node node_modules/typescript/bin/tsc --noEmit`, `pnpm run build` and `node review/apartment.cjs` with Chrome against `pnpm run dev --port 5186`. Verified desktop and emulated mobile startup, reload, switch operation, window preservation and return navigation. Review the entrance in a fresh tab on the feature preview.
+
 ## Local checks passed
 
 - Wide view passed `pnpm run validate`, `python3 scripts/test_records.py` (3), `node node_modules/typescript/bin/tsc --noEmit`, `pnpm run build` and `node review/apartment.cjs` against `pnpm run dev --port 5186`. Chrome confirmed unchanged monitor bounds after clicking the glass, returning from Touch Grass and accessing Projects. Inspected 1280×720, 390×844 and 844×390 captures. Physical mobile devices remain untested.

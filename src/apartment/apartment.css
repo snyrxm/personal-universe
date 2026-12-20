@@ -457,3 +457,149 @@
 .player .queue small {
   opacity: 0.85;
 }
+
+/* The switch and its lamp share the room photograph's coordinate system. */
+.monitor-power {
+  position: absolute;
+  left: 1165px;
+  top: 771px;
+  transform: translate(-50%, -50%);
+  width: calc(60px * var(--screen-unit));
+  height: calc(60px * var(--screen-unit));
+  pointer-events: auto;
+}
+.monitor-power::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: 43px;
+  height: 32px;
+  border-radius: 4px;
+}
+.monitor-power:hover::before,
+.monitor-power:focus-visible::before {
+  box-shadow:
+    0 0 9px #ffca74,
+    inset 0 0 4px #ffd89a;
+}
+.monitor-power:active::before {
+  box-shadow: inset 2px 3px 7px #341b0bd9;
+}
+[data-power="off"] .monitor-power::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(50% - 54px);
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(
+    circle,
+    #362615 4px,
+    #ac7139 6px,
+    #b17b41 9px,
+    transparent 22px
+  );
+}
+[data-power="off"] .phosphor,
+[data-power="boot"] .phosphor {
+  display: none;
+}
+[data-power="off"] .glass {
+  background: #06090988;
+}
+.boot-log {
+  position: absolute;
+  left: 503px;
+  top: 178px;
+  width: 625px;
+  height: 468px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: 1;
+  pointer-events: none;
+  font-size: 26px;
+  line-height: 26px;
+  white-space: pre;
+  text-shadow: 0 0 7px #ff990080;
+}
+.boot-log > div {
+  flex: none;
+  min-height: 100%;
+}
+.boot-log > div > div {
+  height: 26px;
+}
+.boot-log > div > div:last-child::after {
+  content: " ▌";
+}
+.desktop-bio {
+  position: absolute;
+  right: 2%;
+  bottom: 39%;
+  margin: 0;
+  font-size: min(1.13em, 34px);
+  text-align: right;
+}
+.desktop-bio span {
+  display: block;
+  width: max-content;
+  margin-left: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-power="intro"] .phosphor {
+    animation: warm-up 670ms ease-out;
+  }
+  [data-power="intro"] .desktop-bio span {
+    position: relative;
+    animation: type-line var(--typing) backwards;
+  }
+  [data-power="intro"] .desktop-bio span::after {
+    content: "";
+    position: absolute;
+    top: 0.12em;
+    height: 0.82em;
+    width: 0.36em;
+    background: currentColor;
+    animation: move-caret var(--typing);
+    opacity: 0;
+  }
+  [data-power="intro"] .desktop-bio span:first-child {
+    --typing: 1000ms steps(25) 650ms;
+  }
+  [data-power="intro"] .desktop-bio span:last-child {
+    --typing: 560ms steps(14) 1650ms;
+  }
+}
+@keyframes warm-up {
+  from {
+    filter: blur(11px);
+    opacity: 0.12;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+@keyframes type-line {
+  from {
+    clip-path: inset(0 calc(100% - 0.36em) 0 0);
+  }
+  to {
+    clip-path: inset(0 -0.36em 0 0);
+  }
+}
+
+@keyframes move-caret {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 1;
+  }
+}

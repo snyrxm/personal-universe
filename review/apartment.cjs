@@ -28,8 +28,19 @@ const base = process.env.REVIEW_BASE || "http://127.0.0.1:5186";
         mobile ? button(name).tap() : button(name).click();
       const scene = (view) =>
         page.locator(`[data-view="${view}"][aria-busy=false]`).waitFor();
-      await page.goto(base);
+      await page.goto(base, { waitUntil: "domcontentloaded" });
+      await page.locator(".boot-log").waitFor();
+      assert(await button("Projects").isHidden());
       await scene("desktop");
+      assert.equal(
+        await page.locator(".desktop-bio").textContent(),
+        "student and c++ developer based in India",
+      );
+      await page.reload();
+      assert.equal(
+        await page.locator(".plane").getAttribute("data-power"),
+        "on",
+      );
       assert.equal(page.frames().length, 1);
       assert.equal(
         await page
@@ -57,6 +68,18 @@ const base = process.env.REVIEW_BASE || "http://127.0.0.1:5186";
       const window = page.locator(".files");
       await window.waitFor();
       assert.equal(await window.locator("img").count(), 7);
+      await activate("Monitor power");
+      assert(await window.isHidden());
+      assert(await page.locator(".desktop-bio").isHidden());
+      assert.equal(
+        await button("Monitor power").getAttribute("aria-pressed"),
+        "false",
+      );
+      if (mobile) await activate("Monitor power");
+      else await button("Monitor power").press("Space");
+      assert(await window.isVisible());
+      assert.equal(await page.locator(".boot-log").count(), 0);
+      assert.deepEqual(await glass.boundingBox(), room);
       await activate("Expand");
       assert(await window.evaluate((e) => e.classList.contains("expanded")));
       await activate("Restore");

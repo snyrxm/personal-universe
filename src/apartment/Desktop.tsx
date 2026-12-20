@@ -123,6 +123,9 @@ export function Desktop({ initialOpen, active, music, playing }: Props) {
             />
           </svg>
         </h1>
+        <p className="desktop-bio">
+          <span>student and c++ developer</span> <span>based in India</span>
+        </p>
         <nav className="shortcuts" aria-label="Desktop">
           <button ref={folder} onClick={() => setOpen(true)}>
             <Glyph name="folder" />
