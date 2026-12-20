@@ -1,6 +1,6 @@
 # Manas • Apartment portfolio
 
-The root route opens the physical computer. Activate it to approach the desktop. Projects opens a window with Snowflake specimens. The Music command opens the playlist. Touch Grass or the area around the monitor leads through the window. Back to desktop restores the previous window.
+The desktop is ready to use in the wide apartment view. Projects opens a window with Snowflake specimens. The Music command opens the playlist. Touch Grass or the area around the monitor leads through the window. Back to desktop restores the previous window.
 
 ## Routes and assets
 

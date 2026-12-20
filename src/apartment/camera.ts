@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
-export type View = "room" | "desktop" | "outside";
-const stops = { desktop: -1, room: 0, outside: 1 };
+type View = "desktop" | "outside";
+const stops = { desktop: 0, outside: 1 };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
@@ -11,15 +11,12 @@ function project(stage: HTMLElement, position: number) {
   const w = stage.clientWidth,
     h = stage.clientHeight;
   const room = Math.min(Math.max(w / 1672, h / 941), w / 1090, h / 860);
-  const reserve = Math.min(140, h * 0.24, Math.max(0, 2 * (h * 1.72 - w)));
-  const screen = Math.min(w / 814, h / 628, (h - reserve) / 571);
   const outside = Math.max(w / 246, h / 283);
-  const approach = smooth(Math.max(0, -position));
-  const travel = smooth(Math.max(0, position));
+  const travel = smooth(position);
   // Interpolate camera distance, aiming at the middle of the open window.
-  const scale = 1 / mix(1 / mix(room, screen, approach), 1 / outside, travel);
-  const x = mix(mix(836, 817, approach), 1515, travel);
-  const y = mix(mix(470, 414, approach), 160, travel);
+  const scale = 1 / mix(1 / room, 1 / outside, travel);
+  const x = mix(836, 1515, travel);
+  const y = mix(470, 160, travel);
   const tx = w / 2 - x * scale,
     ty = h / 2 - y * scale;
   const style = stage.style;
@@ -45,22 +42,21 @@ function project(stage: HTMLElement, position: number) {
   style.setProperty("--depth", String(1 - travel));
   style.setProperty(
     "--screen-unit",
-    String(Math.min(2, Math.max(1, 0.88 / screen))),
+    String(Math.min(2, Math.max(1, 0.88 / room))),
   );
 }
 
-export function useCamera(initial: View) {
+export function useCamera() {
   const stage = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState(initial);
-  const [goal, go] = useState(initial);
+  const [view, setView] = useState<View>("desktop");
+  const [goal, go] = useState<View>("desktop");
   const moving = goal !== view;
 
   useLayoutEffect(() => {
     const scene = stage.current!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const from = stops[view],
-      to = stops[goal],
-      direction = Math.sign(to - from);
+      to = stops[goal];
     let frame = 0,
       position = from;
     function draw() {
@@ -68,21 +64,13 @@ export function useCamera(initial: View) {
     }
     const start = performance.now();
     function advance(time: number) {
-      let remaining = time - start;
-      position = from;
-      while (position !== to) {
-        const length =
-          Math.max(position, position + direction) === 1 ? 1680 : 730;
-        if (!reduce.matches && remaining < length) {
-          position += (direction * Math.max(0, remaining)) / length;
-          frame = requestAnimationFrame(advance);
-          break;
-        }
-        remaining -= length;
-        position += direction;
-      }
+      const progress = reduce.matches
+        ? 1
+        : Math.min(1, Math.max(0, time - start) / 1680);
+      position = mix(from, to, progress);
       draw();
-      if (position === to) setView(goal);
+      if (position !== to) frame = requestAnimationFrame(advance);
+      else if (view !== goal) setView(goal);
     }
     advance(start);
     const resize = new ResizeObserver(draw);

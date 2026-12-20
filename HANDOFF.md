@@ -9,10 +9,16 @@ Branch `feature/apartment` based on `origin/dev` at `19adf1b`. Pending owner app
 - Updated src/laboratory routing, projects, ProjectPage, ProjectDossier and CSS, removed the old Laboratory catalogue, kept shared Icons and tokens needed by the project. The simulator subtree, specimens, worker and exports are unchanged.
 - Updated src/apartment/Music.tsx, src/apartment/apartment.css, review/apartment.cjs, docs/apartment.md and HANDOFF.md for audio-only playback. Minimize preserves playback and Stop unloads the song.
 
+- Kept the desktop interactive at the original wide room framing and removed the zoom button and click-to-enlarge overlay. Updated src/apartment/Apartment.tsx, src/apartment/camera.ts, src/apartment/apartment.css, review/apartment.cjs, docs/apartment.md, README.md and HANDOFF.md.
+
 ## Local checks passed
+
+- Wide view passed `pnpm run validate`, `python3 scripts/test_records.py` (3), `node node_modules/typescript/bin/tsc --noEmit`, `pnpm run build` and `node review/apartment.cjs` against `pnpm run dev --port 5186`. Chrome confirmed unchanged monitor bounds after clicking the glass, returning from Touch Grass and accessing Projects. Inspected 1280×720, 390×844 and 844×390 captures. Physical mobile devices remain untested.
+
+## Earlier checks
 
 - `pnpm install --frozen-lockfile`, `pnpm run validate` (4 scenes and 14 Snowflake assets), `python3 scripts/test_records.py` (3), `node node_modules/typescript/bin/tsc --noEmit`, `pnpm run build`.
 - `node scripts/test-snowflake.mjs` (38), `node review/snowflake/integrated.cjs` (6 downloads), `node review/apartment.cjs` with CHROME configured (pointer, keyboard, touch emulation, reduced motion, window controls, return state, simulator and article).
 - Rechecked the player with `pnpm run dev --port 5186` and `node review/apartment.cjs` in Chrome. Both viewport runs passed including minimize, frame identity across travel and stop. Manually checked the provider timers in browser captures for all seven Apple Music previews. Aranjuez advanced from 0:05 to 0:12 while minimized through Touch Grass and back. Signed-out playback is preview length. Full subscriber playback was not tested. Physical touch hardware, Safari and Firefox remain untested.
 
-Next step is owner review of the feature preview and recording before any integration.
+Next step is owner review of the wide desktop on the feature preview before any integration.

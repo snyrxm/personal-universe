@@ -123,13 +123,6 @@
   box-shadow: inset calc(10px * var(--depth)) -4px 1px #ffdb9e8c;
   opacity: var(--depth);
 }
-.approach {
-  position: absolute;
-  inset: 54px 400px 120px 360px;
-  border-radius: 5%;
-  cursor: zoom-in;
-  pointer-events: auto;
-}
 .glass {
   position: absolute;
   left: 445px;
@@ -338,19 +331,12 @@
   background: #352714;
 }
 .grass,
-.zoom,
 .outdoors {
   position: absolute;
   bottom: max(16px, env(safe-area-inset-bottom));
 }
 .grass {
   right: 16px;
-}
-.zoom {
-  left: 16px;
-  display: grid;
-  place-items: center;
-  padding: 0 11px;
 }
 .apartment[aria-busy="true"] .interior .key {
   visibility: hidden;

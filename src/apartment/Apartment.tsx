@@ -7,16 +7,14 @@ import "./apartment.css";
 const fields = ["computers", "ruins", "garden"];
 
 export function Apartment({ showProjects }: { showProjects: boolean }) {
-  const { stage, view, moving, go } = useCamera(
-    showProjects ? "desktop" : "room",
-  );
+  const { stage, view, moving, go } = useCamera();
   const [field, setField] = useState(0);
   const [queue, setQueue] = useState(false);
   const [track, select] = useState(-1);
   const back = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const outside = view === "outside";
-  const desktop = view === "desktop";
+  const previousView = useRef(view);
 
   function music() {
     if (!queue) opener.current = document.activeElement as HTMLElement;
@@ -31,9 +29,10 @@ export function Apartment({ showProjects }: { showProjects: boolean }) {
     go(outside ? "desktop" : "outside");
   }
   useEffect(() => {
-    if (moving) return;
+    if (moving || previousView.current === view) return;
+    previousView.current = view;
     if (outside) back.current?.focus({ preventScroll: true });
-    else if (desktop) {
+    else {
       const plane = stage.current;
       const target =
         plane?.querySelector<HTMLElement>(".files header button") ??
@@ -86,40 +85,15 @@ export function Apartment({ showProjects }: { showProjects: boolean }) {
           />
           <div className="reveal" />
           <Desktop
-            active={desktop && !moving}
+            active={!outside && !moving}
             initialOpen={showProjects}
             music={music}
             playing={tracks[track]?.[0] ?? ""}
           />
-          {view === "room" && (
-            <button
-              className="approach"
-              aria-label="Approach computer"
-              onClick={() => go("desktop")}
-            />
-          )}
         </div>
         <div className="leave" aria-hidden="true" onClick={travel} />
         <button className="grass key" onClick={travel}>
           Touch Grass <span aria-hidden="true">↗</span>
-        </button>
-        <button
-          className="zoom key"
-          onClick={() => go(desktop ? "room" : "desktop")}
-          aria-label={desktop ? "Zoom out" : "Zoom in"}
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          >
-            <circle cx="8" cy="8" r="5.5" />
-            <path d="M12 12l5 5M5 8h6" />
-            {!desktop && <path d="M8 5v6" />}
-          </svg>
         </button>
       </div>
       {outside && !moving && (

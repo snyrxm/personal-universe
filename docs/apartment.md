@@ -1,8 +1,8 @@
 # Apartment scene
 
-The 37-second reference opens inside a study looking at a powered CRT. The change in framing near 7.8–8.5 s informed the 730 ms approach. The gallery interaction around 18.8–20.9 s informed the window layout, expand and restore controls. Only the user's project appears here.
+The 37-second reference opens inside a study looking at a powered CRT. The portfolio keeps that wide framing throughout desktop use. The gallery interaction around 18.8–20.9 s informed the window layout, expand and restore controls. Only the user's project appears here.
 
-The camera in `src/apartment/camera.ts` projects the monitor and screen controls together. Travel from the desktop reverses the approach before moving toward the window. The room plane has a cutout at the lit opening. The distant outdoor plane moves independently until the window edges pass out of view. This is a layered composition with a fixed path. It supports neither free look nor arbitrary room geometry. Reduced motion skips travel and drifting characters. Keep the sky opening and monitor coordinates aligned if replacing the room.
+The camera in `src/apartment/camera.ts` projects the monitor and screen controls together. Touch Grass moves directly toward the window. Back to desktop returns to the same wide view. The room plane has a cutout at the lit opening. The distant outdoor plane moves independently until the window edges pass out of view. This is a layered composition with a fixed path. It supports neither free look nor arbitrary room geometry. Reduced motion skips travel and drifting characters. Keep the sky opening and monitor coordinates aligned if replacing the room.
 
 The three outdoor JPEGs in `public/scenes` are the supplied files in order (computers, ruins, garden). Existing binary markings are baked into the files. Additional animated characters sit on a separate layer. Wide screens fill the viewport with a center crop. Portrait screens retain the full outdoor image over a blurred extension.
 

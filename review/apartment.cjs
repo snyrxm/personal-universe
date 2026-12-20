@@ -29,26 +29,29 @@ const base = process.env.REVIEW_BASE || "http://127.0.0.1:5186";
       const scene = (view) =>
         page.locator(`[data-view="${view}"][aria-busy=false]`).waitFor();
       await page.goto(base);
-      await scene("room");
+      await scene("desktop");
       assert.equal(page.frames().length, 1);
-      if (mobile) {
-        await activate("Approach computer");
-        assert.equal(
-          await page.locator("main").getAttribute("data-view"),
-          "desktop",
-        );
-      } else {
+      assert.equal(
+        await page
+          .getByRole("button", { name: /zoom in|zoom out|approach computer/i })
+          .count(),
+        0,
+      );
+      const glass = page.locator(".glass");
+      const room = await glass.boundingBox();
+      assert(room.width < page.viewportSize().width * 0.7);
+      assert(room.height < page.viewportSize().height * 0.7);
+      if (!mobile) {
         await page.keyboard.press("Tab");
         assert(
-          await button("Approach computer").evaluate(
+          await button("Projects").evaluate(
             (e) => e === document.activeElement,
           ),
         );
-        await page.keyboard.press("Enter");
       }
+      await glass.click();
       await scene("desktop");
-      await page.locator(".glass").click({ position: { x: 180, y: 85 } });
-      await scene("desktop");
+      assert.deepEqual(await glass.boundingBox(), room);
       if (!mobile) await button("Projects").press("Enter");
       else await activate("Projects");
       const window = page.locator(".files");
@@ -97,6 +100,7 @@ const base = process.env.REVIEW_BASE || "http://127.0.0.1:5186";
       );
       await activate("Back to desktop");
       await scene("desktop");
+      assert.deepEqual(await glass.boundingBox(), room);
       assert(await player.isHidden());
       await activate("Music");
       assert.equal(await (await frame.elementHandle()).contentFrame(), audio);
@@ -118,6 +122,7 @@ const base = process.env.REVIEW_BASE || "http://127.0.0.1:5186";
       await activate("Projects");
       await scene("desktop");
       await window.waitFor();
+      assert.deepEqual(await glass.boundingBox(), room);
       await page.close();
       console.log(
         mobile
