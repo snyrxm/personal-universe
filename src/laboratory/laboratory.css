@@ -429,21 +429,21 @@
 .project-workspace-page,
 .lab-scientific-dossier {
   --font-sans: "VT323", monospace;
-  --ink-dark: #ffb545;
-  --ink-dark-muted: #deaf71;
+  --ink-dark: var(--paper);
+  --ink-dark-muted: var(--slate);
   --bg-dark: #0d1012;
-  --bg-dark-subtle: #151411;
-  --surface-dark: #241c12;
-  --surface-dark-hover: #382811;
-  --border-dark: #79552a;
-  --border-dark-strong: var(--ink-dark);
+  --bg-dark-subtle: #101920;
+  --surface-dark: #192631;
+  --surface-dark-hover: #243844;
+  --border-dark: var(--rim);
+  --border-dark-strong: var(--sky);
   --bg-light: var(--bg-dark);
   --bg-light-subtle: var(--bg-dark-subtle);
   --ink-light: var(--ink-dark);
   --ink-light-muted: var(--ink-dark-muted);
   --border-light: var(--border-dark);
-  --border-light-strong: var(--ink-dark);
-  --focus-light: #ffda94;
+  --border-light-strong: var(--sky);
+  --focus-light: var(--mint);
   color-scheme: dark;
   min-height: 100svh;
   font: 20px/1.2 var(--font-sans);
@@ -453,17 +453,18 @@
 :is(.project-workspace-page, .lab-scientific-dossier) :is(h1, h2, h3) {
   font-weight: 400;
   letter-spacing: 0.01em;
-  text-shadow: 0 0 12px #ffb54544;
+  text-shadow: 0 0 12px var(--paper)44;
 }
 
 :is(.project-workspace-page, .lab-scientific-dossier) [class*="ui-btn-"] {
   font: 20px/1 var(--font-sans);
   border-radius: 0;
-  border: 1px solid var(--ink-dark);
+  border: 1px solid var(--sky);
+  color: var(--sky);
 }
 
 :is(.project-workspace-page, .lab-scientific-dossier) [class*="ui-btn-"]:hover:not(:disabled) {
-  background: #ffda94;
+  background: var(--mint);
   color: var(--bg-dark);
 }
 
@@ -471,7 +472,7 @@
 .lab-scientific-dossier .dossier-crumb {
   --ink-light: var(--bg-dark);
   --ink-light-muted: var(--bg-dark);
-  background: var(--ink-dark);
+  background: var(--mint);
   color: var(--bg-dark);
   padding: 3px 12px;
   margin-bottom: 18px;
@@ -489,4 +490,19 @@
 :is(.lab-crumb, .dossier-crumb) button:focus-visible {
   outline-color: var(--bg-dark);
   outline-offset: 0;
+}
+
+.project-workspace-page .workspace-title,
+.lab-scientific-dossier h1,
+.lab-scientific-dossier .ui-btn-primary {
+  color: var(--amber);
+}
+
+.lab-scientific-dossier .ui-btn-primary {
+  background: var(--bg-dark);
+  border-color: var(--amber);
+}
+
+:is(.project-workspace-page, .lab-scientific-dossier) h2 {
+  color: var(--sky);
 }

@@ -1,4 +1,13 @@
 :root {
+  /* CRT palette */
+  --amber: #ffb545;
+  --mint: #83e4cc;
+  --sky: #92caff;
+  --lilac: #c7b4ff;
+  --paper: #f4f1e9;
+  --slate: #abc2cb;
+  --rim: #506978;
+
   /* Fonts */
   --font-sans: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;

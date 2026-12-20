@@ -28,6 +28,7 @@ export function Glyph({ name }: { name: keyof typeof icons }) {
   return (
     <svg
       aria-hidden="true"
+      data-glyph={name}
       viewBox="0 0 24 22"
       fill="none"
       stroke="currentColor"

@@ -1,12 +1,10 @@
 .apartment {
-  --amber: #ffb545;
   --night: #0d1012;
-  --rim: #8a6029;
   position: fixed;
   inset: 0;
   overflow: clip;
   isolation: isolate;
-  color: var(--amber);
+  color: var(--paper);
   background: #24180e;
   font:
     20px/1.05 "VT323",
@@ -139,7 +137,7 @@
     #080e119c 85%,
     transparent
   );
-  text-shadow: 0 0 6px #ff99005e;
+  text-shadow: 0 0 6px #a4dcff36;
 }
 .glass::after {
   content: "";
@@ -157,6 +155,7 @@
   inset: 7% 7% 5.5%;
 }
 .phosphor h1 {
+  color: var(--amber);
   width: 64%;
   right: 2%;
   bottom: 17%;
@@ -185,7 +184,7 @@
 }
 .shortcuts svg {
   width: 1.95em;
-  filter: drop-shadow(0 0 4px #ffac4255);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 32%, transparent));
 }
 .shortcuts span {
   padding: 1px 5px;
@@ -221,7 +220,7 @@
 }
 .utility span {
   margin-left: 0.6em;
-  color: #d29a4a;
+  color: #abc2cb;
 }
 .utility time {
   margin-left: auto;
@@ -262,7 +261,7 @@
 .files header,
 .player header {
   color: var(--night);
-  background: var(--amber);
+  background: var(--mint);
   text-shadow: none;
 }
 .files header strong {
@@ -283,12 +282,12 @@
 .path,
 .files footer {
   font-size: 0.94em;
-  border-bottom: 1px solid #69481e88;
+  border-bottom: 1px solid #50697888;
   padding: 0.36em 0.5em;
 }
 .files footer {
   justify-content: space-between;
-  border-top: 1px solid #69481e88;
+  border-top: 1px solid #50697888;
 }
 .previews {
   overflow-y: auto;
@@ -318,8 +317,8 @@
 }
 .key,
 .player {
-  background: #110e0aec;
-  border: 1px solid #d99b4b66;
+  background: #0c151cec;
+  border: 1px solid #83e4cc77;
   box-shadow: 0 4px 16px #0002;
 }
 .key {
@@ -329,7 +328,7 @@
   z-index: 2;
 }
 .key:hover {
-  background: #352714;
+  background: #20343e;
 }
 .grass,
 .outdoors {
@@ -511,6 +510,7 @@
   background: #06090988;
 }
 .boot-log {
+  color: var(--mint);
   position: absolute;
   left: 503px;
   top: 178px;
@@ -525,7 +525,7 @@
   font-size: 26px;
   line-height: 26px;
   white-space: pre;
-  text-shadow: 0 0 7px #ff990080;
+  text-shadow: 0 0 7px #83e4cc55;
 }
 .boot-log > div {
   flex: none;
@@ -682,8 +682,8 @@
 }
 .letter input,
 .letter textarea {
-  background: #241f18;
-  border: 1px solid #634825;
+  background: #15232b;
+  border: 1px solid var(--rim);
   padding: 0.2em 0.45em;
   min-width: 0;
   resize: none;
@@ -726,7 +726,7 @@
   width: 675px;
 }
 .desktop-player .queue button {
-  border-bottom: 1px solid #61482766;
+  border-bottom: 1px solid #50697866;
 }
 .desktop-player .deck p {
   font-size: 0.9em;
@@ -766,4 +766,41 @@
 }
 .pollen {
   z-index: 3;
+}
+
+.desktop-bio span:last-child,
+.key,
+.page-copy a,
+.path button,
+.folder-list svg {
+  color: var(--mint);
+}
+
+.shortcuts svg,
+.utility svg {
+  color: var(--sky);
+}
+
+.apartment :is([data-glyph="Work"], [data-glyph="LeetCode"]) {
+  color: var(--amber);
+}
+
+.apartment :is([data-glyph="Contact"], [data-glyph="Profiles"], [data-glyph="Linktree"]) {
+  color: var(--mint);
+}
+
+.apartment :is([data-glyph="Journal"], [data-glyph="Music"], [data-glyph="Codeforces"]) {
+  color: var(--lilac);
+}
+
+.apartment [data-glyph="LinkedIn"] {
+  color: var(--sky);
+}
+
+.apartment :is(.utility button, .folder-list > *):is(:hover, :focus-visible, [aria-pressed="true"]) svg {
+  color: inherit;
+}
+
+.player header {
+  background: var(--lilac);
 }

@@ -81,7 +81,7 @@
 }
 
 .snowflake-simulator .sf-mode-btn[aria-pressed="true"] {
-  background: var(--sf-ink);
+  background: var(--amber);
   color: #000000;
 }
 
@@ -216,7 +216,7 @@
 }
 
 .snowflake-simulator .sf-touch-pill input {
-  accent-color: var(--sf-ink);
+  accent-color: var(--mint);
 }
 
 /* Studio Controls Dock */
@@ -254,9 +254,9 @@
   min-height: 40px;
   padding: 6px 10px;
   border-radius: 0;
-  background: var(--sf-ink);
+  background: var(--amber);
   color: #000000;
-  border: 1px solid var(--sf-ink);
+  border: 1px solid var(--amber);
   font-size: 18px;
   font-weight: 500;
 }
@@ -281,7 +281,7 @@
 }
 
 .snowflake-simulator .sf-btn-secondary:hover:not(:disabled) {
-  border-color: var(--sf-ink);
+  border-color: var(--mint);
   background: var(--sf-rule);
 }
 
@@ -315,7 +315,7 @@
 }
 
 .snowflake-simulator .sf-segmented button[aria-pressed="true"] {
-  background: var(--sf-ink);
+  background: var(--amber);
   color: #000000;
 }
 
@@ -381,7 +381,7 @@
 
 .snowflake-simulator .sf-preset-card.is-active,
 .snowflake-simulator .sf-preset-card[aria-pressed="true"] {
-  border-color: var(--sf-ink);
+  border-color: var(--mint);
   background: var(--sf-raised);
   color: var(--sf-ink);
 }
@@ -393,7 +393,7 @@
   flex-shrink: 0;
   border-radius: 0;
   object-fit: cover;
-  color: var(--sf-ink);
+  color: var(--sky);
 }
 
 .snowflake-simulator .sf-preset-pills,
@@ -420,7 +420,7 @@
 
 .snowflake-simulator .sf-preset-pills button[aria-pressed="true"],
 .snowflake-simulator .sf-theme-pills button[aria-pressed="true"] {
-  border-color: var(--sf-ink);
+  border-color: var(--mint);
   background: var(--sf-raised);
   color: var(--sf-ink);
 }
@@ -456,7 +456,7 @@
 
 .snowflake-simulator .sf-param input[type="range"] {
   width: 100%;
-  accent-color: var(--sf-ink);
+  accent-color: var(--mint);
   cursor: pointer;
 }
 
@@ -473,7 +473,7 @@
 
 .snowflake-simulator .sf-checks input,
 .snowflake-simulator .sf-check-inline input {
-  accent-color: var(--sf-ink);
+  accent-color: var(--mint);
 }
 
 /* Advanced Disclosure */
