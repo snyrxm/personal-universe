@@ -34,3 +34,7 @@ Passed `pnpm run validate`, `python3 scripts/test_records.py` (3), `node node_mo
 - Rechecked the player with `pnpm run dev --port 5186` and `node review/apartment.cjs` in Chrome. Both viewport runs passed including minimize, frame identity across travel and stop. Manually checked the provider timers in browser captures for all seven Apple Music previews. Aranjuez advanced from 0:05 to 0:12 while minimized through Touch Grass and back. Signed-out playback is preview length. Full subscriber playback was not tested. Physical touch hardware, Safari and Firefox remain untested.
 
 Next step is owner review of the wide desktop on the feature preview before any integration.
+
+## Coffee support preview
+
+Added a disabled Buy me a coffee shortcut opposite Touch Grass on the home desktop. No payment link supplied; no third-party script or external request. Modified src/apartment/Apartment.tsx and src/apartment/apartment.css only. Validated 4 scenes and 14 Snowflake assets, ran python3 scripts/test_records.py (3 passed), node node_modules/typescript/bin/tsc --noEmit, and node node_modules/vite/bin/vite.js build. Local Chrome verified 1280×800, 390×844 and 320×640: visible, disabled, no overlap, meadow travel and return work. Production approval and actual support URL remain pending.

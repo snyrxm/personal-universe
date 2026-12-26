@@ -804,3 +804,31 @@
 .player header {
   background: var(--lilac);
 }
+
+/* A quiet support shortcut, opposite the existing home navigation. */
+.coffee-support {
+  position: absolute;
+  left: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--amber);
+  border-color: #ffb54577;
+  line-height: 1;
+  text-align: left;
+}
+.coffee-support svg { width: 20px; height: 20px; flex: none; }
+.coffee-support small {
+  display: block;
+  font: 10px/1.1 var(--font-mono);
+  color: var(--paper);
+  opacity: .8;
+  margin-top: 3px;
+}
+.coffee-support:disabled { opacity: 1; cursor: default; }
+.coffee-support:disabled:hover { background: #0c151cec; }
+@media (max-width: 360px) {
+  .coffee-support { left: 8px; padding-inline: 8px; font-size: 17px; gap: 5px; }
+  .grass { right: 8px; padding-inline: 8px; font-size: 17px; }
+}
