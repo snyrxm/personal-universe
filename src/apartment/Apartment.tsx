@@ -107,6 +107,17 @@ export function Apartment({ showProjects }: { showProjects: boolean }) {
           />
         </div>
         <div className="leave" aria-hidden="true" onClick={travel} />
+        <button
+          className="coffee-support key"
+          type="button"
+          disabled
+          title="Support link coming soon"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zM17 9h2a2.5 2.5 0 0 1 0 5h-2M3 22h17M8 5V2M13 5V2" />
+          </svg>
+          <span>Buy me a coffee <small>Coming soon</small></span>
+        </button>
         <button className="grass key" onClick={travel}>
           Touch Grass <span aria-hidden="true">↗</span>
         </button>

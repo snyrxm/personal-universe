@@ -40,3 +40,7 @@ Next step is owner review of the wide desktop on the feature preview before any 
 Owner approved production publication of 6c40854 and bfe8cf3. Updated src/styles/tokens.css, src/apartment/{Windows.tsx,apartment.css} and src/laboratory/{ProjectPage.tsx,dossier.css,laboratory.css,snowflake/simulator.css}. Crystal rendering and export logic remain unchanged.
 
 Passed `pnpm run validate`, `python3 scripts/test_records.py` (3), `node node_modules/typescript/bin/tsc --noEmit`, `pnpm run build`, `node review/apartment.cjs` and `node review/snowflake/integrated.cjs` (6 exports). Local Playwright checks via temporary `node release/home-look.cjs` and `node release/look.cjs` covered the desktop, studio and guide. No overflow observed at 390 or 1280px. The initial Cloudflare check identified dev. Verify the production stylesheet and routes after promotion.
+
+## Approved coffee support release
+
+Manas reviewed and approved the deployed feature/coffee-support preview at 89350af, and explicitly requested production publication. Added an inactive Buy me a coffee button opposite Touch Grass; the payment URL is pending. Exact source tree matches verified preview (except this handoff). Preview checks passed content validation, 3 Python tests, TypeScript, Vite build, Chrome at 1280×800, 390×844 and 320×640, and Cloudflare deployment.
