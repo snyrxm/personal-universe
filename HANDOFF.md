@@ -44,3 +44,7 @@ Passed `pnpm run validate`, `python3 scripts/test_records.py` (3), `node node_mo
 ## Approved coffee support release
 
 Manas reviewed and approved the deployed feature/coffee-support preview at 89350af, and explicitly requested production publication. Added an inactive Buy me a coffee button opposite Touch Grass; the payment URL is pending. Exact source tree matches verified preview (except this handoff). Preview checks passed content validation, 3 Python tests, TypeScript, Vite build, Chrome at 1280×800, 390×844 and 320×640, and Cloudflare deployment.
+
+## Coffee support activated
+
+Owner provided https://buymeacoffee.com/snyrxm and requested activating the existing button. Changed only Apartment.tsx and its coffee-link styling. Content validation, three Python tests, TypeScript, Vite production build and desktop/mobile Chrome link/spacing checks passed.

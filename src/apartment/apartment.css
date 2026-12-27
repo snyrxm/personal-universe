@@ -826,8 +826,7 @@
   opacity: .8;
   margin-top: 3px;
 }
-.coffee-support:disabled { opacity: 1; cursor: default; }
-.coffee-support:disabled:hover { background: #0c151cec; }
+.coffee-support { cursor: pointer; text-decoration: none; }
 @media (max-width: 360px) {
   .coffee-support { left: 8px; padding-inline: 8px; font-size: 17px; gap: 5px; }
   .grass { right: 8px; padding-inline: 8px; font-size: 17px; }
